@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="koyu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Librosa 1.1.0 Türkçe API Rehberi</title>
+<meta name="description" content="Librosa 1.1.0'ın bütün fonksiyonları için Türkçe açıklama, çalıştırılmış örnek ve ileri düzey notlar.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="varlik/simge.svg" type="image/svg+xml">
+<script>
+/* Tema, sayfa çizilmeden önce belirlenir; böylece açılışta renk sıçraması olmaz.
+   Kayıtlı bir tercih yoksa sistem ayarına bakılmaksızın koyu tema kullanılır. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("rehber-tema"); } catch (e) {}
+  if (t !== "acik" && t !== "koyu") t = "koyu";
+  document.documentElement.dataset.tema = t;
+  try { if (localStorage.getItem("rehber-kenar") === "kapali") document.documentElement.dataset.kenar = "kapali"; } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="varlik/stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<aside class="kenar" id="kenar" aria-label="Bölümler">
+  <div class="kenar-ust">
+    <a class="marka" href="#/"><strong>librosa</strong> <span>1.1.0 Türkçe rehber</span></a>
+    <button class="simge-dugme" id="kenar-kapat" type="button" aria-label="Menüyü kapat" title="Menüyü kapat">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
+    </button>
+  </div>
+  <div class="arama">
+    <label class="gizli" for="arama">Rehberde ara</label>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg>
+    <input id="arama" type="search" placeholder="Fonksiyon ya da konu ara" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sonuclar" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+  <p class="gizli" id="arama-durum" role="status"></p>
+  <div class="kenar-govde">
+    <ul id="sonuclar" class="sonuclar" role="listbox" aria-label="Arama sonuçları" hidden></ul>
+    <nav id="gezinme" aria-label="Modüller"></nav>
+  </div>
+  <div class="kenar-alt">
+    <button class="tema-dugme" type="button" data-tema-degistir></button>
+  </div>
+</aside>
+<div class="perde" id="perde" hidden></div>
+
+<button class="simge-dugme kenar-ac" id="kenar-ac" type="button" aria-label="Menüyü aç" title="Menüyü aç">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+</button>
+
+<main id="icerik" tabindex="-1">
+  <noscript><p>Bu rehber JavaScript ile çalışır. İnternet bağlantısı gerekmez; yalnız tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+</main>
+
+<footer class="imza-notu"><p>© 2026 Mahmut Furkan KARAKAYA</p></footer>
+
+<nav class="alt-cubuk" aria-label="Hızlı erişim">
+  <button type="button" id="mobil-menu" aria-expanded="false" aria-controls="kenar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span>Bölümler</span>
+  </button>
+  <button type="button" id="mobil-ara">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg><span>Ara</span>
+  </button>
+  <button type="button" data-tema-degistir data-kisa></button>
+</nav>
+
+<script src="varlik/renklendir.js"></script>
+<script src="varlik/cekirdek.js"></script>
+<script src="veri/01-core.js"></script>
+<script src="veri/02-spectral.js"></script>
+<script src="veri/03-display.js"></script>
+<script src="veri/04-feature.js"></script>
+<script src="veri/05-pitch.js"></script>
+<script src="veri/06-onset.js"></script>
+<script src="veri/07-beat.js"></script>
+<script src="veri/08-notation.js"></script>
+<script src="veri/09-conversions.js"></script>
+<script src="veri/10-decompose.js"></script>
+<script src="veri/11-effects.js"></script>
+<script src="veri/12-segment.js"></script>
+<script src="veri/13-sequence.js"></script>
+<script src="veri/14-util.js"></script>
+<script src="veri/15-exceptions.js"></script>
+<script src="varlik/giris.js"></script>
+<script src="varlik/uygulama.js"></script>
+</body>
+</html>
