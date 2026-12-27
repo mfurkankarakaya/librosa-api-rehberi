@@ -18,7 +18,7 @@ REHBER.modul({
           etiket: [],
           ozet: "Sesi harmonik ve vurmalı olarak iki sese ayırır.",
           metin: ["Bir kanaldan ezgi ve eşlik, ötekinden davul gelir. İçeride STFT alır, `librosa.decompose.hpss` uygular ve iki parçayı yeniden sese çevirir."],
-          neZaman: "Ezgi ve ritim analizini ayrı ayrı yürütürken; tek çağrıda ikisini de istediğinizde.",
+          neZaman: "Ezgi ve ritim analizini ayrı ayrı yürütürken; tek çağrıda ikisini de istediğinde.",
           imza: ["y", "*", "kernel_size=31", "power=2.0", "mask=False", "margin=1.0", "n_fft=2048", "hop_length=None", "win_length=None", "window='hann'", "center=True", "pad_mode='constant'"],
           parametreler: [
             ["y", "ndarray [shape=(..., n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
@@ -69,7 +69,7 @@ plt.show()`,
             ["y", "ndarray [shape=(..., n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
             ["kernel_size", "int veya demet (kernel_harmonic, kernel_percussive)", "31", "anahtar", "Medyan süzgeç boyu. Tek sayı ikisi için, `(harmonik, vurmalı)` demeti ayrı ayrı uygulanır."],
             ["power", "float > 0", "2.0", "anahtar", "Maske üssü."],
-            ["mask", "bool", "False", "anahtar", "Bu fonksiyonda varsayılan değerde (`False`) bırakın; maske gerekiyorsa `librosa.decompose.hpss` kullanın."],
+            ["mask", "bool", "False", "anahtar", "Bu fonksiyonda varsayılan değerde (`False`) bırak; maske gerekiyorsa `librosa.decompose.hpss` kullan."],
             ["margin", "float veya demet (margin_harmonic, margin_percussive)", "1.0", "anahtar", "Ayrım payı. 1'den büyükse iki yana da ait olmayan bölüm dışarıda kalır; demet olarak ayrı ayrı verilebilir."],
             ["n_fft", "int > 0", "2048", "anahtar", "FFT penceresinin uzunluğu (örnek). Büyüdükçe frekans çözünürlüğü artar, zaman çözünürlüğü azalır."],
             ["hop_length", "int veya None", "None", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
@@ -106,7 +106,7 @@ print(y_h.shape, kroma.shape)`,
             ["y", "ndarray [shape=(..., n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
             ["kernel_size", "int veya demet (kernel_harmonic, kernel_percussive)", "31", "anahtar", "Medyan süzgeç boyu. Tek sayı ikisi için, `(harmonik, vurmalı)` demeti ayrı ayrı uygulanır."],
             ["power", "float > 0", "2.0", "anahtar", "Maske üssü."],
-            ["mask", "bool", "False", "anahtar", "Bu fonksiyonda varsayılan değerde (`False`) bırakın; maske gerekiyorsa `librosa.decompose.hpss` kullanın."],
+            ["mask", "bool", "False", "anahtar", "Bu fonksiyonda varsayılan değerde (`False`) bırak; maske gerekiyorsa `librosa.decompose.hpss` kullan."],
             ["margin", "float veya demet (margin_harmonic, margin_percussive)", "1.0", "anahtar", "Ayrım payı. 1'den büyükse iki yana da ait olmayan bölüm dışarıda kalır; demet olarak ayrı ayrı verilebilir."],
             ["n_fft", "int > 0", "2048", "anahtar", "FFT penceresinin uzunluğu (örnek). Büyüdükçe frekans çözünürlüğü artar, zaman çözünürlüğü azalır."],
             ["hop_length", "int veya None", "None", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
@@ -124,7 +124,7 @@ tempo, vurus = librosa.beat.beat_track(y=y_p, sr=sr)
 print(y_p.shape, "tempo:", tempo[0].round(1))`,
           cikti: "(220500,) tempo: 68.0",
           sekil: [],
-          notlar: ["Bu kayıtta tempo 68 BPM çıkar; ses süzülmeden hesaplandığında 136'dır. İkisi de aynı ritmin farklı düzeyidir. Süzgeç eklemek sonucu her zaman iyileştirmez; ikisini de deneyin."],
+          notlar: ["Bu kayıtta tempo 68 BPM çıkar; ses süzülmeden hesaplandığında 136'dır. İkisi de aynı ritmin farklı düzeyidir. Süzgeç eklemek sonucu her zaman iyileştirmez; ikisini de dene."],
           ileri: [],
           bkz: ["librosa.decompose.hpss", "librosa.effects.harmonic", "librosa.beat.beat_track"],
           ara: "vurmalı davul ritim"
@@ -134,7 +134,7 @@ print(y_p.shape, "tempo:", tempo[0].round(1))`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Perdeyi değiştirmeden sesi hızlandırır ya da yavaşlatır.",
-          metin: ["Kaseti yavaş çalarsanız ses pesleşir. `time_stretch` bunu önler: şarkı yavaşlar ama tonu aynı kalır."],
+          metin: ["Kaseti yavaş çalarsan ses pesleşir. `time_stretch` bunu önler: şarkı yavaşlar ama tonu aynı kalır."],
           neZaman: "Zor bir pasajı yavaş dinlerken, çalışma parçası hazırlarken ya da veri çoğaltırken (data augmentation).",
           imza: ["y", "*", "rate", "n_fft=2048", "hop_length=None", "win_length=None", "window='hann'", "center=True", "pad_mode='constant'"],
           parametreler: [
@@ -159,10 +159,10 @@ for ad, x in (("özgün", y), ("rate=1.25", hizli), ("rate=0.5", yavas)):
 rate=1.25  4.27 sn
 rate=0.5   10.67 sn`,
           sekil: [],
-          notlar: ["`rate` süre değil **hız** çarpanıdır: yavaşlatmak için 1'den küçük verin."],
+          notlar: ["`rate` süre değil **hız** çarpanıdır: yavaşlatmak için 1'den küçük ver."],
           ileri: [
-            ["Kalite", "Faz vokoder ataklarda yayılma yaratır; 0,8–1,25 dışında duyulur hale gelir. Dinlemeye yönelik işlerde `pyrubberband` tercih edin. Veri çoğaltmada bu izlerin modele \"ipucu\" olmaması için özgün örnekleri de `rate=1.0` ile aynı işlemden geçirmeyi düşünün."],
-            ["Etiketleri de esnetin", "Veri çoğaltmada onset ve vuruş zamanlarını `rate`'e bölmeyi unutmayın."]
+            ["Kalite", "Faz vokoder ataklarda yayılma yaratır; 0,8–1,25 dışında duyulur hale gelir. Dinlemeye yönelik işlerde `pyrubberband` tercih et. Veri çoğaltmada bu izlerin modele \"ipucu\" olmaması için özgün örnekleri de `rate=1.0` ile aynı işlemden geçirmeyi düşün."],
+            ["Etiketleri de esnet", "Veri çoğaltmada onset ve vuruş zamanlarını `rate`'e bölmeyi unutma."]
           ],
           bkz: ["librosa.phase_vocoder", "librosa.effects.pitch_shift"],
           ara: "yavaşlatma hızlandırma tempo değiştirme augmentation"
@@ -172,12 +172,12 @@ rate=0.5   10.67 sn`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Süreyi değiştirmeden sesi tizleştirir ya da pesleştirir.",
-          metin: ["Karaokedeki \"ton değiştir\" düğmesidir. 2 yazarsanız ses iki yarım ton, yani bir tam ses tizleşir."],
+          metin: ["Karaokedeki \"ton değiştir\" düğmesidir. 2 yazarsan ses iki yarım ton, yani bir tam ses tizleşir."],
           neZaman: "Şarkıyı öğrencilerin ses aralığına uydururken, transpoze ederken ya da veri çoğaltırken.",
           imza: ["y", "*", "sr", "n_steps", "bins_per_octave=12", "res_type='soxr_hq'", "scale=False", "n_fft=2048", "hop_length=None", "win_length=None", "window='hann'", "center=True", "pad_mode='constant'"],
           parametreler: [
             ["y", "ndarray [shape=(..., n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", null, "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", null, "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["n_steps", "float", null, "anahtar", "Kaydırma miktarı; kesirli ve negatif olabilir."],
             ["bins_per_octave", "int > 0", "12", "anahtar", "Bir adımın büyüklüğü. 12 yarım ton, 24 çeyrek ton, 53 koma."],
             ["res_type", "str", "'soxr_hq'", "anahtar", "Yeniden örnekleme yöntemi."],
@@ -205,7 +205,7 @@ for ad, x in (("özgün", y), ("+3 yarım ton", y3), ("-4 koma", koma)):
           sekil: [],
           notlar: ["`sr` zorunludur ve adıyla verilir."],
           ileri: [
-            ["Formantlar da kayar", "Tını zarfı perdeyle birlikte taşındığı için insan sesi büyük kaydırmalarda \"çizgi film\" gibi duyulur. ±3 yarım tondan fazlasında formant koruyan bir araç (Rubber Band `--formant`) kullanın."]
+            ["Formantlar da kayar", "Tını zarfı perdeyle birlikte taşındığı için insan sesi büyük kaydırmalarda \"çizgi film\" gibi duyulur. ±3 yarım tondan fazlasında formant koruyan bir araç (Rubber Band `--formant`) kullan."]
           ],
           bkz: ["librosa.effects.time_stretch", "librosa.resample"],
           ara: "transpoze ton değiştirme perde kaydırma karaoke"
@@ -214,7 +214,7 @@ for ad, x in (("özgün", y), ("+3 yarım ton", y3), ("-4 koma", koma)):
           ad: "librosa.effects.remix",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Sesin parçalarını istediğiniz sırayla yeniden dizer.",
+          ozet: "Sesin parçalarını istediğin sırayla yeniden dizer.",
           metin: ["Bir şeridi vuruş yerlerinden kesip parçaları başka sırayla yapıştırmaktır. Kesim noktalarını sıfır geçişine kaydırdığı için tık sesi oluşmaz."],
           neZaman: "Vuruşları ters sırada çalmak, bir bölümü döngüye almak ya da parçayı kısaltmak için.",
           imza: ["y", "intervals", "*", "align_zeros=True"],
@@ -238,7 +238,7 @@ print(y.shape, "->", ters.shape)`,
  [20480 30208]]
 (220500,) -> (209907,)`,
           sekil: [],
-          notlar: ["Aralıklar örnek cinsindendir. Kare numarası verirseniz hata almazsınız, yalnız anlamsız kısalıkta parçalar duyarsınız."],
+          notlar: ["Aralıklar örnek cinsindendir. Kare numarası verirsen hata almazsın, yalnız anlamsız kısalıkta parçalar duyarsın."],
           ileri: [],
           bkz: ["librosa.effects.split", "librosa.zero_crossings", "librosa.beat.beat_track"],
           ara: "yeniden dizme kesme döngü remiks"
@@ -270,10 +270,10 @@ for esik in (60, 30, 20):
 top_db=30: 5.33 -> 3.07 sn [    0 67584]
 top_db=20: 5.33 -> 3.04 sn [    0 67072]`,
           sekil: [],
-          notlar: ["Varsayılan 60 dB gürültülü ev kayıtlarında hemen hiçbir şey kırpmaz; 20–35 arasını deneyin."],
+          notlar: ["Varsayılan 60 dB gürültülü ev kayıtlarında hemen hiçbir şey kırpmaz; 20–35 arasını dene."],
           ileri: [
-            ["Tümüyle sessiz dosya", "Referans sinyalin kendisi olduğu için sessiz dosya \"tepesine göre\" gürültülü sayılır ve hiç kırpılmaz. Bu durumu yakalamak için `ref` yerine sabit sayı verin."],
-            ["Etiketli veri", "Kırpma, zaman etiketlerini kaydırır. `sinir[0] / sr` değerini bütün etiketlerden çıkarın."]
+            ["Tümüyle sessiz dosya", "Referans sinyalin kendisi olduğu için sessiz dosya \"tepesine göre\" gürültülü sayılır ve hiç kırpılmaz. Bu durumu yakalamak için `ref` yerine sabit sayı ver."],
+            ["Etiketli veri", "Kırpma, zaman etiketlerini kaydırır. `sinir[0] / sr` değerini bütün etiketlerden çıkar."]
           ],
           bkz: ["librosa.effects.split", "librosa.feature.rms"],
           ara: "sessizlik kırpma temizleme"
@@ -283,7 +283,7 @@ top_db=20: 5.33 -> 3.04 sn [    0 67072]`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Sesi sessizliklerden böler ve sesli bölümlerin sınırlarını verir.",
-          metin: ["Konuşma kaydını cümlelere ayırmak gibidir. Sesi kesmez, nerelerden kesmeniz gerektiğini söyler."],
+          metin: ["Konuşma kaydını cümlelere ayırmak gibidir. Sesi kesmez, nerelerden kesmen gerektiğini söyler."],
           neZaman: "Uzun kaydı parçalara ayırırken, sessiz kısımları atarken ya da tek tek notaları çıkarırken.",
           imza: ["y", "*", "top_db=60", "ref=np.max", "frame_length=2048", "hop_length=512", "aggregate=np.max"],
           parametreler: [
@@ -307,7 +307,7 @@ print(f"{len(y) / sr:.1f} sn -> {len(yalniz_ses) / sr:.1f} sn")`,
           cikti: String.raw`(6, 2) ilk üç: [[0.3, 2.93], [3.37, 4.55], [4.76, 6.64]]
 14.8 sn -> 13.0 sn`,
           sekil: [],
-          notlar: ["Çok kısa boşluklarda da böler. Birbirine 200 ms'den yakın aralıkları sonradan siz birleştirin."],
+          notlar: ["Çok kısa boşluklarda da böler. Birbirine 200 ms'den yakın aralıkları sonradan sen birleştir."],
           ileri: [
             ["Bir enerji eşiğidir", "Konuşma etkinliği algılayıcı (VAD) değildir; fan gürültüsünü ses, fısıltıyı sessizlik sayabilir. Konuşma için `silero-vad` gibi öğrenilmiş bir araç daha güvenilirdir."]
           ],
@@ -342,8 +342,8 @@ for ad, x in (("özgün", y), ("ön vurgulu", yp)):
           sekil: [],
           notlar: [],
           ileri: [
-            ["Hıza bağlılık", "0.97 katsayısı 16 kHz konuşma geleneğinden gelir. 44100 Hz'te aynı katsayı çok daha yüksek frekansta etkili olur; farklı hızlı verileri karıştırırken önce yeniden örnekleyin."],
-            ["Blok işleme", "`zf` değerini sonraki blokta `zi` olarak verin; aksi halde her blok başında küçük bir sıçrama oluşur."]
+            ["Hıza bağlılık", "0.97 katsayısı 16 kHz konuşma geleneğinden gelir. 44100 Hz'te aynı katsayı çok daha yüksek frekansta etkili olur; farklı hızlı verileri karıştırırken önce yeniden örnekle."],
+            ["Blok işleme", "`zf` değerini sonraki blokta `zi` olarak ver; aksi halde her blok başında küçük bir sıçrama oluşur."]
           ],
           bkz: ["librosa.effects.deemphasis", "librosa.lpc", "librosa.feature.mfcc"],
           ara: "ön vurgu tiz yükseltme süzgeç"
@@ -359,7 +359,7 @@ for ad, x in (("özgün", y), ("ön vurgulu", yp)):
           parametreler: [
             ["y", "ndarray [shape=(..., n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
             ["coef", "sayı > 0", "0.97", "anahtar", "`preemphasis`'te kullanılan katsayı."],
-            ["zi", "sayı", "None", "anahtar", "Süzgecin başlangıç durumu. `preemphasis`'e verdiyseniz aynısını yazın."],
+            ["zi", "sayı", "None", "anahtar", "Süzgecin başlangıç durumu. `preemphasis`'e verdiysen aynısını yaz."],
             ["return_zf", "bool", "False", "anahtar", "`True` ise son durum da döner."]
           ],
           doner: "`y_out`; `return_zf=True` ise `(y_out, zf)`.",
@@ -386,7 +386,7 @@ print("en büyük hata:", float(np.abs(y - geri).max()))`,
           imza: ["y", "*", "sr", "rate=5.0", "depth=0.5", "mode='sine'", "phase=0.0", "kind='linear'", "n_fft=2048", "hop_length=None", "win_length=None", "window='hann'", "center=True", "pad_mode='constant'"],
           parametreler: [
             ["y", "ndarray [shape=(..., n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", null, "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", null, "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["rate", "float > 0", "5.0", "anahtar", "Titreşim hızı (Hz)."],
             ["depth", "float > 0", "0.5", "anahtar", "Sapma (yarım ton). 0.5, artı eksi 50 sent demektir."],
             ["mode", "{'sine', 'triangle'}", "'sine'", "anahtar", "Titreşim biçimi: `\"sine\"` ya da `\"triangle\"`."],
@@ -421,7 +421,7 @@ plt.show()`,
               boy: 360
             }
           ],
-          notlar: ["Örnekte ölçülen aralık, kuramsal 427–453 Hz'ten dardır; `yin` penceresi (≈93 ms) hızlı titreşimi yumuşatır. Vibrato ölçerken `frame_length`'i küçültün."],
+          notlar: ["Örnekte ölçülen aralık, kuramsal 427–453 Hz'ten dardır; `yin` penceresi (≈93 ms) hızlı titreşimi yumuşatır. Vibrato ölçerken `frame_length`'i küçült."],
           ileri: [
             ["Gerçek değerler", "Klasik şan ve yaylılarda vibrato hızı çoğunlukla 5–7 Hz arasındadır; sapma genellikle artı eksi bir yarım tonu aşmaz."]
           ],
@@ -438,7 +438,7 @@ plt.show()`,
           imza: ["y", "*", "sr", "rate=5.0", "depth=0.5", "mode='sine'", "phase=0.0"],
           parametreler: [
             ["y", "ndarray [shape=(..., n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", null, "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", null, "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["rate", "float > 0", "5.0", "anahtar", "Titreşim hızı (Hz)."],
             ["depth", "float, [0.0, 1.0]", "0.5", "anahtar", "0 etkisiz, 1 tam sessizliğe kadar iner."],
             ["mode", "{'sine', 'triangle', 'square'}", "'sine'", "anahtar", "`\"sine\"`, `\"triangle\"` ya da `\"square\"`."],

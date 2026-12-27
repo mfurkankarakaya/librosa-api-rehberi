@@ -4,7 +4,7 @@ REHBER.modul({
   id: "display",
   ad: "Görselleştirme",
   en: "Display",
-  giris: ["Sayıları okunur grafiklere çevirir. Bütün fonksiyonlar Matplotlib üzerine kuruludur; yaptıkları asıl iş eksenleri doğru birimle (saniye, Hz, nota, vuruş/dakika) etiketlemektir.", "Matplotlib, librosa'nın zorunlu bağımlılığı değildir. Eksikse `pip install matplotlib` ile kurun."],
+  giris: ["Sayıları okunur grafiklere çevirir. Bütün fonksiyonlar Matplotlib üzerine kuruludur; yaptıkları asıl iş eksenleri doğru birimle (saniye, Hz, nota, vuruş/dakika) etiketlemektir.", "Matplotlib, librosa'nın zorunlu bağımlılığı değildir. Eksikse `pip install matplotlib` ile kur."],
   bolumler: [
     {
       id: "viz",
@@ -17,19 +17,19 @@ REHBER.modul({
           tur: "fonksiyon",
           etiket: [],
           ozet: "Spektrogram, kroma, CQT, tempogram gibi matrisleri doğru eksenlerle çizer.",
-          metin: ["Matris yalnızca satır ve sütundur; kaçıncı satırın kaç Hz olduğunu bilmez. `specshow`'a satırların ne anlama geldiğini `y_axis` ile söylersiniz, o da eksenleri sizin yerinize yazar.", "En sık kullanılanlar: STFT için `\"log\"` ya da `\"linear\"`, mel için `\"mel\"`, CQT için `\"cqt_note\"`, kroma için `\"chroma\"`, tempogram için `\"tempo\"`. Zaman ekseni için `x_axis=\"time\"` yeterlidir."],
+          metin: ["Matris yalnızca satır ve sütundur; kaçıncı satırın kaç Hz olduğunu bilmez. `specshow`'a satırların ne anlama geldiğini `y_axis` ile söylersin, o da eksenleri senin yerine yazar.", "En sık kullanılanlar: STFT için `\"log\"` ya da `\"linear\"`, mel için `\"mel\"`, CQT için `\"cqt_note\"`, kroma için `\"chroma\"`, tempogram için `\"tempo\"`. Zaman ekseni için `x_axis=\"time\"` yeterlidir."],
           neZaman: "İki boyutlu her özelliği çizerken. MIR yazılarındaki şekillerin çoğu bu fonksiyonla üretilir.",
           imza: ["data", "*", "x_coords=None", "y_coords=None", "x_axis=None", "y_axis=None", "vscale=None", "sr=22050", "hop_length=512", "n_fft=None", "win_length=None", "fmin=None", "fmax=None", "tempo_min=16", "tempo_max=480", "tuning=0.0", "bins_per_octave=12", "key='C:maj'", "fifths_base='C'", "Sa=None", "mela=None", "thaat=None", "auto_aspect=True", "htk=False", "unicode=True", "intervals=None", "unison=None", "top_db=80.0", "cmap_seq='magma'", "cmap_bool='gray_r'", "cmap_div='coolwarm'", "cmap_cyclic='twilight_shifted'", "div_thresh=0.0", "ax=None", "**kwargs"],
           parametreler: [
-            ["data", "ndarray [shape=(d, n)]", null, "", "Çizilecek matris, `(d, n)`. Çok kanallı veride tek kanal seçin ya da `librosa.display.multiplot` kullanın."],
-            ["x_coords", "ndarray [shape=data.shape[0 veya 1]]", "None", "anahtar", "Sütunların konumlarını kendiniz verin (ör. vuruşa eşlenmiş özelliklerde vuruş zamanları)."],
-            ["y_coords", "ndarray [shape=data.shape[0 veya 1]]", "None", "anahtar", "Satırların konumlarını kendiniz verin."],
+            ["data", "ndarray [shape=(d, n)]", null, "", "Çizilecek matris, `(d, n)`. Çok kanallı veride tek kanal seç ya da `librosa.display.multiplot` kullan."],
+            ["x_coords", "ndarray [shape=data.shape[0 veya 1]]", "None", "anahtar", "Sütunların konumlarını kendin ver (ör. vuruşa eşlenmiş özelliklerde vuruş zamanları)."],
+            ["y_coords", "ndarray [shape=data.shape[0 veya 1]]", "None", "anahtar", "Satırların konumlarını kendin ver."],
             ["x_axis", "None veya str", "None", "anahtar", "Yatay eksen türü: `\"time\"`, `\"s\"`, `\"ms\"`, `\"frames\"`, `\"lag\"`, `\"tempo\"` ..."],
             ["y_axis", "None veya str", "None", "anahtar", "Dikey eksen türü: `\"log\"`, `\"linear\"`, `\"mel\"`, `\"cqt_note\"`, `\"chroma\"`, `\"chroma_fifths\"`, `\"tempo\"`, `\"tonnetz\"` ..."],
-            ["vscale", "str", "None", "anahtar", "Değer dönüşümü: `\"dB\"`, `\"dB[power]\"`, `\"dBFS\"`, `\"dBFS[power]\"`, `\"phase\"`, `\"dphase\"`. Verilirse dB'ye ayrıca çevirmeniz gerekmez."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
-            ["hop_length", "int > 0", "512", "anahtar", "Zaman ekseni bununla hesaplanır; veriyi üretirken kullandığınız değer olmalı."],
-            ["n_fft", "int > 0 veya None", "None", "anahtar", "Satır sayısından bulunur; yalnız tek sayıysa verin."],
+            ["vscale", "str", "None", "anahtar", "Değer dönüşümü: `\"dB\"`, `\"dB[power]\"`, `\"dBFS\"`, `\"dBFS[power]\"`, `\"phase\"`, `\"dphase\"`. Verilirse dB'ye ayrıca çevirmen gerekmez."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["hop_length", "int > 0", "512", "anahtar", "Zaman ekseni bununla hesaplanır; veriyi üretirken kullandığın değer olmalı."],
+            ["n_fft", "int > 0 veya None", "None", "anahtar", "Satır sayısından bulunur; yalnız tek sayıysa ver."],
             ["win_length", "int > 0 veya None", "None", "anahtar", "Fourier tempogramında tek sayı pencere için."],
             ["fmin", "float > 0, str veya None", "None", "anahtar", "En alt satırın frekansı. CQT/VQT eksenlerinde varsayılan C1'dir."],
             ["fmax", "float > 0, str veya None", "None", "anahtar", "Mel ekseninin üst sınırı."],
@@ -56,7 +56,7 @@ REHBER.modul({
             ["ax", "matplotlib.axes.Axes veya None", "None", "anahtar", "Çizilecek eksen. `None` ise geçerli eksen."],
             ["**kwargs", "anahtar kelime argümanları", null, "", "`matplotlib.pyplot.pcolormesh`'e iletilir."]
           ],
-          doner: "`QuadMesh` nesnesi. Renk çubuğu eklemek için saklayın.",
+          doner: "`QuadMesh` nesnesi. Renk çubuğu eklemek için sakla.",
           kod: String.raw`import librosa
 import numpy as np
 import matplotlib.pyplot as plt
@@ -83,12 +83,12 @@ plt.show()`,
               boy: 690
             }
           ],
-          notlar: ["`hop_length`, `sr`, `fmin`, `bins_per_octave` değerlerini veriyi üretirken kullandıklarınızla **aynı** verin. Uyuşmazlık hata vermez, eksenleri yanlış yazar.", "`D` karmaşıksa önce `np.abs(D)` alın; dB'ye çevirmeyi unutursanız resim neredeyse tamamen siyah görünür."],
+          notlar: ["`hop_length`, `sr`, `fmin`, `bins_per_octave` değerlerini veriyi üretirken kullandıklarınla **aynı** ver. Uyuşmazlık hata vermez, eksenleri yanlış yazar.", "`D` karmaşıksa önce `np.abs(D)` al; dB'ye çevirmeyi unutursan resim neredeyse tamamen siyah görünür."],
           ileri: [
-            ["`vscale` ile elle dönüşüm farkı", "1.0'dan beri `vscale=\"dBFS\"` yazmak `amplitude_to_db(np.abs(S), ref=np.max)` yerine geçer. Veri mel gibi güç ölçeğindeyse mutlaka `[power]` ekleyin; aksi halde dB aralığı iki kat görünür."],
-            ["Dosyalar arası karşılaştırma", "Her şekil kendi renk aralığını seçer. Yan yana koyacağınız resimlerde `vmin` ve `vmax` değerlerini `kwargs` ile sabitleyin."],
-            ["Beşliler çemberi görünümü", "1.1 ile gelen `y_axis=\"chroma_fifths\"` satırları do–sol–re–la… sırasına dizer; yakın tonaliteler komşu satırlara düşer. Bu eksen veriyi yeniden sıralar, bu yüzden `\"chroma\"` ekseniyle `sharey` yapmayın."],
-            ["Yayın için çıktı", "Ağ yapısı rasterleştirilir (`rasterized=True`), böylece PDF dosyaları küçük kalır ve yazılar vektörel olur. Kaydederken `dpi=300` verin."]
+            ["`vscale` ile elle dönüşüm farkı", "1.0'dan beri `vscale=\"dBFS\"` yazmak `amplitude_to_db(np.abs(S), ref=np.max)` yerine geçer. Veri mel gibi güç ölçeğindeyse mutlaka `[power]` ekle; aksi halde dB aralığı iki kat görünür."],
+            ["Dosyalar arası karşılaştırma", "Her şekil kendi renk aralığını seçer. Yan yana koyacağın resimlerde `vmin` ve `vmax` değerlerini `kwargs` ile sabitle."],
+            ["Beşliler çemberi görünümü", "1.1 ile gelen `y_axis=\"chroma_fifths\"` satırları do–sol–re–la… sırasına dizer; yakın tonaliteler komşu satırlara düşer. Bu eksen veriyi yeniden sıralar, bu yüzden `\"chroma\"` ekseniyle `sharey` yapma."],
+            ["Yayın için çıktı", "Ağ yapısı rasterleştirilir (`rasterized=True`), böylece PDF dosyaları küçük kalır ve yazılar vektörel olur. Kaydederken `dpi=300` ver."]
           ],
           bkz: ["librosa.display.multiplot", "librosa.display.colorbar_db", "librosa.display.infer_cmap", "librosa.amplitude_to_db"],
           ara: "spektrogram çizme grafik görsel plot"
@@ -98,12 +98,12 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Dalga formunu çizer; yakınlaştırınca örnekleri, uzaklaştırınca zarfı gösterir.",
-          metin: ["Beş dakikalık bir kayıtta altı milyondan çok nokta vardır; hepsini çizmek hem yavaş hem anlamsızdır. `waveshow` uzaktan bakarken yalnız dış hatları çizer, yeterince yaklaştığınızda gerçek örneklere geçer."],
-          neZaman: "Bir kaydın genel dinamiğini, sessiz bölümlerini ve ataklarını göz ucuyla görmek istediğinizde.",
+          metin: ["Beş dakikalık bir kayıtta altı milyondan çok nokta vardır; hepsini çizmek hem yavaş hem anlamsızdır. `waveshow` uzaktan bakarken yalnız dış hatları çizer, yeterince yaklaştığında gerçek örneklere geçer."],
+          neZaman: "Bir kaydın genel dinamiğini, sessiz bölümlerini ve ataklarını göz ucuyla görmek istediğinde.",
           imza: ["y", "*", "sr=22050", "max_points=11025", "axis='time'", "offset=0.0", "marker=''", "where='post'", "label=None", "transpose=False", "mask=None", "ax=None", "invert=False", "invert_color=None", "**kwargs"],
           parametreler: [
             ["y", "ndarray [shape=(n,) veya (2,n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["max_points", "int > 0", "11025", "anahtar", "Bundan az örnek görünüyorsa ham örnekler, çoksa zarf çizilir."],
             ["axis", "str veya None", "'time'", "anahtar", "Zaman ekseni biçimi: `\"time\"`, `\"s\"`, `\"ms\"`, `\"m\"`, `\"h\"`, `\"lag\"` ya da `None`."],
             ["offset", "float", "0.0", "anahtar", "Çizimin başlayacağı saniye; kesit çizerken gerçek zamanı göstermek için."],
@@ -111,7 +111,7 @@ plt.show()`,
             ["where", "{'pre', 'mid', 'post'}", "'post'", "anahtar", "Basamak çiziminde ara değer yönü: `\"pre\"`, `\"mid\"`, `\"post\"`."],
             ["label", "str veya None", "None", "anahtar", "Lejant etiketi."],
             ["transpose", "bool", "False", "anahtar", "`True` ise dikey çizer."],
-            ["mask", "ndarray [shape=(n,)] veya None", "None", "anahtar", "`wavef0`'ın kullandığı maske; doğrudan kullanmanız önerilmez."],
+            ["mask", "ndarray [shape=(n,)] veya None", "None", "anahtar", "`wavef0`'ın kullandığı maske; doğrudan kullanman önerilmez."],
             ["ax", "matplotlib.axes.Axes veya None", "None", "anahtar", "Çizilecek eksen."],
             ["invert", "bool", "False", "anahtar", "`True` ise ön plan ile arka plan yer değiştirir."],
             ["invert_color", "str, demet, None", "None", "anahtar", "Ters görünümde dalganın rengi."],
@@ -139,7 +139,7 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["Stereo girdi 1.1'de kullanımdan kaldırıldı, 1.2'de silinecek. Kanalları ayrı göstermek için `librosa.display.multiplot` kullanın."],
+          notlar: ["Stereo girdi 1.1'de kullanımdan kaldırıldı, 1.2'de silinecek. Kanalları ayrı göstermek için `librosa.display.multiplot` kullan."],
           ileri: [
             ["Zarf görünümü yanıltabilir", "Çizilen zarf simetriktir: mutlak tepe değeri yukarı ve aşağı yansıtılır. Doğru akım kayması ya da asimetrik dalga biçimi bu görünümde görülmez. 1.2 sürümünde varsayılanın işaretli alt/üst zarfa döneceği duyuruldu."],
             ["Etkileşimli kullanım", "Jupyter'de `%matplotlib widget` ile yakınlaştırdıkça görünüm kendiliğinden değişir; sabit resimlerde ise karar çizim anındaki `xlim`'e göre verilir."]
@@ -152,12 +152,12 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: ["yeni10"],
           ozet: "Dalga formunu müzik uygulamalarındaki gibi çubuklarla çizer.",
-          metin: ["Sesli mesajlarda gördüğünüz yuvarlak uçlu çubukların aynısıdır. Ayrıntı değil izlenim verir; küçük alanlarda çok daha temiz görünür."],
+          metin: ["Sesli mesajlarda gördüğün yuvarlak uçlu çubukların aynısıdır. Ayrıntı değil izlenim verir; küçük alanlarda çok daha temiz görünür."],
           neZaman: "Sunum, afiş, web sayfası ya da ders materyali için sade bir dalga görseli isterken.",
           imza: ["y", "*", "sr=22050", "n_bars=100", "gap_ratio=0.4", "rounding_ratio=0.5", "axis='time'", "offset=0.0", "invert=False", "invert_color=None", "transpose=False", "label=None", "ax=None", "**patch_kwargs"],
           parametreler: [
             ["y", "ndarray [shape=(n,) veya (2,n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["n_bars", "int > 0", "100", "anahtar", "Çubuk sayısı."],
             ["gap_ratio", "float, [0, 1]", "0.4", "anahtar", "Çubuk genişliğinin ne kadarının boşluk bırakılacağı (0–1)."],
             ["rounding_ratio", "float, [0, 1]", "0.5", "anahtar", "Köşe yuvarlaklığı; 0 dikdörtgen, 0.5 yuvarlak uç."],
@@ -187,9 +187,9 @@ plt.show()`,
               boy: 270
             }
           ],
-          notlar: ["Stereo girdi 1.1'de kullanımdan kaldırıldı; kanalları ayrı çizin."],
+          notlar: ["Stereo girdi 1.1'de kullanımdan kaldırıldı; kanalları ayrı çiz."],
           ileri: [
-            ["Ölçüm için değil", "Her çubuk bölmesinin mutlak tepesidir. Kısa bir tıklama bütün çubuğu yükseltir; karşılaştırmalı dinamik incelemesi için `librosa.feature.rms` çizin."]
+            ["Ölçüm için değil", "Her çubuk bölmesinin mutlak tepesidir. Kısa bir tıklama bütün çubuğu yükseltir; karşılaştırmalı dinamik incelemesi için `librosa.feature.rms` çiz."]
           ],
           bkz: ["librosa.display.waveshow", "librosa.display.waveloop"],
           ara: "çubuk dalga sesli mesaj görsel"
@@ -205,7 +205,7 @@ plt.show()`,
           parametreler: [
             ["y", "ndarray [shape=(n,) veya (2,n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
             ["f0", "ndarray [shape=(m,)]", null, "anahtar", "Kare başına temel frekans (Hz). `NaN` kareler çizilmez."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["hop_length", "int > 0", "512", "anahtar", "`f0` hesaplanırken kullanılan atlama uzunluğu."],
             ["bins_per_octave", "int > 0", "12", "anahtar", "Kalınlığın ölçeği; küçük değer dalgayı daha şişkin gösterir."],
             ["time_axis", "str", "'time'", "anahtar", "Zaman ekseni biçimi."],
@@ -241,9 +241,9 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["`f0` ile aynı `sr` ve `hop_length` değerlerini verin."],
+          notlar: ["`f0` ile aynı `sr` ve `hop_length` değerlerini ver."],
           ileri: [
-            ["Perde doğruluğu", "Çizim yalnız `f0`'ı gösterir, denetlemez. Oktav hatalarını görmek için aynı eksende CQT üzerine `f0` çizin."]
+            ["Perde doğruluğu", "Çizim yalnız `f0`'ı gösterir, denetlemez. Oktav hatalarını görmek için aynı eksende CQT üzerine `f0` çiz."]
           ],
           bkz: ["librosa.pyin", "librosa.display.waveshow", "librosa.display.Transformf0"],
           ara: "perde çizgisi melodi görsel f0"
@@ -258,7 +258,7 @@ plt.show()`,
           imza: ["y", "*", "sr=22050", "duration=None", "r_range=(0.5, 1.0)", "method='waveshow'", "offset=0.0", "peak_norm=True", "time_axis='time'", "theta_offset=1.5707963267948966", "direction='clockwise'", "decorate=True", "ax=None", "**kwargs"],
           parametreler: [
             ["y", "ndarray [shape=(n,) veya (2,n)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["duration", "float > 0 veya None", "None", "anahtar", "Bir tam turun süresi. `None` ise sinyalin süresi. Sinyal bundan uzun olamaz."],
             ["r_range", "(float, float) demeti", "(0.5, 1.0)", "anahtar", "Dalganın çizileceği iç ve dış yarıçap."],
             ["method", "{'waveshow', 'wavebars'}", "'waveshow'", "anahtar", "`\"waveshow\"` ya da `\"wavebars\"`."],
@@ -268,7 +268,7 @@ plt.show()`,
             ["theta_offset", "float", "1.5707963267948966", "anahtar", "Sıfırıncı saniyenin açısı. `π/2` saat 12 yönüdür."],
             ["direction", "{'clockwise', 'counterclockwise', -1, 1}", "'clockwise'", "anahtar", "`\"clockwise\"` ya da `\"counterclockwise\"`."],
             ["decorate", "bool", "True", "anahtar", "`False` ise eksene dokunmaz; iç içe birkaç halka çizerken kullanışlıdır."],
-            ["ax", "matplotlib.axes.Axes veya None", "None", "anahtar", "Kutupsal eksen. Boş bir dik eksen verirseniz kutupsala çevrilir."],
+            ["ax", "matplotlib.axes.Axes veya None", "None", "anahtar", "Kutupsal eksen. Boş bir dik eksen verirsen kutupsala çevrilir."],
             ["**kwargs", "", null, "", "Seçilen çizim fonksiyonuna iletilir."]
           ],
           doner: "`AdaptiveWaveplot` ya da `PatchCollection`.",
@@ -291,9 +291,9 @@ plt.show()`,
               boy: 570
             }
           ],
-          notlar: ["İçinde çizim bulunan dik eksene uygulanamaz; `ParameterValueError` alırsınız."],
+          notlar: ["İçinde çizim bulunan dik eksene uygulanamaz; `ParameterValueError` alırsın."],
           ileri: [
-            ["Usul gösterimi", "Döngüyü ölçü uzunluğunda kesip `time_axis=9` verirseniz kadran 9 zamana bölünür; aksak usullerde vuruşların yerini görmek için uygundur. Ölçü sınırlarını `librosa.beat.beat_track` ile bulabilirsiniz ama aksak usullerde sonucu elle doğrulayın."]
+            ["Usul gösterimi", "Döngüyü ölçü uzunluğunda kesip `time_axis=9` verirsen kadran 9 zamana bölünür; aksak usullerde vuruşların yerini görmek için uygundur. Ölçü sınırlarını `librosa.beat.beat_track` ile bulabilirsin ama aksak usullerde sonucu elle doğrula."]
           ],
           bkz: ["librosa.display.waveshow", "librosa.display.wavebars"],
           ara: "döngü loop daire dairesel polar usul"
@@ -303,7 +303,7 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: ["yeni10"],
           ozet: "Birden çok dalgayı ya da spektrogramı alt alta ya da yan yana çizer.",
-          metin: ["Stereo kaydın iki kanalı, çok izli bir kaydın çalgıları ya da karşılaştıracağınız birkaç spektrogram için döngü yazma derdini ortadan kaldırır."],
+          metin: ["Stereo kaydın iki kanalı, çok izli bir kaydın çalgıları ya da karşılaştıracağın birkaç spektrogram için döngü yazma derdini ortadan kaldırır."],
           neZaman: "Çok kanallı verileri ya da aynı kaydın farklı işlenmiş hallerini karşılaştırırken.",
           imza: ["func", "*data", "axes=None", "fig=None", "orient='v'", "share_properties=None", "fig_kw=None", "sharex=None", "sharey=None", "label_outer=None", "labels=None", "titles=None", "prop_cycle=None", "**kwargs"],
           parametreler: [
@@ -344,7 +344,7 @@ plt.show()`,
           ],
           notlar: [],
           ileri: [
-            ["Spektrogramlarda renk aralığı", "`\"specshow\"` ile her panel kendi aralığını seçer. Adil karşılaştırma için `vmin`/`vmax` verin ya da veriyi önceden ortak `ref` ile dB'ye çevirin."]
+            ["Spektrogramlarda renk aralığı", "`\"specshow\"` ile her panel kendi aralığını seçer. Adil karşılaştırma için `vmin`/`vmax` ver ya da veriyi önceden ortak `ref` ile dB'ye çevir."]
           ],
           bkz: ["librosa.display.specshow", "librosa.display.waveshow", "librosa.display.legend_for_axes"],
           ara: "çoklu çizim panel kanal karşılaştırma subplot"
@@ -395,7 +395,7 @@ plt.show()`,
           ],
           notlar: [],
           ileri: [
-            ["Ortak çubuk", "Birkaç panel için tek çubuk isterseniz `ax=eksen_dizisi` verin; bu ancak panellerin `vmin`/`vmax` değerleri aynıysa doğru olur."]
+            ["Ortak çubuk", "Birkaç panel için tek çubuk istersen `ax=eksen_dizisi` ver; bu ancak panellerin `vmin`/`vmax` değerleri aynıysa doğru olur."]
           ],
           bkz: ["librosa.display.specshow", "librosa.display.colorbar_phase"],
           ara: "renk çubuğu colorbar desibel"
@@ -406,7 +406,7 @@ plt.show()`,
           etiket: ["yeni10"],
           ozet: "Faz görselleri için π katlarıyla etiketlenmiş renk çubuğu ekler.",
           metin: ["Fazda 3.14 yerine π görmek ister insan; bu fonksiyon işaretleri π/4 adımlarıyla yazar."],
-          neZaman: "`vscale=\"phase\"` ya da `\"dphase\"` ile çizdiğiniz görsellerde.",
+          neZaman: "`vscale=\"phase\"` ya da `\"dphase\"` ile çizdiğin görsellerde.",
           imza: ["im", "*", "numticks=9", "ax=None", "fig=None", "**kwargs"],
           parametreler: [
             ["im", "matplotlib.cm.ScalarMappable", null, "", "`specshow`'un döndürdüğü nesne."],
@@ -438,7 +438,7 @@ plt.show()`,
           ],
           notlar: [],
           ileri: [
-            ["Faz farkı neden daha okunaklı?", "Ham faz her karede döner ve gürültü gibi görünür. `\"dphase\"`, sabit frekans varsayımından sapmayı gösterir: durağan harmonikler sıfıra yakın düz bantlar, onsetler ani kırılmalar olarak ortaya çıkar."]
+            ["Faz farkı neden daha okunaklı?", "Ham faz her karede döner ve gürültü gibi görünür. `\"dphase\"`, sabit frekans varsayımından sapmayı gösterir: durağan armonikler sıfıra yakın düz bantlar, onsetler ani kırılmalar olarak ortaya çıkar."]
           ],
           bkz: ["librosa.display.specshow", "librosa.display.colorbar_db", "librosa.util.phasor"],
           ara: "faz renk çubuğu pi radyan"
@@ -448,7 +448,7 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: ["yeni10"],
           ozet: "Çizginin çevresine kontrast bir kenar ekler; koyu görüntüde de açık görüntüde de okunur kalır.",
-          metin: ["Haritalarda yol adlarının etrafındaki ince beyaz çerçeveyi düşünün. Alttaki resmin parlaklığına bakıp rengi kendisi seçer."],
+          metin: ["Haritalarda yol adlarının etrafındaki ince beyaz çerçeveyi düşün. Alttaki resmin parlaklığına bakıp rengi kendisi seçer."],
           neZaman: "Spektrogram üzerine perde çizgisi, onset işareti ya da yazı eklerken.",
           imza: ["*", "artist=None", "ax=None", "color=None", "bright_color='white'", "dark_color='black'", "luminance_threshold=0.5", "**kwargs"],
           parametreler: [
@@ -496,7 +496,7 @@ plt.show()`,
           etiket: ["yeni10"],
           ozet: "Veriye bakıp uygun renk haritasını seçer.",
           metin: ["Üç durum vardır: değerler evet/hayır ise siyah-beyaz, hem artı hem eksi ise iki uçlu, yalnız tek yönlü ise düz artan bir harita."],
-          neZaman: "Kendi `pcolormesh` ya da `imshow` çizimlerinizde librosa'nın renk kurallarına uymak istediğinizde.",
+          neZaman: "Kendi `pcolormesh` ya da `imshow` çizimlerinde librosa'nın renk kurallarına uymak istediğinde.",
           imza: ["data", "*", "robust=True", "cmap_seq='magma'", "cmap_bool='gray_r'", "cmap_div='coolwarm'", "div_thresh=0.0"],
           parametreler: [
             ["data", "ndarray", null, "", "Girdi verisi."],
@@ -519,7 +519,7 @@ coolwarm`,
           sekil: [],
           notlar: ["Eski adı `librosa.display.cmap` 1.1'de kaldırıldı."],
           ileri: [
-            ["Algısal doğruluk", "Varsayılan `magma` algısal olarak düzgündür ve gri tonlu baskıda sırasını korur. `jet` gibi haritalar veride olmayan sınırlar gösterir; akademik yayında kaçının."]
+            ["Algısal doğruluk", "Varsayılan `magma` algısal olarak düzgündür ve gri tonlu baskıda sırasını korur. `jet` gibi haritalar veride olmayan sınırlar gösterir; akademik yayında kaçın."]
           ],
           bkz: ["librosa.display.specshow"],
           ara: "renk haritası colormap palet"
@@ -563,7 +563,7 @@ plt.show()`,
           ],
           notlar: [],
           ileri: [
-            ["Konum", "`loc=\"outside ...\"` değerleri yalnız `layout=\"constrained\"` ile çalışır; şekli `plt.subplots(..., layout=\"constrained\")` ile oluşturun."]
+            ["Konum", "`loc=\"outside ...\"` değerleri yalnız `layout=\"constrained\"` ile çalışır; şekli `plt.subplots(..., layout=\"constrained\")` ile oluştur."]
           ],
           bkz: ["librosa.display.multiplot"],
           ara: "lejant etiket açıklama"
@@ -574,15 +574,15 @@ plt.show()`,
       id: "classes",
       ad: "Nesne başvurusu",
       en: "Display object reference",
-      giris: ["Eksen yazılarını üreten biçimleyiciler ve iki yardımcı sınıf. `specshow` bunları sizin yerinize kullanır; yalnız kendi Matplotlib çizimlerinizde elle gerekir."],
+      giris: ["Eksen yazılarını üreten biçimleyiciler ve iki yardımcı sınıf. `specshow` bunları senin yerine kullanır; yalnız kendi Matplotlib çizimlerinde elle gerekir."],
       fonksiyonlar: [
         {
           ad: "librosa.display.TimeFormatter",
           tur: "sınıf",
           etiket: [],
           ozet: "Zaman eksenini saniye, dakika ya da saat olarak yazar.",
-          metin: ["Eksen 5 saniyelikse saniye, 3 dakikalıksa `dakika:saniye` gösterir. Yakınlaştırdığınızda biçim kendiliğinden değişir."],
-          neZaman: "`plt.plot` ile çizdiğiniz bir özelliğin yatay eksenini düzgün zamanla yazmak istediğinizde.",
+          metin: ["Eksen 5 saniyelikse saniye, 3 dakikalıksa `dakika:saniye` gösterir. Yakınlaştırdığında biçim kendiliğinden değişir."],
+          neZaman: "`plt.plot` ile çizdiğin bir özelliğin yatay eksenini düzgün zamanla yazmak istediğinde.",
           imza: ["lag=False", "unit=None"],
           parametreler: [
             ["lag", "bool", "False", "", "`True` ise yarıdan sonrası negatif gecikme olarak yazılır."],
@@ -612,7 +612,7 @@ plt.show()`,
           ],
           notlar: [],
           ileri: [
-            ["Birim beklentisi", "Eksen verisi saniye olmalıdır. Kare numarası çizdiyseniz önce `librosa.frames_to_time` ile çevirin; biçimleyici dönüşüm yapmaz."]
+            ["Birim beklentisi", "Eksen verisi saniye olmalıdır. Kare numarası çizdiysen önce `librosa.frames_to_time` ile çevir; biçimleyici dönüşüm yapmaz."]
           ],
           bkz: ["librosa.display.waveshow", "librosa.frames_to_time"],
           ara: "zaman ekseni biçim dakika saniye"
@@ -622,8 +622,8 @@ plt.show()`,
           tur: "sınıf",
           etiket: [],
           ozet: "Hz değerlerini eksende nota adı olarak yazar.",
-          metin: ["440 yerine A4 görmek istediğinizde kullanılır. Eksen verisi yine Hz'tir, yalnız yazı değişir."],
-          neZaman: "Perde eğrilerini kendi grafiğinizde çizerken.",
+          metin: ["440 yerine A4 görmek istediğinde kullanılır. Eksen verisi yine Hz'tir, yalnız yazı değişir."],
+          neZaman: "Perde eğrilerini kendi grafiğinde çizerken.",
           imza: ["octave=True", "major=True", "key='C:maj'", "unicode=True"],
           parametreler: [
             ["octave", "bool", "True", "", "Oktav numarası yazılsın mı?"],
@@ -666,7 +666,7 @@ plt.show()`,
           tur: "sınıf",
           etiket: [],
           ozet: "Hz değerlerini Hint müziği svara adlarıyla yazar.",
-          metin: ["Nota adları mutlak yüksekliktir, svara ise toniğe göre görelidir; bu yüzden toniğin (Sa) frekansını vermeniz gerekir."],
+          metin: ["Nota adları mutlak yüksekliktir, svara ise toniğe göre görelidir; bu yüzden toniğin (Sa) frekansını vermen gerekir."],
           neZaman: "Hindustani ya da Karnatik müzik perde grafiklerinde.",
           imza: ["Sa", "octave=True", "major=True", "abbr=False", "mela=None", "unicode=True"],
           parametreler: [
@@ -712,7 +712,7 @@ plt.show()`,
           etiket: [],
           ozet: "Ekseni Functional Just System (FJS) nota yazımıyla etiketler.",
           metin: ["FJS, tam oranlı aralıkları (3/2, 5/4 gibi) sıradan nota adlarına küçük üst ve alt simgeler ekleyerek yazar. Böylece Pisagor üçlüsü ile doğal üçlü farklı görünür."],
-          neZaman: "`librosa.vqt` ile tam (just) akort kullandığınız çizimlerde; `y_axis=\"vqt_fjs\"` bunu kendiliğinden yapar.",
+          neZaman: "`librosa.vqt` ile tam (just) akort kullandığın çizimlerde; `y_axis=\"vqt_fjs\"` bunu kendiliğinden yapar.",
           imza: ["*", "fmin", "n_bins", "bins_per_octave", "intervals", "major=True", "unison=None", "unicode=True"],
           parametreler: [
             ["fmin", "float", null, "anahtar", "Birim sesin frekansı."],
@@ -756,7 +756,7 @@ plt.show()`,
           etiket: [],
           ozet: "Logaritmik frekans eksenini Hz sayılarıyla yazar.",
           metin: ["Matplotlib'in `10³` biçimindeki yazımı yerine `1024` gibi doğrudan sayılar gösterir."],
-          neZaman: "CQT benzeri logaritmik eksenlerde nota yerine Hz görmek istediğinizde.",
+          neZaman: "CQT benzeri logaritmik eksenlerde nota yerine Hz görmek istediğinde.",
           imza: ["major=True"],
           parametreler: [
             ["major", "bool", "True", "", "`False` ise yalnız görünen aralık 2 oktavdan darsa yazılır."]
@@ -793,8 +793,8 @@ plt.show()`,
           tur: "sınıf",
           etiket: [],
           ozet: "0–11 arası kroma satırlarını nota adlarıyla yazar.",
-          metin: ["Kroma matrisinde satır 0 do, satır 1 do diyezdir. Biçimleyici bu numaraları ada çevirir; tonaliteyi verirseniz doğru yazımı (la diyez mi, si bemol mü) seçer."],
-          neZaman: "Kroma verisini `imshow` ya da çubuk grafikle kendiniz çizerken.",
+          metin: ["Kroma matrisinde satır 0 do, satır 1 do diyezdir. Biçimleyici bu numaraları ada çevirir; tonaliteyi verirsen doğru yazımı (la diyez mi, si bemol mü) seçer."],
+          neZaman: "Kroma verisini `imshow` ya da çubuk grafikle kendin çizerken.",
           imza: ["key='C:maj'", "unicode=True"],
           parametreler: [
             ["key", "str", "'C:maj'", "", "Yazımı belirleyen tonalite."],
@@ -865,7 +865,7 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["Biçimleyici yalnız yazıları değiştirir. Kendi çiziminizde veriyi de `kroma[fmt.order_]` ile yeniden sıralayın; `specshow` bunu kendisi yapar."],
+          notlar: ["Biçimleyici yalnız yazıları değiştirir. Kendi çiziminde veriyi de `kroma[fmt.order_]` ile yeniden sırala; `specshow` bunu kendisi yapar."],
           ileri: [],
           bkz: ["librosa.display.ChromaFormatter", "librosa.display.specshow"],
           ara: "beşliler çemberi circle of fifths tonalite"
@@ -911,7 +911,7 @@ print([karnatik(i) for i in range(12)])`,
             ["intervals", "str veya [1, 2) aralığında float dizisi", null, "anahtar", "Aralık sistemi: ad ya da oran dizisi."],
             ["unison", "str", "'C'", "anahtar", "Birim sesin (tonik) adı."],
             ["unicode", "bool", "True", "anahtar", "`True` ise ♯ ♭ gibi Unicode simgeler, `False` ise `#` `b` gibi ASCII karakterler kullanılır."],
-            ["bins_per_octave", "int veya None", "None", "anahtar", "Oktavdaki kutu sayısı. `None` ise `intervals` dizisinden bulunur; ad verdiyseniz siz yazın."]
+            ["bins_per_octave", "int veya None", "None", "anahtar", "Oktavdaki kutu sayısı. `None` ise `intervals` dizisinden bulunur; ad verdiysen sen yaz."]
           ],
           doner: "Biçimleyici nesnesi.",
           kod: String.raw`import librosa
@@ -932,7 +932,7 @@ print([fmt(i) for i in range(12)])`,
           etiket: [],
           ozet: "Tonnetz eksenindeki altı boyutu adlandırır.",
           metin: ["Tonnetz çıktısının altı satırı beşli, küçük üçlü ve büyük üçlü çemberlerinin x ve y koordinatlarıdır; biçimleyici bunları yazar."],
-          neZaman: "`librosa.feature.tonnetz` çıktısını kendiniz çizerken; `y_axis=\"tonnetz\"` bunu kullanır.",
+          neZaman: "`librosa.feature.tonnetz` çıktısını kendin çizerken; `y_axis=\"tonnetz\"` bunu kullanır.",
           imza: [],
           parametreler: [],
           doner: "Biçimleyici nesnesi.",
@@ -953,14 +953,14 @@ print([fmt(i) for i in range(6)])`,
           etiket: [],
           ozet: "`waveshow`'un zarf ile örnek görünümü arasında geçiş yapmasını sağlayan sınıf.",
           metin: ["Perde arkasındaki görevlidir: eksenin sınırlarını izler, az örnek görünüyorsa ham çizgiyi, çok örnek görünüyorsa zarfı açar."],
-          neZaman: "Doğrudan oluşturmanız gerekmez. `waveshow`'un döndürdüğü nesneyi sonradan değiştirmek ya da eksenden ayırmak için kullanırsınız.",
+          neZaman: "Doğrudan oluşturman gerekmez. `waveshow`'un döndürdüğü nesneyi sonradan değiştirmek ya da eksenden ayırmak için kullanırsın.",
           imza: ["times", "y", "steps", "envelope", "sr=22050", "max_samples=11025", "transpose=False", "label=None", "pre_transform=None", "use_view_limits=True"],
           parametreler: [
             ["times", "ndarray", null, "", "Örneklerin zamanları (saniye)."],
             ["y", "ndarray", null, "", "Mono dalga örnekleri."],
             ["steps", "matplotlib.lines.Line2D", null, "", "Ham örnekleri çizen `Line2D` nesnesi."],
             ["envelope", "matplotlib.collections.PolyCollection", null, "", "Zarfı çizen `PolyCollection` nesnesi."],
-            ["sr", "sayı > 0", "22050", "", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["max_samples", "int > 0", "11025", "", "Ham görünümde çizilecek en fazla örnek sayısı."],
             ["transpose", "bool", "False", "", "`True` ise dikey çizim."],
             ["label", "str veya None", "None", "", "Lejant etiketi."],
@@ -990,7 +990,7 @@ zarf görünür mü? True`,
           ],
           notlar: [],
           ileri: [
-            ["Canlı şekillerde bellek", "Nesne eksenin sınır değişikliklerini dinler. Aynı eksende uzun süre yeniden çizim yapan uygulamalarda eski çizimleri kaldırmayı unutmayın; aksi halde diziler bellekte kalır."]
+            ["Canlı şekillerde bellek", "Nesne eksenin sınır değişikliklerini dinler. Aynı eksende uzun süre yeniden çizim yapan uygulamalarda eski çizimleri kaldırmayı unutma; aksi halde diziler bellekte kalır."]
           ],
           bkz: ["librosa.display.waveshow"],
           ara: "uyarlanır dalga sınıf"
@@ -1001,11 +1001,11 @@ zarf görünür mü? True`,
           etiket: ["yeni10"],
           ozet: "Dalga formunu perde eğrisi boyunca kaydıran Matplotlib dönüşümü.",
           metin: ["`wavef0`'ın kalbidir: her zaman noktasında dalgayı o anki perdenin yüksekliğine taşır."],
-          neZaman: "Kendi çizimlerinizi (örneğin bir güven aralığını) perde çizgisi boyunca bükmek istediğinizde.",
+          neZaman: "Kendi çizimlerini (örneğin bir güven aralığını) perde çizgisi boyunca bükmek istediğinde.",
           imza: ["f0", "*", "sr=22050", "hop_length=512", "bins_per_octave=12", "norm=1", "offset=0", "transpose=False", "is_inverted=False"],
           parametreler: [
             ["f0", "ndarray", null, "", "Kare başına temel frekans (Hz). `NaN` sessiz kare demektir."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["hop_length", "int > 0", "512", "anahtar", "`f0` kareleri arasındaki örnek sayısı."],
             ["bins_per_octave", "int > 0", "12", "anahtar", "Perde ekseninin ölçeği."],
             ["norm", "float", "1", "anahtar", "Genlik için normalleştirme çarpanı."],

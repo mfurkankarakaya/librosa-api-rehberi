@@ -4,7 +4,7 @@ REHBER.modul({
   id: "conversions",
   ad: "Zaman ve frekans dönüşümleri",
   en: "Time and frequency conversions",
-  giris: ["Birim çevirme fonksiyonları. Kısa ve sıkıcı görünürler ama MIR'daki sessiz hataların büyük bölümü elle yazılmış `* 512 / 22050` satırlarından çıkar. Dönüşümü fonksiyona bırakın ve `sr` ile `hop_length`'i her zaman açıkça verin."],
+  giris: ["Birim çevirme fonksiyonları. Kısa ve sıkıcı görünürler ama MIR'daki sessiz hataların büyük bölümü elle yazılmış `* 512 / 22050` satırlarından çıkar. Dönüşümü fonksiyona bırak ve `sr` ile `hop_length`'i her zaman açıkça ver."],
   bolumler: [
     {
       id: "time",
@@ -23,7 +23,7 @@ REHBER.modul({
           parametreler: [
             ["frames", "sayı veya ndarray [shape=(n,)]", null, "", "Kare numarası ya da kare numaraları dizisi."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
-            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde verin; `n_fft // 2` kadar kayma ekler."]
+            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde ver; `n_fft // 2` kadar kayma ekler."]
           ],
           doner: "Tamsayı örnek konumları; girdiyle aynı şekilde.",
           kod: String.raw`import librosa
@@ -40,7 +40,7 @@ print("ilk nota:", ilk_nota.shape)`,
 örnek: [ 1536  5120  8704 13312]
 ilk nota: (3584,)`,
           sekil: [],
-          notlar: ["Analizde kullandığınız `hop_length`'i verin; varsayılan 512'dir."],
+          notlar: ["Analizde kullandığın `hop_length`'i ver; varsayılan 512'dir."],
           ileri: [],
           bkz: ["librosa.samples_to_frames", "librosa.frames_to_time", "librosa.onset.onset_detect"],
           ara: "kare örnek çevirme"
@@ -50,14 +50,14 @@ ilk nota: (3584,)`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Kare numarasını saniyeye çevirir.",
-          metin: ["Bilgisayarın \"43. sütun\" dediği yerin insanca karşılığını verir: \"1,00. saniye\"."],
+          metin: ["Bilgisayarın \"43. sütun\" dediği yerin insanca karşılığını verir: \"yaklaşık 1. saniye\"."],
           neZaman: "Onset, vuruş ya da bölüm sınırlarını raporlarken ve etiket dosyası yazarken.",
           imza: ["frames", "*", "sr=22050", "hop_length=512", "n_fft=None"],
           parametreler: [
             ["frames", "ndarray [shape=(n,)]", null, "", "Kare numarası ya da kare numaraları dizisi."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
-            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde verin; pencere merkezine göre düzeltir."]
+            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde ver; pencere merkezine göre düzeltir."]
           ],
           doner: "Saniye değerleri.",
           kod: String.raw`import librosa
@@ -70,9 +70,9 @@ print(librosa.frames_to_time(1000, sr=22050), "sn  /",
           cikti: String.raw`[0.    0.998 1.997]
 23.219954648526077 sn  / 11.609977324263038 sn`,
           sekil: [],
-          notlar: ["`sr=None` ile yüklediğiniz kayıtta `sr` vermeyi unutursanız bütün zamanlar yanlış çıkar; hata mesajı gelmez."],
+          notlar: ["`sr=None` ile yüklediğin kayıtta `sr` vermeyi unutursan bütün zamanlar yanlış çıkar; hata mesajı gelmez."],
           ileri: [
-            ["`n_fft` ne zaman verilir?", "`center=True` (varsayılan) iken karenin merkezi zaten `t * hop_length`'tedir, `n_fft` vermeyin. `center=False` iken kare o noktada *başlar*; merkezini istiyorsanız `n_fft` verin. İkisini birlikte kullanmak yaklaşık 46 ms'lik sistematik kayma yaratır."]
+            ["`n_fft` ne zaman verilir?", "`center=True` (varsayılan) iken karenin merkezi zaten `t * hop_length`'tedir, `n_fft` verme. `center=False` iken kare o noktada *başlar*; merkezini istiyorsan `n_fft` ver. İkisini birlikte kullanmak yaklaşık 46 ms'lik sistematik kayma yaratır."]
           ],
           bkz: ["librosa.time_to_frames", "librosa.times_like", "librosa.frames_to_samples"],
           ara: "kare saniye zaman çevirme"
@@ -83,12 +83,12 @@ print(librosa.frames_to_time(1000, sr=22050), "sn  /",
           etiket: [],
           ozet: "Örnek numarasının hangi kareye düştüğünü bulur.",
           metin: ["`frames_to_samples`'ın tersidir; aşağı yuvarlar."],
-          neZaman: "Elinizdeki kesim noktasının spektrogramda hangi sütuna denk geldiğini ararken.",
+          neZaman: "Elindeki kesim noktasının spektrogramda hangi sütuna denk geldiğini ararken.",
           imza: ["samples", "*", "hop_length=512", "n_fft=None"],
           parametreler: [
             ["samples", "int veya ndarray [shape=(n,)]", null, "", "Örnek numarası ya da numaraları."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
-            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde verin."]
+            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde ver."]
           ],
           doner: "Tamsayı kare numaraları.",
           kod: String.raw`import librosa
@@ -96,9 +96,9 @@ print(librosa.frames_to_time(1000, sr=22050), "sn  /",
 print(librosa.samples_to_frames([0, 511, 512, 22050]))`,
           cikti: "[ 0  0  1 43]",
           sekil: [],
-          notlar: ["`n_fft` verildiğinde sonuç negatif olabilir; dizin olarak kullanmadan önce sıfırla sınırlayın."],
+          notlar: ["`n_fft` verildiğinde sonuç negatif olabilir; dizin olarak kullanmadan önce sıfırla sınırla."],
           ileri: [
-            ["Yuvarlama yönü", "Sonuç `floor(samples / hop_length)`'tir. `center=True` karelerde en yakın merkez için `samples + hop_length // 2` verin."]
+            ["Yuvarlama yönü", "Sonuç `floor(samples / hop_length)`'tir. `center=True` karelerde en yakın merkez için `samples + hop_length // 2` ver."]
           ],
           bkz: ["librosa.frames_to_samples", "librosa.samples_to_time"],
           ara: "örnek kare çevirme"
@@ -113,7 +113,7 @@ print(librosa.samples_to_frames([0, 511, 512, 22050]))`,
           imza: ["samples", "*", "sr=22050"],
           parametreler: [
             ["samples", "ndarray", null, "", "Örnek numarası ya da numaraları."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."]
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."]
           ],
           doner: "Saniye değerleri; girdiyle aynı şekilde.",
           kod: String.raw`import librosa
@@ -139,9 +139,9 @@ print(librosa.samples_to_time(araliklar, sr=sr).round(2))`,
           imza: ["times", "*", "sr=22050", "hop_length=512", "n_fft=None"],
           parametreler: [
             ["times", "ndarray [shape=(n,)]", null, "", "Saniye değeri ya da değerleri."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
-            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde verin."]
+            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde ver."]
           ],
           doner: "Tamsayı kare numaraları; aşağı yuvarlanır.",
           kod: String.raw`import librosa
@@ -154,7 +154,7 @@ print("sütunlar:", bas, "-", son, "| dilim:", kroma[:, bas:son].shape)`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Gidiş dönüş kaybı", "`frames_to_time(time_to_frames(t))` genellikle `t`'yi vermez: en çok bir kare (≈23 ms) erkene kayar. Değerlendirme verisini kareye çevirip geri dönmek yerine karşılaştırmayı saniye cinsinden yapın."]
+            ["Gidiş dönüş kaybı", "`frames_to_time(time_to_frames(t))` genellikle `t`'yi vermez: en çok bir kare (≈23 ms) erkene kayar. Değerlendirme verisini kareye çevirip geri dönmek yerine karşılaştırmayı saniye cinsinden yap."]
           ],
           bkz: ["librosa.frames_to_time", "librosa.time_to_samples"],
           ara: "saniye kare"
@@ -169,7 +169,7 @@ print("sütunlar:", bas, "-", son, "| dilim:", kroma[:, bas:son].shape)`,
           imza: ["times", "*", "sr=22050"],
           parametreler: [
             ["times", "sayı veya ndarray", null, "", "Saniye değeri ya da değerleri."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."]
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."]
           ],
           doner: "Tamsayı örnek numaraları.",
           kod: String.raw`import librosa
@@ -181,7 +181,7 @@ print(bas, son, "->", y[bas:son].shape)`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Sınırda tık sesi", "Rastgele örnekten kesmek duyulur bir tık yaratabilir. Kesimi en yakın sıfır geçişine kaydırın (`librosa.zero_crossings`) ya da birkaç milisaniyelik geçiş uygulayın."]
+            ["Sınırda tık sesi", "Rastgele örnekten kesmek duyulur bir tık yaratabilir. Kesimi en yakın sıfır geçişine kaydır (`librosa.zero_crossings`) ya da birkaç milisaniyelik geçiş uygula."]
           ],
           bkz: ["librosa.samples_to_time", "librosa.zero_crossings"],
           ara: "saniye örnek kesme"
@@ -256,7 +256,7 @@ print(librosa.blocks_to_time([0, 1, 2], block_length=128,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Hangi `sr`?", "Akış yeniden örnekleme yapıyorsa dosyanın değil, akışın (`librosa.stream`'e verdiğiniz) hızını yazın."]
+            ["Hangi `sr`?", "Akış yeniden örnekleme yapıyorsa dosyanın değil, akışın (`librosa.stream`'e verdiğin) hızını yaz."]
           ],
           bkz: ["librosa.blocks_to_samples", "librosa.stream"],
           ara: "blok saniye akış"
@@ -266,13 +266,13 @@ print(librosa.blocks_to_time([0, 1, 2], block_length=128,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Bir özellik matrisinin her sütunu için örnek numarası üretir.",
-          metin: ["Matrisi verirsiniz, sütun sayısına bakıp uygun ızgarayı kurar."],
+          metin: ["Matrisi verirsin, sütun sayısına bakıp uygun ızgarayı kurar."],
           neZaman: "Özellik eğrisini ham dalganın üzerine örnek ekseninde çizerken.",
           imza: ["X", "*", "hop_length=512", "n_fft=None", "axis=-1"],
           parametreler: [
             ["X", "ndarray veya skaler", null, "", "Özellik matrisi ya da doğrudan kare sayısı."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
-            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde verin."],
+            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde ver."],
             ["axis", "int", "-1", "anahtar", "Zaman ekseni."]
           ],
           doner: "`(kare,)` şeklinde tamsayı dizi.",
@@ -294,14 +294,14 @@ print(rms.shape, "->", x.shape, x[:4])`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Bir özellik matrisinin her sütunu için saniye değeri üretir.",
-          metin: ["`plt.plot(librosa.times_like(rms), rms[0])` yazdığınızda yatay eksen kendiliğinden saniye olur. Grafik çizerken en çok kullanacağınız dönüşümdür."],
+          metin: ["`plt.plot(librosa.times_like(rms), rms[0])` yazdığında yatay eksen kendiliğinden saniye olur. Grafik çizerken en çok kullanacağın dönüşümdür."],
           neZaman: "RMS, spektral merkez, onset gücü gibi her türlü eğriyi zaman ekseninde çizerken.",
           imza: ["X", "*", "sr=22050", "hop_length=512", "n_fft=None", "axis=-1"],
           parametreler: [
             ["X", "ndarray veya skaler", null, "", "Özellik matrisi ya da doğrudan kare sayısı."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
-            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde verin."],
+            ["n_fft", "None veya int > 0", "None", "anahtar", "Yalnız `center=False` ile hesaplanmış karelerde ver."],
             ["axis", "int", "-1", "anahtar", "Zaman ekseni."]
           ],
           doner: "`(kare,)` şeklinde saniye dizisi.",
@@ -313,7 +313,7 @@ t = librosa.times_like(c, sr=sr, hop_length=256)
 print(c.shape, t.shape, "son zaman:", t[-1].round(2), "sn")`,
           cikti: "(1, 460) (460,) son zaman: 5.33 sn",
           sekil: [],
-          notlar: ["`hop_length`'i burada da yinelemeyi unutmayın; unutulduğunda eğri iki kat uzamış ya da kısalmış görünür."],
+          notlar: ["`hop_length`'i burada da yinelemeyi unutma; unutulduğunda eğri iki kat uzamış ya da kısalmış görünür."],
           ileri: [],
           bkz: ["librosa.samples_like", "librosa.frames_to_time", "librosa.display.waveshow"],
           ara: "zaman ekseni saniye çizim"
@@ -348,9 +348,9 @@ print(librosa.hz_to_note(466.16, key="F:maj"))`,
 A4+31
 B♭4`,
           sekil: [],
-          notlar: ["Yuvarlama yapar: 448 Hz de A4 olur. Sapmayı görmek için `cents=True` ekleyin."],
+          notlar: ["Yuvarlama yapar: 448 Hz de A4 olur. Sapmayı görmek için `cents=True` ekle."],
           ileri: [
-            ["Geçersiz değerler", "`NaN` ve sonsuz değerler boş dizeye çevrilir; bu sayede `pyin` çıktısını süzmeden verebilirsiniz."]
+            ["Geçersiz değerler", "`NaN` ve sonsuz değerler boş dizeye çevrilir; bu sayede `pyin` çıktısını süzmeden verebilirsin."]
           ],
           bkz: ["librosa.note_to_hz", "librosa.hz_to_midi", "librosa.midi_to_note"],
           ara: "frekans nota adı"
@@ -376,7 +376,7 @@ print("fark:", round(float((m[1] - m[0]) * 100), 1), "sent,",
           cikti: String.raw`[69.         69.19562175]
 fark: 19.6 sent, 0.86 koma`,
           sekil: [],
-          notlar: ["0 Hz için sonuç `-inf` olur. `piptrack` gibi sıfır içeren çıktıları önce süzün."],
+          notlar: ["0 Hz için sonuç `-inf` olur. `piptrack` gibi sıfır içeren çıktıları önce süz."],
           ileri: [
             ["Sent hesabı", "İki frekans arasındaki uzaklık `100 * (hz_to_midi(b) - hz_to_midi(a))` senttir; `1200 * log2(b/a)` ile aynıdır."]
           ],
@@ -388,7 +388,7 @@ fark: 19.6 sent, 0.86 koma`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Frekansı Hindustani svara adına çevirir.",
-          metin: ["Svara toniğe göre görelidir; önce Sa'nın frekansını söylemeniz gerekir."],
+          metin: ["Svara toniğe göre görelidir; önce Sa'nın frekansını söylemen gerekir."],
           neZaman: "Kuzey Hint müziği kayıtlarında perde etiketlerken.",
           imza: ["frequencies", "*", "Sa", "abbr=True", "octave=True", "unicode=True"],
           parametreler: [
@@ -490,7 +490,7 @@ print(librosa.midi_to_hz([60, 69, 69.5]).round(2))`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Referans sabittir", "A4 = 440 Hz varsayılır. Başka bir akort için MIDI değerine `librosa.A4_to_tuning(A4)` ekleyin."]
+            ["Referans sabittir", "A4 = 440 Hz varsayılır. Başka bir akort için MIDI değerine `librosa.A4_to_tuning(A4)` ekle."]
           ],
           bkz: ["librosa.hz_to_midi", "librosa.midi_to_note", "librosa.A4_to_tuning"],
           ara: "midi frekans"
@@ -520,7 +520,7 @@ print(librosa.midi_to_note(61, unicode=False))`,
 ['C' 'D♭' 'D' 'E♭' 'E' 'F' 'G♭' 'G' 'A♭' 'A' 'B♭' 'B']
 C#4`,
           sekil: [],
-          notlar: ["Çıktıdaki ♯, klavyedeki `#` değildir. Dize karşılaştırması ya da dosya adı için `unicode=False` kullanın."],
+          notlar: ["Çıktıdaki ♯, klavyedeki `#` değildir. Dize karşılaştırması ya da dosya adı için `unicode=False` kullan."],
           ileri: [],
           bkz: ["librosa.note_to_midi", "librosa.hz_to_note", "librosa.key_to_notes"],
           ara: "midi nota adı"
@@ -606,7 +606,7 @@ print(librosa.note_to_hz(["C4", "Bb3", "A4", "A4+25"]).round(2))`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Nota adını MIDI numarasına çevirir.",
-          metin: ["C4 → 60. Oktav yazmazsanız sıfırıncı oktav varsayılır."],
+          metin: ["C4 → 60. Oktav yazmazsan sıfırıncı oktav varsayılır."],
           neZaman: "Metin olarak yazılmış ezgileri sayıya dökerken.",
           imza: ["note", "*", "round_midi=True"],
           parametreler: [
@@ -625,7 +625,7 @@ sentli    : 69.5`,
           sekil: [],
           notlar: ["`\"C\"` 60 değil 12 döner, çünkü oktavsız ad C0 sayılır."],
           ileri: [
-            ["Türkçe nota adları", "`\"do\"`, `\"re\"` gibi adlar tanınmaz. Küçük bir sözlükle `do→C, re→D, mi→E, fa→F, sol→G, la→A, si→B` çevirin."]
+            ["Türkçe nota adları", "`\"do\"`, `\"re\"` gibi adlar tanınmaz. Küçük bir sözlükle `do→C, re→D, mi→E, fa→F, sol→G, la→A, si→B` çevir."]
           ],
           bkz: ["librosa.midi_to_note", "librosa.note_to_hz"],
           ara: "nota midi numara"
@@ -635,7 +635,7 @@ sentli    : 69.5`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Batı nota adını Hindustani svaraya çevirir.",
-          metin: ["Toniği nota olarak verirsiniz: Sa = C4 ise E4, Ga olur."],
+          metin: ["Toniği nota olarak verirsin: Sa = C4 ise E4, Ga olur."],
           neZaman: "Batı notasyonuyla yazılmış bir ezgiyi Hindustani adlarıyla göstermek için.",
           imza: ["notes", "*", "Sa", "abbr=True", "octave=True", "unicode=True"],
           parametreler: [
@@ -652,7 +652,7 @@ print(librosa.note_to_svara_h(["C4", "D4", "E4", "G4"], Sa="C4",
                               unicode=False))`,
           cikti: "['S' 'R' 'G' 'P']",
           sekil: [],
-          notlar: ["`Sa=\"C\"` yazarsanız C0 anlaşılır ve bütün sonuçlar üst oktav işareti taşır."],
+          notlar: ["`Sa=\"C\"` yazarsan C0 anlaşılır ve bütün sonuçlar üst oktav işareti taşır."],
           ileri: [],
           bkz: ["librosa.note_to_svara_c", "librosa.hz_to_svara_h"],
           ara: "svara nota"
@@ -691,7 +691,7 @@ print(librosa.note_to_svara_c(["C4", "D4", "E4", "G4"], Sa="C4", mela=29,
           etiket: [],
           ozet: "Frekansı mel ölçeğine çevirir.",
           metin: ["Mel, eşit adımların kulağa eşit uzaklıkta geldiği bir ölçektir. Varsayılan sürümde 1000 Hz'e kadar doğrusal, üstünde logaritmiktir."],
-          neZaman: "Kendi mel filtrelerinizi tasarlarken ya da iki mel formülünü karşılaştırırken.",
+          neZaman: "Kendi mel filtrelerini tasarlarken ya da iki mel formülünü karşılaştırırken.",
           imza: ["frequencies", "*", "htk=False"],
           parametreler: [
             ["frequencies", "sayı veya ndarray [shape=(n,)], float", null, "", "Bir ya da daha çok frekans (Hz)."],
@@ -706,7 +706,7 @@ print("HTK   :", librosa.hz_to_mel(f, htk=True).round(1))`,
           cikti: String.raw`Slaney: [ 1.5  15.   35.16 45.25]
 HTK   : [ 150.5 1000.  2146.1 2840. ]`,
           sekil: [],
-          notlar: ["İki formülün sayıları birbirine benzemez (1000 Hz: 15 ve 1000). Hangisini kullandığınızı yazın."],
+          notlar: ["İki formülün sayıları birbirine benzemez (1000 Hz: 15 ve 1000). Hangisini kullandığını yaz."],
           ileri: [],
           bkz: ["librosa.mel_to_hz", "librosa.mel_frequencies"],
           ara: "mel ölçeği"
@@ -764,7 +764,7 @@ print(librosa.mel_to_hz([1, 15, 30]).round(1))`,
           etiket: [],
           ozet: "Oktav numarasını frekansa çevirir.",
           metin: ["`hz_to_octs`'un tersidir: 4 → 440 Hz."],
-          neZaman: "Oktav olarak hesapladığınız bir merkezi Hz'e geri çevirirken.",
+          neZaman: "Oktav olarak hesapladığın bir merkezi Hz'e geri çevirirken.",
           imza: ["octs", "*", "tuning=0.0", "bins_per_octave=12"],
           parametreler: [
             ["octs", "ndarray [shape=(n,)] veya float", null, "", "Oktav değeri ya da değerleri."],
@@ -787,8 +787,8 @@ print(librosa.octs_to_hz([1, 4, 4.5]).round(1))`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "A4 referans frekansını akort sapmasına çevirir.",
-          metin: ["Orkestra 442 Hz'e akortluysa librosa'ya bunu \"tuning\" olarak söylemeniz gerekir; bu fonksiyon o sayıyı verir."],
-          neZaman: "Akordunu bildiğiniz bir kayıt için `cqt(..., tuning=...)` değerini hazırlarken.",
+          metin: ["Orkestra 442 Hz'e akortluysa librosa'ya bunu \"tuning\" olarak söylemen gerekir; bu fonksiyon o sayıyı verir."],
+          neZaman: "Akordunu bildiğin bir kayıt için `cqt(..., tuning=...)` değerini hazırlarken.",
           imza: ["A4", "*", "bins_per_octave=12"],
           parametreler: [
             ["A4", "float veya ndarray [shape=(n,), dtype=float]", null, "", "Referans frekans (Hz)."],
@@ -804,7 +804,7 @@ for a4 in (415, 432, 440, 442):
 440 Hz -> 0.0 yarım ton
 442 Hz -> 0.079 yarım ton`,
           sekil: [],
-          notlar: ["`bins_per_octave=36` kullanıyorsanız burada da 36 verin; birim kutuya göredir."],
+          notlar: ["`bins_per_octave=36` kullanıyorsan burada da 36 ver; birim kutuya göredir."],
           ileri: [],
           bkz: ["librosa.tuning_to_A4", "librosa.estimate_tuning"],
           ara: "akort 442 432 415 barok"
@@ -846,10 +846,10 @@ print(librosa.tuning_to_A4([-0.2, 0.0, 0.1]).round(1))`,
           etiket: [],
           ozet: "STFT satırlarının frekanslarını verir.",
           metin: ["\"Spektrogramın 41. satırı kaç Hz?\" sorusunun yanıtıdır. Satırlar 0'dan `sr/2`'ye eşit aralıklarla dizilir."],
-          neZaman: "STFT üzerinde bant seçerken, süzerken ya da harmonik fonksiyonlara `freqs` verirken.",
+          neZaman: "STFT üzerinde bant seçerken, süzerken ya da armonik fonksiyonlarına `freqs` verirken.",
           imza: ["*", "sr=22050", "n_fft=2048", "dtype=float64"],
           parametreler: [
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["n_fft", "int > 0", "2048", "anahtar", "FFT penceresinin uzunluğu (örnek). Büyüdükçe frekans çözünürlüğü artar, zaman çözünürlüğü azalır."],
             ["dtype", "np.dtype", "float64", "anahtar", "Çıktı dizisinin veri türü."]
           ],
@@ -897,7 +897,7 @@ print(librosa.hz_to_note(f[[0, 7, 12]]))`,
           cikti: String.raw`[65.41 69.3  73.42] ... 130.81
 ['C2' 'G2' 'C3']`,
           sekil: [],
-          notlar: ["`librosa.cqt` çağrısındaki `fmin`, `bins_per_octave` ve `tuning` değerlerini aynen verin."],
+          notlar: ["`librosa.cqt` çağrısındaki `fmin`, `bins_per_octave` ve `tuning` değerlerini aynen ver."],
           ileri: [],
           bkz: ["librosa.cqt", "librosa.interval_frequencies", "librosa.perceptual_weighting"],
           ara: "cqt frekans ekseni"
@@ -924,7 +924,7 @@ f = librosa.mel_frequencies(n_mels=8, fmin=0, fmax=8000)
 print(f.round(0))`,
           cikti: "[   0.  431.  862. 1352. 2109. 3289. 5130. 8000.]",
           sekil: [],
-          notlar: ["`melspectrogram(n_mels=128)` bantlarının **merkezlerini** istiyorsanız `mel_frequencies(130, ...)[1:-1]` kullanın; ilk ve son nokta filtre kenarıdır."],
+          notlar: ["`melspectrogram(n_mels=128)` bantlarının **merkezlerini** istiyorsan `mel_frequencies(130, ...)[1:-1]` kullan; ilk ve son nokta filtre kenarıdır."],
           ileri: [],
           bkz: ["librosa.hz_to_mel", "librosa.feature.melspectrogram"],
           ara: "mel frekans ekseni"
@@ -940,7 +940,7 @@ print(f.round(0))`,
           parametreler: [
             ["n_bins", "int > 0", null, "", "Satır sayısı (tempogramın `win_length` değeri)."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["dtype", "np.dtype", "float64", "anahtar", "Çıktı dizisinin veri türü."]
           ],
           doner: "`(n_bins,)` şeklinde **azalan** BPM değerleri.",
@@ -952,7 +952,7 @@ print("20-24. satırlar:", t[20:25].round(1))`,
           cikti: String.raw`(384,) [   inf 2584.  1292.   861.3]
 20-24. satırlar: [129.2 123.  117.5 112.3 107.7]`,
           sekil: [],
-          notlar: ["İlk değer `inf`'tir; ortalama alırken dışarıda bırakın."],
+          notlar: ["İlk değer `inf`'tir; ortalama alırken dışarıda bırak."],
           ileri: [],
           bkz: ["librosa.feature.tempogram", "librosa.fourier_tempo_frequencies"],
           ara: "tempo ekseni bpm"
@@ -966,7 +966,7 @@ print("20-24. satırlar:", t[20:25].round(1))`,
           neZaman: "`librosa.feature.fourier_tempogram` ve `hybrid_tempogram` çıktısını okurken.",
           imza: ["*", "sr=22050", "win_length=384", "hop_length=512", "dtype=float64"],
           parametreler: [
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["win_length", "int > 0", "384", "anahtar", "Tempogram penceresi (kare). Varsayılan 384."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
             ["dtype", "np.dtype", "float64", "anahtar", "Çıktı dizisinin veri türü."]

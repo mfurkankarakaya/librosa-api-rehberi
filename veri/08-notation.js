@@ -4,7 +4,7 @@ REHBER.modul({
   id: "notation",
   ad: "Müzik yazımı",
   en: "Music notation",
-  giris: ["Nota adlarını doğru yazmak, dizilerin seslerini bulmak ve 12 eşit aralığın dışındaki akort sistemlerini hesaplamak için.", "Hint müziği fonksiyonları (mela, thaat, svara) bu kütüphanenin yerleşik modal sistemidir. Türk makamları için hazır fonksiyon yoktur; ama aşağıdaki aralık fonksiyonlarına kendi oranlarınızı vererek makam dizileriyle çalışabilirsiniz."],
+  giris: ["Nota adlarını doğru yazmak, dizilerin seslerini bulmak ve 12 eşit aralığın dışındaki akort sistemlerini hesaplamak için.", "Hint müziği fonksiyonları (mela, thaat, svara) bu kütüphanenin yerleşik modal sistemidir. Türk makamları için hazır fonksiyon yoktur; ama aşağıdaki aralık fonksiyonlarına kendi oranlarını vererek makam dizileriyle çalışabilirsin."],
   bolumler: [
     {
       id: "notation",
@@ -17,7 +17,7 @@ REHBER.modul({
           tur: "fonksiyon",
           etiket: [],
           ozet: "Bir tonalitede 12 sesin nasıl yazılacağını listeler.",
-          metin: ["Piyanoda aynı tuş hem do diyez hem re bemoldür. Hangisini yazacağınızı tonalite belirler: fa majörde si bemol yazılır, la diyez değil."],
+          metin: ["Piyanoda aynı tuş hem do diyez hem re bemoldür. Hangisini yazacağını tonalite belirler: fa majörde si bemol yazılır, la diyez değil."],
           neZaman: "Grafik etiketlerinde ve nota çıktılarında doğru yazımı seçerken.",
           imza: ["key", "*", "unicode=True", "natural=False"],
           parametreler: [
@@ -35,7 +35,7 @@ F:maj   C D♭ D E♭ E F G♭ G A♭ A B♭ B
 E:maj   C C♯ D D♯ E F F♯ G G♯ A A♯ B
 Ab:min  C D♭ D E♭ F♭ F G♭ G A♭ A B♭ C♭`,
           sekil: [],
-          notlar: ["Liste tonikten değil **do'dan** başlar. Dizinin seslerini istiyorsanız `librosa.key_to_degrees` ile birlikte kullanın."],
+          notlar: ["Liste tonikten değil **do'dan** başlar. Dizinin seslerini istiyorsan `librosa.key_to_degrees` ile birlikte kullan."],
           ileri: [
             ["Yazım kuralları", "Tonik değiştirici içeriyorsa aynı tür (diyez/bemol) her yerde kullanılır; içermiyorsa dizi seslerindeki değiştirici sayısını en aza indiren seçilir; eşitlikte diyez yeğlenir. `fa♭`, `mi♯` gibi yazımlar bu kurallardan doğar."],
             ["Desteklenen modlar", "`maj`, `min`, `ionian`, `dorian`, `phrygian`, `lydian`, `mixolydian`, `aeolian`, `locrian` ve bunların ilk üç harfi."]
@@ -159,8 +159,8 @@ asavari    [ 0  2  3  5  7  8 10]`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "72 melakarta raganın adlarını ve numaralarını verir.",
-          metin: ["Adları doğru yazmak için başvuracağınız sözlüktür."],
-          neZaman: "`mela=` parametresine vereceğiniz adı ararken.",
+          metin: ["Adları doğru yazmak için başvuracağın sözlüktür."],
+          neZaman: "`mela=` parametresine vereceğin adı ararken.",
           imza: [],
           parametreler: [],
           doner: "Ad → numara (1–72) sözlüğü.",
@@ -183,7 +183,7 @@ print(list(tablo.items())[:3])`,
           etiket: [],
           ozet: "Desteklenen thaat adlarını listeler.",
           metin: ["Kısa bir başvuru listesidir."],
-          neZaman: "`thaat=` parametresine vereceğiniz adı ararken.",
+          neZaman: "`thaat=` parametresine vereceğin adı ararken.",
           imza: [],
           parametreler: [],
           doner: "Dizelerden oluşan liste.",
@@ -258,8 +258,8 @@ for oran, ad in ((3/2, "3/2"), (5/4, "5/4"), (6/5, "6/5"), (81/64, "81/64")):
           ad: "librosa.interval_frequencies",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Seçtiğiniz aralık sistemine göre frekans ızgarası üretir.",
-          metin: ["`cqt_frequencies`'in akort sistemi seçilebilen halidir. Kendi oran listenizi de kabul eder."],
+          ozet: "Seçtiğin aralık sistemine göre frekans ızgarası üretir.",
+          metin: ["`cqt_frequencies`'in akort sistemi seçilebilen halidir. Kendi oran listeni de kabul eder."],
           neZaman: "VQT ya da özel filtre bankası için merkez frekansları hazırlarken; makam perdelerini Hz olarak hesaplarken.",
           imza: ["n_bins", "*", "fmin", "intervals", "bins_per_octave=12", "tuning=0.0", "sort=True"],
           parametreler: [
@@ -285,9 +285,9 @@ print("dizi (Hz):", dizi.round(1))`,
           cikti: String.raw`sent farkı: [ 0.  13.7  3.9 17.6  7.8 21.5 11.7  2.  15.6  5.9 19.6  9.8]
 dizi (Hz): [261.6 294.3 331.1 348.8 392.4 441.4 496.6 523.3]`,
           sekil: [],
-          notlar: ["Oran listesine oktavı (2) eklemeyin; liste [1, 2) aralığında kalmalıdır."],
+          notlar: ["Oran listesine oktavı (2) ekleme; liste [1, 2) aralığında kalmalıdır."],
           ileri: [
-            ["Makam çalışmaları", "Kuramsal perdeler ile icra edilen perdeler ölçülebilir biçimde ayrışır (özellikle uşşak ikinci derecesi). Bu ızgarayı kesin doğru değil, `pyin` histogramıyla karşılaştırılacak bir başvuru olarak kullanın."]
+            ["Makam çalışmaları", "Kuramsal perdeler ile icra edilen perdeler ölçülebilir biçimde ayrışır (özellikle uşşak ikinci derecesi). Bu ızgarayı kesin doğru değil, `pyin` histogramıyla karşılaştırılacak bir başvuru olarak kullan."]
           ],
           bkz: ["librosa.vqt", "librosa.pythagorean_intervals", "librosa.plimit_intervals", "librosa.cqt_frequencies"],
           ara: "makam koma arel ezgi uzdilek akort sistemi 53 frekans dizi"
@@ -318,7 +318,7 @@ print(librosa.pythagorean_intervals(bins_per_octave=3, sort=False,
 sent: [   0.   203.9  407.8  611.7  702.   905.9 1109.8]
 [{2: np.int64(0), 3: np.int64(0)}, {2: np.int64(-1), 3: np.int64(1)}, {2: np.int64(-3), 3: np.int64(2)}]`,
           sekil: [],
-          notlar: ["Yalnız **yukarı** doğru beşliler kullanılır; bu yüzden 7 seste tam dörtlü (4/3) değil artık dörtlü (729/512) çıkar. İki yönlü üretim için `plimit_intervals(primes=[3])` kullanın."],
+          notlar: ["Yalnız **yukarı** doğru beşliler kullanılır; bu yüzden 7 seste tam dörtlü (4/3) değil artık dörtlü (729/512) çıkar. İki yönlü üretim için `plimit_intervals(primes=[3])` kullan."],
           ileri: [],
           bkz: ["librosa.plimit_intervals", "librosa.interval_frequencies"],
           ara: "pisagor beşli oran"
@@ -327,7 +327,7 @@ sent: [   0.   203.9  407.8  611.7  702.   905.9 1109.8]
           ad: "librosa.plimit_intervals",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Belirlediğiniz asal sayılardan oluşan doğal (just) aralıkları üretir.",
+          ozet: "Belirlediğin asal sayılardan oluşan doğal (just) aralıkları üretir.",
           metin: ["\"5-limit\" denince 2, 3 ve 5'ten oluşan oranlar anlaşılır: 5/4, 6/5, 3/2 gibi. Fonksiyon birbirine armonik olarak en yakın oranları sırayla ekleyerek diziyi büyütür."],
           neZaman: "Doğal akort sistemleri kurarken ve karşılaştırırken.",
           imza: ["*", "primes", "bins_per_octave=12", "sort=True", "return_factors=False"],

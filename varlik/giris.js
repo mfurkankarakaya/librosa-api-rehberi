@@ -91,36 +91,36 @@ var Giris = (function () {
       '<div class="ayar"><label for="d-sr"><code>sr</code></label><input id="d-sr" type="range" min="0" max="4" step="1" value="2"><output for="d-sr"></output></div>' +
       '<div class="ayar"><label for="d-sure">Kayıt süresi</label><input id="d-sure" type="range" min="1" max="300" step="1" value="30"><output for="d-sure"></output></div>' +
       '</div><div class="sekil-kutu"><p class="sekil-sonuc" aria-live="polite"></p><dl class="olcu"></dl></div></div></section>' +
-      '<p class="deney-not">Resimde yarım ton aralıklı iki nota (A4 ve A♯4) ile 45 ms arayla iki tık var. <code>n_fft</code>’yi büyütün: notalar ayrılır, tıklar birleşir. ' +
-      'Küçültün: tam tersi olur. Zaman ile frekans çözünürlüğü arasındaki bu ödünleşim, <a href="#/spectral/librosa.stft"><code>librosa.stft</code></a> ile yapılan her seçimin temelidir.</p>' +
-      '<h2>MIR’a yeni başlıyorsanız</h2><p class="dar">Bu sırayla okuyun. Sekiz maddenin sonunda bir kaydı açıp çizebilir, özelliklerini çıkarabilir ve temposunu bulabilirsiniz.</p><ol class="yol">' +
-      [["core/librosa.load", "load", "Ses dosyasını sayı dizisine çevirin."],
-       ["display/librosa.display.waveshow", "waveshow", "Dalga formuna bakın."],
-       ["spectral/librosa.stft", "stft", "Hangi frekans, ne zaman? Spektrogramı hesaplayın."],
-       ["core/librosa.amplitude_to_db", "amplitude_to_db", "Genliği kulağın ölçeğine getirin."],
-       ["display/librosa.display.specshow", "specshow", "Sonucu doğru eksenlerle çizin."],
-       ["feature/librosa.feature.melspectrogram", "melspectrogram", "Modellerin sevdiği özeti çıkarın."],
-       ["feature/librosa.feature.chroma_cqt", "chroma_cqt", "Hangi notaların duyulduğuna bakın."],
-       ["beat/librosa.beat.beat_track", "beat_track", "Tempoyu ve vuruşları bulun."]].map(function (a) {
+      '<p class="deney-not">Resimde yarım ton aralıklı iki nota (A4 ve A♯4) ile 45 ms arayla iki tık var. <code>n_fft</code>’yi büyüt: notalar ayrılır, tıklar birleşir. ' +
+      'Küçült: tam tersi olur. Zaman ile frekans çözünürlüğü arasındaki bu ödünleşim, <a href="#/spectral/librosa.stft"><code>librosa.stft</code></a> ile yapılan her seçimin temelidir.</p>' +
+      '<h2>Müzik bilgi erişimine (MIR) yeni başlıyorsan</h2><p class="dar">Bu sırayla oku. Sekiz maddenin sonunda bir kaydı açıp çizebilir, özelliklerini çıkarabilir ve temposunu bulabilirsin.</p><ol class="yol">' +
+      [["core/librosa.load", "load", "Ses dosyasını sayı dizisine çevir."],
+       ["display/librosa.display.waveshow", "waveshow", "Dalga formuna bak."],
+       ["spectral/librosa.stft", "stft", "Hangi frekans, ne zaman? Spektrogramı hesapla."],
+       ["core/librosa.amplitude_to_db", "amplitude_to_db", "Genliği kulağın ölçeğine getir."],
+       ["display/librosa.display.specshow", "specshow", "Sonucu doğru eksenlerle çiz."],
+       ["feature/librosa.feature.melspectrogram", "melspectrogram", "Modellerin sevdiği özeti çıkar."],
+       ["feature/librosa.feature.chroma_cqt", "chroma_cqt", "Hangi notaların duyulduğuna bak."],
+       ["beat/librosa.beat.beat_track", "beat_track", "Tempoyu ve vuruşları bul."]].map(function (a) {
         return '<li><a href="#/' + a[0] + '"><code>' + a[1] + "</code></a>" + a[2] + "</li>"; }).join("") + "</ol>" +
       '<h2>Bütün modüller</h2><ul class="mod-liste">' + satirlar + "</ul>" +
-      '<h2>Önceki sürümlerden geliyorsanız</h2><p class="dar">Eski kodu sessizce etkileyen ya da bozan değişiklikler:</p><ul class="maddeler">' + [
-        "<code>stream</code> artık varsayılan olarak 22050 Hz’e çevirir. Dosyanın kendi hızı için <code>sr=None</code> yazın. " + b("core/librosa.stream", "Ayrıntı"),
+      '<h2>Önceki sürümlerden geliyorsan</h2><p class="dar">Eski kodu sessizce etkileyen ya da bozan değişiklikler:</p><ul class="maddeler">' + [
+        "<code>stream</code> artık varsayılan olarak 22050 Hz’e çevirir. Dosyanın kendi hızı için <code>sr=None</code> yaz. " + b("core/librosa.stream", "Ayrıntı"),
         "<code>note_to_hz</code> sent değerlerini artık yuvarlamaz: <code>\"A4+25\"</code> 440 değil 446,4 Hz verir (1.0). " + b("conversions/librosa.note_to_hz", "Ayrıntı"),
         "<code>hybrid_cqt</code> ve <code>pseudo_cqt</code> kullanımdan kaldırıldı; 2.0.0’da silinecek. " + b("spectral/librosa.cqt", "cqt maddesi"),
         "<code>recurrence_matrix(sym=...)</code> yerine <code>mutual=...</code>, <code>onset_strength</code> ve <code>pcen</code> için <code>ref=...</code> yerine <code>S_ref=...</code> yazılır.",
         "<code>griffinlim(random_state=...)</code> yerine <code>rng=...</code> kullanılır; eski ad 1.2’de silinecek. " + b("spectral/librosa.griffinlim", "Ayrıntı"),
         "<code>phase_vocoder</code> artık <code>hop_length</code> ve <code>n_fft</code> almaz; <code>display.cmap</code> yerine <code>display.infer_cmap</code> gelir.",
         "<code>yin</code> ve <code>pyin</code> için <code>win_length</code> kaldırıldı (1.0); <code>audioread</code> desteği de bitti, çözme işi yalnız <code>soundfile</code> ile yapılır.",
-        "<code>waveshow</code> ve <code>wavebars</code> için stereo girdi kullanımdan kaldırıldı. " + b("display/librosa.display.multiplot", "multiplot kullanın"),
-        "Hatalar artık daha ayrıntılı sınıflardan gelir; eski <code>except</code> satırlarınız çalışmaya devam eder. " + b("exceptions", "İstisnalar"),
+        "<code>waveshow</code> ve <code>wavebars</code> için stereo girdi kullanımdan kaldırıldı. " + b("display/librosa.display.multiplot", "multiplot kullan"),
+        "Hatalar artık daha ayrıntılı sınıflardan gelir; eski <code>except</code> satırları çalışmaya devam eder. " + b("exceptions", "İstisnalar"),
         "En düşük Python sürümü 3.13’tür."
       ].map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>" +
       '<h2>Örnekleri çalıştırmak</h2><div class="dar"><p>Sayfadaki bütün çıktılar ve grafikler, librosa 1.1.0 kurulu bir ortamda gösterilen kod çalıştırılarak üretildi. ' +
-      "Grafiklerin renkleri bu sitenin temasına uyarlandı; sizde Matplotlib’in kendi renkleri görünür.</p>" +
+      "Grafiklerin renkleri bu sitenin temasına uyarlandı; sende Matplotlib’in kendi renkleri görünür.</p>" +
       kodKutusu('pip install "librosa==1.1.0" matplotlib', "Kurulum") +
-      "<p><code>librosa.loadx(\"trumpet\")</code> gibi çağrılar örnek kaydı ilk seferde internetten indirir ve saklar. Kendi kaydınızla denemek için o satırı " +
-      '<code>librosa.load("dosya.wav")</code> ile değiştirin.</p></div></div>';
+      "<p><code>librosa.loadx(\"trumpet\")</code> gibi çağrılar örnek kaydı ilk seferde internetten indirir ve saklar. Kendi kaydınla denemek için o satırı " +
+      '<code>librosa.load("dosya.wav")</code> ile değiştir.</p></div></div>';
   }
   function b(yol, ad) { return '<a href="#/' + yol + '">' + ad + "</a>."; }
   function kodKutusu(kod, ad) { return '<div class="kod"><div class="kod-ust"><span>' + ad + '</span><button class="kopyala" type="button">Kopyala</button></div><pre tabindex="0"><code>' + Renklendir.kacir(kod) + "</code></pre></div>"; }

@@ -53,9 +53,9 @@ plt.show()`,
           ],
           notlar: ["`margin > 1` iken `H + P` özgün sinyale eşit değildir; arada kalan `R = D - (H + P)` ayrı bir bileşendir."],
           ileri: [
-            ["Çekirdek boyu fizikseldir", "31 kare ile 31 kutu, `hop_length` ve `n_fft` değişince başka süre ve bant genişliği demektir. Başka ayarlara geçerken süreyi (≈0,7 sn) ve genişliği (≈330 Hz) koruyacak biçimde yeniden hesaplayın."],
+            ["Çekirdek boyu fizikseldir", "31 kare ile 31 kutu, `hop_length` ve `n_fft` değişince başka süre ve bant genişliği demektir. Başka ayarlara geçerken süreyi (≈0,7 sn) ve genişliği (≈330 Hz) koruyacak biçimde yeniden hesapla."],
             ["Üç parçalı ayrım", "`margin=(1.0, 5.0)` gibi bir ayar, yalnız kesinlikle vurmalı olanı alır; ses ve vibrato gibi arada kalanlar artıkta toplanır (Driedger, Müller ve Disch, 2014)."],
-            ["Bellek", "Medyan süzgeç uzun kayıtlarda en ağır adımdır. Parçalara bölüyorsanız sınırlarda en az yarım çekirdek boyu örtüşme bırakın."]
+            ["Bellek", "Medyan süzgeç uzun kayıtlarda en ağır adımdır. Parçalara bölüyorsan sınırlarda en az yarım çekirdek boyu örtüşme bırak."]
           ],
           bkz: ["librosa.effects.hpss", "librosa.decompose.nn_filter"],
           ara: "harmonik vurmalı ayırma davul"
@@ -91,7 +91,7 @@ print("arka plan:", arka.shape, " ön plan enerjisi:",
       round(float((on**2).sum() / (S**2).sum()), 2))`,
           cikti: "arka plan: (1025, 862)  ön plan enerjisi: 0.08",
           sekil: [],
-          notlar: ["`width` vermezseniz en benzer kareler hemen yandaki kareler olur ve süzgeç yalnız bulanıklaştırır."],
+          notlar: ["`width` vermezsen en benzer kareler hemen yandaki kareler olur ve süzgeç yalnız bulanıklaştırır."],
           ileri: [
             ["Adları", "Medyanla kullanımı REPET-SIM (Rafii ve Pardo, 2012), ağırlıklı ortalamayla kullanımı yerel olmayan ortalamalar yöntemine karşılık gelir."],
             ["Bugünkü yeri", "Öğretici ve hızlı bir temel yöntemdir; kaynak ayırmada Demucs benzeri modeller belirgin biçimde üstündür. Karşılaştırma tablosunda taban değer olarak kullanışlıdır."]
@@ -109,7 +109,7 @@ print("arka plan:", arka.shape, " ön plan enerjisi:",
           imza: ["S", "*", "n_components=None", "transformer=None", "sort=False", "fit=True", "components=None", "activations=None", "**kwargs"],
           parametreler: [
             ["S", "ndarray [shape=(..., n_features, n_samples), dtype=float]", null, "", "Negatif olmayan girdi matrisi."],
-            ["n_components", "int > 0 veya None", "None", "anahtar", "Bileşen sayısı. `None` satır sayısı kadar bileşen kullanır; çoğu zaman istemezsiniz."],
+            ["n_components", "int > 0 veya None", "None", "anahtar", "Bileşen sayısı. `None` satır sayısı kadar bileşen kullanır; çoğu zaman istemezsin."],
             ["transformer", "None veya nesne", "None", "anahtar", "scikit-learn ayrıştırma nesnesi. `None` ise NMF."],
             ["sort", "bool", "False", "anahtar", "`True` ise bileşenler tepe frekansına göre dizilir. Çok kanallı girdide kullanılamaz."],
             ["fit", "bool", "True", "anahtar", "`False` ise bileşenler sabit tutulur, yalnız etkinleşmeler bulunur."],
@@ -146,11 +146,11 @@ göreli hata: 0.342`,
               boy: 465
             }
           ],
-          notlar: ["Sonuç başlangıca bağlıdır; `random_state` verin."],
+          notlar: ["Sonuç başlangıca bağlıdır; `random_state` ver."],
           ileri: [
-            ["Bileşen nota değildir", "NMF'nin bir bileşeni tek bir notaya denk gelmek zorunda değildir: atak ve sönüm ayrı bileşenlere, iki nota tek bileşene düşebilir. Nota karşılığı istiyorsanız `librosa.decompose.pitch_nmf` kullanın."],
-            ["Kayıp fonksiyonu", "Seste Kullback-Leibler (`beta_loss=\"kullback-leibler\", solver=\"mu\"`) çoğu zaman Frobenius'tan iyidir, çünkü zayıf harmonikleri tümden göz ardı etmez."],
-            ["Eğitim ve uygulama", "Bileşenleri bir kayıtta öğrenip başka kayıtta `fit=False` ile kullanabilirsiniz; bir çalgının kalıplarını miksin içinde aramak için kullanılan yol budur."]
+            ["Bileşen nota değildir", "NMF'nin bir bileşeni tek bir notaya denk gelmek zorunda değildir: atak ve sönüm ayrı bileşenlere, iki nota tek bileşene düşebilir. Nota karşılığı istiyorsan `librosa.decompose.pitch_nmf` kullan."],
+            ["Kayıp fonksiyonu", "Seste Kullback-Leibler (`beta_loss=\"kullback-leibler\", solver=\"mu\"`) çoğu zaman Frobenius'tan iyidir, çünkü zayıf armonikleri tümden göz ardı etmez."],
+            ["Eğitim ve uygulama", "Bileşenleri bir kayıtta öğrenip başka kayıtta `fit=False` ile kullanabilirsin; bir çalgının kalıplarını miksin içinde aramak için kullanılan yol budur."]
           ],
           bkz: ["librosa.decompose.pitch_nmf", "librosa.decompose.hpss", "librosa.util.nnls"],
           ara: "nmf matris çarpanlarına ayırma bileşen aktivasyon"
@@ -165,7 +165,7 @@ göreli hata: 0.342`,
           imza: ["S", "*", "sr=22050", "n_fft=None", "freq_in=None", "n_pitches=84", "fmin=None", "intervals='equal'", "bins_per_octave=12", "tuning=0.0", "window='triangle'", "harmonics=None", "harmonic_weights=None", "offset=0.0001", "n_residual=5", "residual=None", "norm=2", "fit=True", "solver='mu'", "beta_loss='frobenius'", "max_iter=200", "**kwargs"],
           parametreler: [
             ["S", "ndarray [shape=(..., n_features, n_samples)]", null, "", "Genlik spektrogramı."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["n_fft", "int > 0", "None", "anahtar", "FFT uzunluğu. `None` ise satır sayısından bulunur."],
             ["freq_in", "ndarray", "None", "anahtar", "Satır frekansları; STFT dışındaki girdiler için."],
             ["n_pitches", "int > 0", "84", "anahtar", "Nota sayısı. 84, yedi oktavdır."],
@@ -178,12 +178,12 @@ göreli hata: 0.342`,
             ["harmonic_weights", "float dizisi", "None", "anahtar", "Armonik ağırlıkları. `None` ise `1/m`."],
             ["offset", "float >= 0", "0.0001", "anahtar", "Şablonlara eklenen küçük sabit; sıfırda takılmayı önler."],
             ["n_residual", "int >= 0", "5", "anahtar", "Perdesiz sesleri toplayan ek şablon sayısı."],
-            ["residual", "ndarray", "None", "anahtar", "Kendi ek şablonlarınız."],
+            ["residual", "ndarray", "None", "anahtar", "Kendi ek şablonların."],
             ["norm", "{None, sayı}", "2", "anahtar", "Şablon sütunlarının normalleştirilmesi."],
             ["fit", "bool", "True", "anahtar", "`False` ise şablonlar değiştirilmez, yalnız etkinleşmeler bulunur."],
             ["solver", "{'mu', 'cd'}", "'mu'", "anahtar", "`\"mu\"` ya da `\"cd\"`."],
             ["beta_loss", "{'frobenius', 'kullback-leibler', 'itakura-saito'} veya float", "'frobenius'", "anahtar", "En aza indirilecek kayıp."],
-            ["max_iter", "int", "200", "anahtar", "En fazla yineleme sayısı. `ConvergenceWarning` görürseniz artırın."],
+            ["max_iter", "int", "200", "anahtar", "En fazla yineleme sayısı. `ConvergenceWarning` görürsen artır."],
             ["**kwargs", "anahtar kelime argümanları", null, "", "NMF'ye iletilen ek argümanlar."]
           ],
           doner: "`(bileşenler, etkinleşmeler)`. İlk `n_pitches` bileşen notalardır, son `n_residual` tanesi artıktır.",
@@ -210,9 +210,9 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["`H`'nin son 5 satırı nota değildir; `H[:n_pitches]` ile ayırın."],
+          notlar: ["`H`'nin son 5 satırı nota değildir; `H[:n_pitches]` ile ayır."],
           ileri: [
-            ["Oktav belirsizliği", "Bir notanın harmonikleri üst oktavın şablonuyla örtüşür, bu yüzden üst oktavda hayalet etkinleşmeler görülür. `n_fft` büyütmek ve sonucu eşiklemek yardımcı olur."],
+            ["Oktav belirsizliği", "Bir notanın armonikleri üst oktavın şablonuyla örtüşür, bu yüzden üst oktavda hayalet etkinleşmeler görülür. `n_fft` büyütmek ve sonucu eşiklemek yardımcı olur."],
             ["Makam için", "`bins_per_octave=53` ve `intervals=\"equal\"` ile koma çözünürlüklü şablon kurulabilir. Pes bölgede `n_fft` yetersiz kalır; komşu şablonlar neredeyse aynı olur."]
           ],
           bkz: ["librosa.decompose.pitch_basis", "librosa.decompose.decompose", "librosa.feature.pitch_spectrogram"],
@@ -224,7 +224,7 @@ plt.show()`,
           etiket: ["yeni11"],
           ozet: "`pitch_nmf`'nin kullandığı nota şablonlarını üretir.",
           metin: ["Her sütun, bir notanın temel frekansı ve giderek zayıflayan armonikleriyle nasıl görüneceğinin çizimidir."],
-          neZaman: "Şablonları incelemek, değiştirmek ya da kendi NMF kurgunuzda kullanmak istediğinizde.",
+          neZaman: "Şablonları incelemek, değiştirmek ya da kendi NMF kurgunda kullanmak istediğinde.",
           imza: ["*", "sr=None", "n_fft=None", "freq_in=None", "n_pitches=84", "fmin=None", "intervals='equal'", "bins_per_octave=12", "tuning=0.0", "window='triangle'", "harmonics=None", "harmonic_weights=None", "offset=0.0001", "n_residual=5", "residual=None", "norm=2", "dtype=np.float32"],
           parametreler: [
             ["sr", "sayı > 0", "None", "anahtar", "Örnekleme hızı. `freq_in` verilmediyse gereklidir."],
@@ -240,7 +240,7 @@ plt.show()`,
             ["harmonic_weights", "float dizisi", "None", "anahtar", "Armonik ağırlıkları."],
             ["offset", "float >= 0", "0.0001", "anahtar", "Eklenen küçük sabit."],
             ["n_residual", "int >= 0", "5", "anahtar", "Ek (perdesiz) şablon sayısı."],
-            ["residual", "ndarray [shape=(n_in, n_residual)]", "None", "anahtar", "Kendi ek şablonlarınız."],
+            ["residual", "ndarray [shape=(n_in, n_residual)]", "None", "anahtar", "Kendi ek şablonların."],
             ["norm", "{None, sayı}", "2", "anahtar", "Sütun normalleştirmesi."],
             ["dtype", "np.dtype", "np.float32", "anahtar", "Çıktı dizisinin veri türü."]
           ],

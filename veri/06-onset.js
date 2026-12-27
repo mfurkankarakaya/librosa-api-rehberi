@@ -10,19 +10,19 @@ REHBER.modul({
       id: "onset",
       ad: "Onset bulma",
       en: "Onset detection",
-      giris: ["Doğrudan sonuç için `onset_detect`; süreci kendiniz ayarlamak için `onset_strength` ile başlayın."],
+      giris: ["Doğrudan sonuç için `onset_detect`; süreci kendin ayarlamak için `onset_strength` ile başla."],
       fonksiyonlar: [
         {
           ad: "librosa.onset.onset_detect",
           tur: "fonksiyon",
           etiket: [],
           ozet: "Notaların ve vuruşların başladığı anları bulur.",
-          metin: ["Bir kayda bakıp \"burada yeni bir ses girdi\" dediğiniz yerleri işaretler. Arka planda onset zarfını hesaplar ve tepelerini seçer."],
+          metin: ["Bir kayda bakıp \"burada yeni bir ses girdi\" dediğin yerleri işaretler. Arka planda onset zarfını hesaplar ve tepelerini seçer."],
           neZaman: "Kaydı notalara bölerken, ritim çıkarırken ya da örnek (sample) kesmek için kesim noktası ararken.",
           imza: ["*", "y=None", "sr=22050", "onset_envelope=None", "hop_length=512", "backtrack=False", "energy=None", "units='frames'", "normalize=True", "sparse=True", "**kwargs"],
           parametreler: [
             ["y", "ndarray [shape=(..., n)]", "None", "anahtar", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["onset_envelope", "ndarray [shape=(..., m)]", "None", "anahtar", "Önceden hesaplanmış onset zarfı (`librosa.onset.onset_strength` çıktısı). Verilirse `y` gerekmez."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
             ["backtrack", "bool", "False", "anahtar", "`True` ise her onset, enerjinin yükselmeye başladığı önceki çukura çekilir. Kesim için uygundur."],
@@ -55,11 +55,11 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["Varsayılan birim **karedir**. Saniye istiyorsanız `units=\"time\"` yazın."],
+          notlar: ["Varsayılan birim **karedir**. Saniye istiyorsan `units=\"time\"` yaz."],
           ileri: [
-            ["Hassasiyeti ayarlamak", "Çok fazla onset çıkıyorsa `delta`'yı artırın (varsayılan 0,07), birbirine çok yakın çıkanları elemek için `wait`'i yükseltin. `normalize=True` iken bu değerler zarfın 0–1 ölçeğine göre yorumlanır."],
-            ["Değerlendirme", "MIREX geleneğinde ±50 ms pencere kullanılır; varsayılan 23 ms'lik kare buna yeter. İcra zamanlaması incelemesinde `hop_length=128` gibi daha küçük bir değer seçin ve bütün zinciri aynı değerle hesaplayın."],
-            ["Yumuşak ataklar", "Yaylı, ney ve insan sesinde enerji artışı yavaştır; spektral akı kaçırabilir. `onset_strength` içinde `lag=2, max_size=3` (SuperFlux) ya da `mode=\"complex\"` deneyin."]
+            ["Hassasiyeti ayarlamak", "Çok fazla onset çıkıyorsa `delta`'yı artır (varsayılan 0,07), birbirine çok yakın çıkanları elemek için `wait`'i yükselt. `normalize=True` iken bu değerler zarfın 0–1 ölçeğine göre yorumlanır."],
+            ["Değerlendirme", "MIREX geleneğinde ±50 ms pencere kullanılır; varsayılan 23 ms'lik kare buna yeter. İcra zamanlaması incelemesinde `hop_length=128` gibi daha küçük bir değer seç ve bütün zinciri aynı değerle hesapla."],
+            ["Yumuşak ataklar", "Yaylı, ney ve insan sesinde enerji artışı yavaştır; spektral akı kaçırabilir. `onset_strength` içinde `lag=2, max_size=3` (SuperFlux) ya da `mode=\"complex\"` dene."]
           ],
           bkz: ["librosa.onset.onset_strength", "librosa.onset.onset_backtrack", "librosa.util.peak_pick", "librosa.clicks"],
           ara: "onset nota başlangıcı atak vuruş bulma"
@@ -74,10 +74,10 @@ plt.show()`,
           imza: ["*", "y=None", "sr=22050", "S=None", "lag=1", "max_size=1", "S_ref=None", "detrend=False", "center=True", "feature=None", "aggregate=None", "top_db=80.0", "mode=None", "**kwargs"],
           parametreler: [
             ["y", "ndarray [shape=(..., n)]", "None", "anahtar", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["S", "ndarray [shape=(..., d, m)]", "None", "anahtar", "Hazır spektrogram: `\"flux\"` için log-güç mel, `\"complex\"` için karmaşık STFT."],
             ["lag", "int > 0", "1", "anahtar", "Kaç kare öncesiyle karşılaştırılacağı."],
-            ["max_size", "int > 0", "1", "anahtar", "Frekans yönünde azami süzgeç boyu. 1 kapalıdır; 3, vibratonun yalancı onset üretmesini azaltır."],
+            ["max_size", "int > 0", "1", "anahtar", "Frekans yönündeki en büyük değer süzgecinin boyu. 1 kapalıdır; 3, vibratonun yalancı onset üretmesini azaltır."],
             ["S_ref", "None veya ndarray [shape=(..., d, m)]", "None", "anahtar", "Hazır referans spektrumu."],
             ["detrend", "bool", "False", "anahtar", "`True` ise zarfın sabit bileşeni süzülür."],
             ["center", "bool", "True", "anahtar", "`True` ise zarf karelerin merkezine hizalanır."],
@@ -113,10 +113,10 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["Ham mel spektrogramı vermeyin; `librosa.power_to_db` uygulanmış halini verin."],
+          notlar: ["Ham mel spektrogramı verme; `librosa.power_to_db` uygulanmış halini ver."],
           ileri: [
             ["SuperFlux", "Böck ve Widmer (2013) ayarlarına yaklaşmak için: `n_fft=1024`, `hop_length=int(sr/200)`, 138 mel bandı, `fmin=27.5`, `fmax=16000`, `lag=2`, `max_size=3`. `sr` en az 32000 olmalı."],
-            ["Akışta tutarlılık", "`top_db=80` sonucu bütün kaydın tepesine bağlar. Blok blok işlerken `top_db=None` verin."],
+            ["Akışta tutarlılık", "`top_db=80` sonucu bütün kaydın tepesine bağlar. Blok blok işlerken `top_db=None` ver."],
             ["Karmaşık kip", "1.1 ile geldi. Enerjisi değişmeyen ama perdesi değişen legato geçişlerde akıdan daha duyarlıdır; gürültüye karşı daha kırılgandır. `max_size` ve `S_ref` ile birlikte kullanılamaz."]
           ],
           bkz: ["librosa.onset.onset_detect", "librosa.onset.onset_strength_multi", "librosa.beat.beat_track"],
@@ -132,12 +132,12 @@ plt.show()`,
           imza: ["*", "y=None", "sr=22050", "S=None", "n_fft=2048", "hop_length=512", "lag=1", "max_size=1", "S_ref=None", "detrend=False", "center=True", "feature=None", "aggregate=None", "channels=None", "top_db=80.0", "mode=None", "**kwargs"],
           parametreler: [
             ["y", "ndarray [shape=(..., n,)]", "None", "anahtar", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["S", "ndarray [shape=(..., d, m)]", "None", "anahtar", "Hazır spektrogram."],
             ["n_fft", "int > 0", "2048", "anahtar", "FFT penceresinin uzunluğu (örnek). Büyüdükçe frekans çözünürlüğü artar, zaman çözünürlüğü azalır."],
             ["hop_length", "int > 0", "512", "anahtar", "Ardışık kareler arasındaki örnek sayısı. Küçüldükçe zaman çözünürlüğü ve kare sayısı artar."],
             ["lag", "int > 0", "1", "anahtar", "Kaç kare öncesiyle karşılaştırılacağı."],
-            ["max_size", "int > 0", "1", "anahtar", "Frekans yönünde azami süzgeç boyu."],
+            ["max_size", "int > 0", "1", "anahtar", "Frekans yönündeki en büyük değer süzgecinin boyu."],
             ["S_ref", "None veya ndarray [shape=(..., d, m)]", "None", "anahtar", "Hazır referans spektrumu."],
             ["detrend", "bool", "False", "anahtar", "`True` ise sabit bileşen süzülür."],
             ["center", "bool", "True", "anahtar", "`True` ise kare merkezine hizalanır."],
@@ -172,7 +172,7 @@ plt.show()`,
           ],
           notlar: ["`channels` sınırları Hz değil, spektrogram satır numarasıdır. Beş sınır dört bölge üretir."],
           ileri: [
-            ["Bölge sınırı seçmek", "`librosa.mel_frequencies(128)` ile satır–Hz eşlemesine bakıp sınırları bilinçli seçin: örneğin 150 Hz altı bas davul için iyi bir ilk bölgedir."]
+            ["Bölge sınırı seçmek", "`librosa.mel_frequencies(128)` ile satır–Hz eşlemesine bakıp sınırları bilinçli seç: örneğin 150 Hz altı bas davul için iyi bir ilk bölgedir."]
           ],
           bkz: ["librosa.onset.onset_strength", "librosa.feature.tempogram"],
           ara: "çok bantlı davul bas tiz ayırma"
@@ -182,7 +182,7 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Bulunan onsetleri, enerjinin yükselmeye başladığı ana geri çeker.",
-          metin: ["Onset tepesi sesin en güçlü değiştiği andır; ses ise biraz önce başlamıştır. Tam tepeden keserseniz atağın başı gider. Bu fonksiyon kesim noktasını hemen önceki çukura taşır."],
+          metin: ["Onset tepesi sesin en güçlü değiştiği andır; ses ise biraz önce başlamıştır. Tam tepeden kesersen atağın başı gider. Bu fonksiyon kesim noktasını hemen önceki çukura taşır."],
           neZaman: "Kaydı nota nota dilimleyip örnek kitaplığı oluştururken.",
           imza: ["events", "energy"],
           parametreler: [
@@ -204,7 +204,7 @@ print("RMS'e göre  :", librosa.onset.onset_backtrack(tepe, rms)[:6])`,
 zarfa göre  : [ 2  7 13 25 29 36]
 RMS'e göre  : [ 0  7 17 23 32 36]`,
           sekil: [],
-          notlar: ["Girdi **kare** numarasıdır. `units=\"time\"` ile alınmış onsetleri vermeyin."],
+          notlar: ["Girdi **kare** numarasıdır. `units=\"time\"` ile alınmış onsetleri verme."],
           ileri: [
             ["Hangi enerji?", "Onset zarfı daha yakın, RMS daha uzak çukurlara götürür. Dilimleme için RMS genellikle daha temiz kesim verir. İşi tek adımda yapmak için `onset_detect(..., backtrack=True, energy=rms)` yeterlidir."]
           ],

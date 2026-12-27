@@ -4,7 +4,7 @@ REHBER.modul({
   id: "util",
   ad: "Yardımcı araçlar",
   en: "Utilities",
-  giris: ["Kütüphanenin iç aletleri. Günlük işte en çok `normalize`, `sync`, `frame`, `fix_length` ve `find_files` gerekir; kalanlar kendi algoritmanızı yazarken işe yarar.", "Bu modüldeki fonksiyonlar `librosa.util` altındadır."],
+  giris: ["Kütüphanenin iç aletleri. Günlük işte en çok `normalize`, `sync`, `frame`, `fix_length` ve `find_files` gerekir; kalanlar kendi algoritmanı yazarken işe yarar.", "Bu modüldeki fonksiyonlar `librosa.util` altındadır."],
   bolumler: [
     {
       id: "numeric",
@@ -18,7 +18,7 @@ REHBER.modul({
           etiket: ["yeni11"],
           ozet: "Bir örnek sayısının başka bir hızda tam sayıya denk gelip gelmediğini denetler.",
           metin: ["512 örnek 44100 Hz'te kaç örnek eder? 22050 Hz'te tam 256. Peki 48000 → 22050? 235,2; tam değil. Akışta böyle bir küsurat her blokta birikerek kaymaya yol açar."],
-          neZaman: "`librosa.stream` için blok boyu seçerken ya da kendi akış kodunuzu yazarken.",
+          neZaman: "`librosa.stream` için blok boyu seçerken ya da kendi akış kodunu yazarken.",
           imza: ["n_samples", "*", "orig_sr", "target_sr=None", "error=False"],
           parametreler: [
             ["n_samples", "int > 0", null, "", "`orig_sr` hızındaki örnek sayısı."],
@@ -47,7 +47,7 @@ None
           etiket: [],
           ozet: "Dizideki yerel tepeleri işaretler.",
           metin: ["Bir dağ silsilesinde, iki yanından yüksek olan her noktaya bayrak diker."],
-          neZaman: "Bir eğrinin bütün tepelerini süzmeden görmek istediğinizde; `plp` nabzından vuruş çıkarırken.",
+          neZaman: "Bir eğrinin bütün tepelerini süzmeden görmek istediğinde; `plp` nabzından vuruş çıkarırken.",
           imza: ["x", "*", "axis=0"],
           parametreler: [
             ["x", "ndarray [shape=(d1,d2,...)]", null, "", "Girdi dizisi."],
@@ -63,7 +63,7 @@ print(np.flatnonzero(librosa.util.localmax(x)))`,
           cikti: String.raw`[False False False  True False  True False  True]
 [3 5 7]`,
           sekil: [],
-          notlar: ["Spektrogramda varsayılan eksen frekanstır. Zaman yönünde tepe için `axis=-1` yazın."],
+          notlar: ["Spektrogramda varsayılan eksen frekanstır. Zaman yönünde tepe için `axis=-1` yaz."],
           ileri: [
             ["Kenarlar ve düzlükler", "İlk eleman hiçbir zaman tepe sayılmaz, son eleman sayılabilir. Eşit değerli bir düzlükte yalnız ilk eleman işaretlenir."]
           ],
@@ -101,7 +101,7 @@ print(np.flatnonzero(librosa.util.localmin(x)))`,
           etiket: [],
           ozet: "Bir eğride \"gerçek\" tepeleri seçer; küçük kıpırtıları eler.",
           metin: ["Her tümsek dağ değildir. Bir noktanın tepe sayılması için üç koşul aranır: çevresinin en yükseği olmalı, çevre ortalamasını belli bir payla aşmalı ve bir önceki tepeye çok yakın olmamalı."],
-          neZaman: "Onset, yenilik ya da kendi ürettiğiniz bir eğriden olay seçerken.",
+          neZaman: "Onset, yenilik ya da kendi ürettiğin bir eğriden olay seçerken.",
           imza: ["x", "*", "pre_max", "post_max", "pre_avg", "post_avg", "delta", "wait", "sparse=True", "method='greedy'", "axis=-1"],
           parametreler: [
             ["x", "ndarray", null, "", "Girdi eğrisi."],
@@ -126,9 +126,9 @@ print("dinamik:", librosa.util.peak_pick(zarf, method="dp_value", **ayar)[:8])`,
           cikti: String.raw`açgözlü: [  3  17  32  45  61  72  88 102]
 dinamik: [ 11  26  48  61  72  88 102 130]`,
           sekil: [],
-          notlar: ["Bütün pencere parametreleri zorunludur ve **kare** cinsindendir. `hop_length` değişince yeniden ayarlayın."],
+          notlar: ["Bütün pencere parametreleri zorunludur ve **kare** cinsindendir. `hop_length` değişince yeniden ayarla."],
           ileri: [
-            ["`delta` ölçeğe bağlıdır", "Normalleştirilmemiş eğride aynı `delta` farklı kayıtlarda farklı davranır. Önce `librosa.util.normalize` uygulayın."],
+            ["`delta` ölçeğe bağlıdır", "Normalleştirilmemiş eğride aynı `delta` farklı kayıtlarda farklı davranır. Önce `librosa.util.normalize` uygula."],
             ["Dinamik programlama", "1.0'da eklendi. Açgözlü yöntem erken gelen zayıf bir tepeyi seçip hemen ardından gelen güçlüyü `wait` yüzünden kaçırabilir; `\"dp_value\"` bunu önler."]
           ],
           bkz: ["librosa.onset.onset_detect", "librosa.util.localmax", "librosa.util.normalize"],
@@ -161,9 +161,9 @@ print("sert    :", librosa.util.softmask(hedef, diger, power=np.inf))`,
 güç 2   : [0.941 0.5   0.059 0.   ]
 sert    : [ True False False False]`,
           sekil: [],
-          notlar: ["Maskeyi karmaşık STFT ile çarpın (`maske * D`); yalnız genlikle çarparsanız fazı kaybedersiniz."],
+          notlar: ["Maskeyi karmaşık STFT ile çarp (`maske * D`); yalnız genlikle çarparsan fazı kaybedersin."],
           ileri: [
-            ["Tamamlayıcı maskeler", "`softmask(A, B) + softmask(B, A)` 1 eder, ama ikisinin de sıfır olduğu yerlerde 0 eder. Toplamın 1 kalması için iki çağrıda da `split_zeros=True` verin."]
+            ["Tamamlayıcı maskeler", "`softmask(A, B) + softmask(B, A)` 1 eder, ama ikisinin de sıfır olduğu yerlerde 0 eder. Toplamın 1 kalması için iki çağrıda da `split_zeros=True` ver."]
           ],
           bkz: ["librosa.decompose.hpss", "librosa.decompose.nn_filter", "librosa.istft"],
           ara: "maske wiener kaynak ayırma"
@@ -225,7 +225,7 @@ print(librosa.util.is_unique(x, axis=1))`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "`A @ X ≈ B` denklemini, X'te negatif değere izin vermeden çözer.",
-          metin: ["Elinizde kalıplar (A) ve karışım (B) var; \"hangi kalıptan ne kadar?\" diye soruyorsunuz. Enerji negatif olamayacağı için yanıtın da negatif olmaması istenir."],
+          metin: ["Elinde kalıplar (A) ve karışım (B) var; \"hangi kalıptan ne kadar?\" diye soruyorsun. Enerji negatif olamayacağı için yanıtın da negatif olmaması istenir."],
           neZaman: "Hazır şablonlarla etkinleşme bulurken; `mel_to_stft` bunu kullanır.",
           imza: ["A", "B", "**kwargs"],
           parametreler: [
@@ -274,7 +274,7 @@ print("np.gradient:", np.gradient(np.sin(x)).round(2))`,
           cikti: String.raw`döngüsel : [ 0.71  0.5   0.   -0.5  -0.71 -0.5  -0.    0.5 ]
 np.gradient: [ 0.71  0.5   0.   -0.5  -0.71 -0.5  -0.    0.29]`,
           sekil: [],
-          notlar: ["Sonuç örnek başına değişimdir; fiziksel birim için adım aralığına bölün."],
+          notlar: ["Sonuç örnek başına değişimdir; fiziksel birim için adım aralığına böl."],
           ileri: [],
           bkz: ["librosa.feature.delta"],
           ara: "türev döngüsel periyodik"
@@ -309,7 +309,7 @@ print(librosa.util.dtype_c2r(np.complex64), librosa.util.dtype_c2r(np.complex128
           etiket: [],
           ozet: "Gerçel veri türünün karmaşık karşılığını verir.",
           metin: ["`float32` → `complex64`."],
-          neZaman: "Kendi dönüşümünüzde çıktı dizisini önceden ayırırken; `stft(out=...)` için tür seçerken.",
+          neZaman: "Kendi dönüşümünde çıktı dizisini önceden ayırırken; `stft(out=...)` için tür seçerken.",
           imza: ["d", "*", "default=np.complex64"],
           parametreler: [
             ["d", "np.dtype", null, "", "Gerçel veri türü. Zaten karmaşıksa aynen döner."],
@@ -337,7 +337,7 @@ print(tur, np.shares_memory(D, cikti))`,
           etiket: [],
           ozet: "Tamsayı ses verisini −1 ile 1 arasındaki kayan noktalı sayılara çevirir.",
           metin: ["WAV dosyası sesi −32768 ile 32767 arasında tamsayı olarak saklar; librosa ise −1 ile 1 arasını bekler."],
-          neZaman: "`scipy.io.wavfile` ya da mikrofon kitaplığından ham `int16` veri aldığınızda.",
+          neZaman: "`scipy.io.wavfile` ya da mikrofon kitaplığından ham `int16` veri aldığında.",
           imza: ["x", "*", "n_bytes=2", "dtype=np.float32"],
           parametreler: [
             ["x", "ndarray [dtype=int]", null, "", "Tamsayı veri."],
@@ -353,9 +353,9 @@ x = librosa.util.buf_to_float(ham, n_bytes=2)
 print(x, x.dtype)`,
           cikti: "[ 0.         0.5        0.9999695 -1.       ] float32",
           sekil: [],
-          notlar: ["`n_bytes` verinin gerçek türüyle eşleşmeli; `int32` veriye 2 yazarsanız değerler 65536 kat büyük çıkar."],
+          notlar: ["`n_bytes` verinin gerçek türüyle eşleşmeli; `int32` veriye 2 yazarsan değerler 65536 kat büyük çıkar."],
           ileri: [
-            ["Eksen düzeni", "`scipy.io.wavfile` stereo veriyi `(n, 2)` verir. Librosa'ya vermeden önce devriğini (`x.T`) alın."]
+            ["Eksen düzeni", "`scipy.io.wavfile` stereo veriyi `(n, 2)` verir. Librosa'ya vermeden önce devriğini (`x.T`) al."]
           ],
           bkz: ["librosa.util.valid_audio", "librosa.load"],
           ara: "int16 pcm wav dönüştürme"
@@ -366,7 +366,7 @@ print(x, x.dtype)`,
           etiket: [],
           ozet: "Verinin türünde kullanılabilir en küçük pozitif sayıyı verir.",
           metin: ["Sıfıra bölmemek için paydaya eklenecek \"neredeyse sıfır\"dır."],
-          neZaman: "Kendi normalleştirme kodunuzda payda koruması için.",
+          neZaman: "Kendi normalleştirme kodunda payda koruması için.",
           imza: ["x"],
           parametreler: [
             ["x", "sayı (gerçel veya karmaşık) veya ndarray", null, "", "Yalnız veri türüne bakılacak sayı ya da dizi."]
@@ -380,7 +380,7 @@ print(librosa.util.tiny(np.float32(1)), librosa.util.tiny(np.float64(1)))`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["`np.finfo.eps` değildir", "`eps` 1 ile bir sonraki sayı arasındaki farktır (≈1e-7), `tiny` ise taşmadan yazılabilen en küçük değerdir (≈1e-38). Logaritma öncesi `tiny` eklemek −380 dB'lik tabanlar üretir; orada `amin` gibi daha büyük bir eşik gerekir."]
+            ["`np.finfo.eps` değildir", "`eps` 1 ile bir sonraki sayı arasındaki farktır (≈1e-7), `tiny` ise duyarlık yitirilmeden yazılabilen en küçük pozitif değerdir (≈1e-38). Logaritma öncesi `tiny` eklemek −380 dB'lik tabanlar üretir; orada `amin` gibi daha büyük bir eşik gerekir."]
           ],
           bkz: ["librosa.util.normalize"],
           ara: "epsilon alt sınır"
@@ -417,7 +417,7 @@ print(P.shape, P.dtype, np.allclose(P, np.abs(D) ** 2))`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Açılardan birim karmaşık sayılar üretir.",
-          metin: ["Saatin akrebini düşünün: açıyı verirsiniz, ucunun koordinatını alırsınız."],
+          metin: ["Saatin akrebini düşün: açıyı verirsin, ucunun koordinatını alırsın."],
           neZaman: "Genlik ve fazı ayrı işledikten sonra karmaşık STFT'yi yeniden kurarken.",
           imza: ["angles", "*", "mag=None"],
           parametreler: [
@@ -446,8 +446,8 @@ True`,
           ad: "librosa.util.sync",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Özellik matrisini verdiğiniz sınırlar arasında özetler (vuruşa eşleme).",
-          metin: ["Saniyede 43 kare yerine vuruş başına tek sütun elde edersiniz. Hem tempo farkından kurtulursunuz hem veri küçülür hem de sonuç müzikal olarak anlamlı olur."],
+          ozet: "Özellik matrisini verdiğin sınırlar arasında özetler (vuruşa eşleme).",
+          metin: ["Saniyede 43 kare yerine vuruş başına tek sütun elde edersin. Hem tempo farkından kurtulursun hem veri küçülür hem de sonuç müzikal olarak anlamlı olur."],
           neZaman: "Yapı analizi, akor tanıma ve cover eşleştirmeden önce.",
           imza: ["data", "idx", "*", "aggregate=None", "pad=True", "axis=-1"],
           parametreler: [
@@ -484,9 +484,9 @@ plt.show()`,
               boy: 660
             }
           ],
-          notlar: ["`pad=True` iken sütun sayısı vuruş sayısından bir fazladır. Zaman eksenini `librosa.util.fix_frames(vurus)` ile kurun; başa 0 eklenince boylar tutar.", "Vuruşlar ile özellik aynı `hop_length`'i kullanmalı."],
+          notlar: ["`pad=True` iken sütun sayısı vuruş sayısından bir fazladır. Zaman eksenini `librosa.util.fix_frames(vurus)` ile kur; başa 0 eklenince boylar tutar.", "Vuruşlar ile özellik aynı `hop_length`'i kullanmalı."],
           ileri: [
-            ["Normalleştirme sırası", "Sütunları normalleştirilmiş kromanın ortalaması normalleştirilmiş değildir. Kosinüs uzaklığı kullanacaksanız eşlemeden sonra yeniden normalleştirin."]
+            ["Normalleştirme sırası", "Sütunları normalleştirilmiş kromanın ortalaması normalleştirilmiş değildir. Kosinüs uzaklığı kullanacaksan eşlemeden sonra yeniden normalleştir."]
           ],
           bkz: ["librosa.util.fix_frames", "librosa.beat.beat_track", "librosa.segment.recurrence_matrix"],
           ara: "vuruşa eşleme senkron beat sync özetleme"
@@ -496,7 +496,7 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: ["yeni10"],
           ozet: "Farklı ızgaralardaki iki diziyi ortak ızgaraya taşıyıp birleştirir.",
-          metin: ["Biri 100, 200, 300 Hz'te, öteki 150, 250 Hz'te örneklenmiş iki eğriyi çarpmadan önce aynı noktalarda okumanız gerekir."],
+          metin: ["Biri 100, 200, 300 Hz'te, öteki 150, 250 Hz'te örneklenmiş iki eğriyi çarpmadan önce aynı noktalarda okuman gerekir."],
           neZaman: "Fourier ve otokorelasyon tempogramlarını birleştirirken; `hybrid_tempogram` benzeri özel temsiller üretirken.",
           imza: ["*", "x1", "x1_pos", "x2", "x2_pos", "interp_pos=None", "op=np.multiply", "kind='linear'", "fill_value=0", "axis=-2"],
           parametreler: [
@@ -554,7 +554,7 @@ print("yeni sıra:", sira)`,
  [1 0 9]]
 yeni sıra: [1 2 0]`,
           sekil: [],
-          notlar: ["NMF'de aynı sırayı etkinleşmelere de uygulayın: `H[sira]`."],
+          notlar: ["NMF'de aynı sırayı etkinleşmelere de uygula: `H[sira]`."],
           ileri: [],
           bkz: ["librosa.decompose.decompose"],
           ara: "sıralama bileşen düzenleme"
@@ -590,10 +590,10 @@ L2   : [0.6 0.8]
 boş sütun, fill=True: [0.70710678 0.70710678]
 ses tepe: 1.0`,
           sekil: [],
-          notlar: ["Çok kanallı sesi `(2, n)` normalleştirirken varsayılan eksen kanalları kendi aralarında ölçekler ve sesi bozar. `axis=-1` yazın."],
+          notlar: ["Çok kanallı sesi `(2, n)` normalleştirirken varsayılan eksen kanalları kendi aralarında ölçekler ve sesi bozar. `axis=-1` yaz."],
           ileri: [
-            ["`NaN` hata verir", "Sonlu olmayan değer içeren dizi reddedilir. `pyin` çıktısını normalleştirecekseniz önce `NaN`'ları doldurun."],
-            ["Z-puanı değildir", "Ortalama çıkarmaz. Makine öğrenmesi için standartlaştırma gerekiyorsa `sklearn.preprocessing.StandardScaler` kullanın ve yalnız eğitim kümesinde uydurun."]
+            ["`NaN` hata verir", "Sonlu olmayan değer içeren dizi reddedilir. `pyin` çıktısını normalleştireceksen önce `NaN`'ları doldur."],
+            ["Z-puanı değildir", "Ortalama çıkarmaz. Makine öğrenmesi için standartlaştırma gerekiyorsa `sklearn.preprocessing.StandardScaler` kullan ve yalnız eğitim kümesinde uydur."]
           ],
           bkz: ["librosa.util.sync", "librosa.util.softmask", "librosa.util.tiny"],
           ara: "normalleştirme ölçekleme norm"
@@ -604,7 +604,7 @@ ses tepe: 1.0`,
           etiket: [],
           ozet: "Her satırdaki en önemsiz değerleri atıp seyrek matris üretir.",
           metin: ["Satırdaki toplam büyüklüğün yalnız yüzde birini oluşturan küçük sayıları silmek, sonucu neredeyse hiç değiştirmeden işlemi hızlandırır."],
-          neZaman: "Kendi filtre bankanızı büyük spektrogramlarla çarparken; CQT içeride bunu kullanır.",
+          neZaman: "Kendi filtre bankanı büyük spektrogramlarla çarparken; CQT içeride bunu kullanır.",
           imza: ["x", "*", "quantile=0.01", "dtype=None"],
           parametreler: [
             ["x", "ndarray [ndim <= 2]", null, "", "En çok iki boyutlu dizi."],
@@ -638,8 +638,8 @@ print(type(s).__name__, s.shape, "dolu:", s.nnz, "/", x.size)`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Diziyi örtüşen çerçevelere böler; kopya oluşturmaz.",
-          metin: ["Uzun bir şerit üzerinde pencereyi kaydırıp her durakta gördüğünüzü yan yana dizersiniz. Kısa süreli bütün analizlerin temelinde bu işlem vardır."],
-          neZaman: "Kendi kare kare özelliğinizi yazarken.",
+          metin: ["Uzun bir şerit üzerinde pencereyi kaydırıp her durakta gördüğünü yan yana dizersin. Kısa süreli bütün analizlerin temelinde bu işlem vardır."],
+          neZaman: "Kendi kare kare özelliğini yazarken.",
           imza: ["x", "*", "frame_length", "hop_length", "axis=-1", "writeable=False", "subok=False"],
           parametreler: [
             ["x", "ndarray", null, "", "Girdi dizisi."],
@@ -656,7 +656,7 @@ import numpy as np
 x = np.arange(7)
 print(librosa.util.frame(x, frame_length=3, hop_length=2))
 
-# Kendi özelliğiniz: kare başına tepe değeri
+# Kendi özelliğin: kare başına tepe değeri
 y, sr = librosa.loadx("trumpet")
 kareler = librosa.util.frame(y, frame_length=2048, hop_length=512)
 print(kareler.shape, np.abs(kareler).max(axis=0).shape)`,
@@ -665,10 +665,10 @@ print(kareler.shape, np.abs(kareler).max(axis=0).shape)`,
  [2 4 6]]
 (2048, 226) (226,)`,
           sekil: [],
-          notlar: ["Sinyal kısaysa `ParameterShapeError` alırsınız. Sondaki eksik çerçeve sessizce atılır."],
+          notlar: ["Sinyal kısaysa `ParameterShapeError` alırsın. Sondaki eksik çerçeve sessizce atılır."],
           ileri: [
-            ["`stft` ile hizalama", "`frame` ortalama yapmaz. `center=True` özelliklerle kare kare eşleşmesi için önce `np.pad(y, 2048 // 2)` uygulayın."],
-            ["Belleğin birden dolması", "Görünüm bedavadır ama üzerinde `kareler * pencere` gibi bir işlem yaptığınız anda örtüşme oranı kadar (burada 4 kat) büyük yeni dizi oluşur."]
+            ["`stft` ile hizalama", "`frame` ortalama yapmaz. `center=True` özelliklerle kare kare eşleşmesi için önce `np.pad(y, 2048 // 2)` uygula."],
+            ["Belleğin birden dolması", "Görünüm bedavadır ama üzerinde `kareler * pencere` gibi bir işlem yaptığın anda örtüşme oranı kadar (burada 4 kat) büyük yeni dizi oluşur."]
           ],
           bkz: ["librosa.util.fix_length", "librosa.stft"],
           ara: "çerçeve pencere kare bölme"
@@ -733,8 +733,8 @@ print(w.shape, (S * w).shape)`,
           ad: "librosa.util.fix_length",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Diziyi tam istediğiniz uzunluğa getirir: uzunsa keser, kısaysa sıfırla doldurur.",
-          metin: ["Boyları birkaç örnek farklı iki sinyali toplamaya çalışıp hata aldıysanız çözüm budur."],
+          ozet: "Diziyi tam istediğin uzunluğa getirir: uzunsa keser, kısaysa sıfırla doldurur.",
+          metin: ["Boyları birkaç örnek farklı iki sinyali toplamaya çalışıp hata aldıysan çözüm budur."],
           neZaman: "Derin öğrenmede sabit boylu girdi hazırlarken ya da sinyal boylarını eşitlerken.",
           imza: ["data", "*", "size", "axis=-1", "**kwargs"],
           parametreler: [
@@ -757,7 +757,7 @@ print(librosa.util.fix_length(x, size=8, mode="edge"))`,
           sekil: [],
           notlar: ["`size` yalnız adıyla verilir: `fix_length(x, 8)` hata verir. 0.10 öncesi kodlarda bu yazım yaygındır."],
           ileri: [
-            ["Modele sıfır öğretmek", "Çok sıfır doldurulan örneklerde model \"sessizlik uzunluğu\"nu ipucu olarak öğrenebilir. Yineleyerek doldurma (`mode=\"wrap\"`) ya da maske kullanmayı düşünün."]
+            ["Modele sıfır öğretmek", "Çok sıfır doldurulan örneklerde model \"sessizlik uzunluğu\"nu ipucu olarak öğrenebilir. Yineleyerek doldurma (`mode=\"wrap\"`) ya da maske kullanmayı düşün."]
           ],
           bkz: ["librosa.util.pad_center", "librosa.util.fix_frames", "librosa.istft"],
           ara: "uzunluk eşitleme kesme doldurma sabit boy"
@@ -841,7 +841,7 @@ iki = librosa.util.stack([y, 0.5 * y], axis=0)
 print(iki.shape, "F-bitişik:", iki.flags["F_CONTIGUOUS"])`,
           cikti: "(2, 117601) F-bitişik: True",
           sekil: [],
-          notlar: ["Boylar aynı olmalı. Farklı boylar için `librosa.to_multi` kullanın."],
+          notlar: ["Boylar aynı olmalı. Farklı boylar için `librosa.to_multi` kullan."],
           ileri: [],
           bkz: ["librosa.to_multi", "librosa.util.fix_length"],
           ara: "yığma birleştirme kanal"
@@ -852,7 +852,7 @@ print(iki.shape, "F-bitişik:", iki.flags["F_CONTIGUOUS"])`,
           etiket: [],
           ozet: "Matrisin sütunlarını giderek artan miktarda kaydırır.",
           metin: ["Bir deste kâğıdı masada yana doğru itmek gibidir; dik kenar eğik olur. Çapraz çizgiyi yataya, yatayı çapraza çevirir."],
-          neZaman: "Yinelenme ve gecikme matrisleri arasında kendi dönüşümünüzü yazarken.",
+          neZaman: "Yinelenme ve gecikme matrisleri arasında kendi dönüşümünü yazarken.",
           imza: ["X", "*", "factor=1", "axis=-1"],
           parametreler: [
             ["X", "ndarray [ndim=2] veya scipy.sparse dizi", null, "", "İki boyutlu dizi ya da SciPy seyrek dizi."],
@@ -869,7 +869,7 @@ print(librosa.util.shear(np.eye(4, dtype=int), factor=-1))`,
  [0 0 0 0]
  [0 0 0 0]]`,
           sekil: [],
-          notlar: ["`scipy.sparse` matrisleri (`csr_matrix`) 1.1'de kullanımdan kaldırıldı; `csr_array` kullanın."],
+          notlar: ["`scipy.sparse` matrisleri (`csr_matrix`) 1.1'de kullanımdan kaldırıldı; `csr_array` kullan."],
           ileri: [],
           bkz: ["librosa.segment.recurrence_to_lag"],
           ara: "kaydırma eğme"
@@ -908,7 +908,7 @@ print(eslesme, adlar[eslesme])`,
           sekil: [],
           notlar: ["Ölçüt süre değil **Jaccard oranı**dır: kısa kaynak aralık, tümüyle içinde kaldığı uzun aralık yerine kısmen örtüştüğü kısa aralıkla eşleşebilir."],
           ileri: [
-            ["1.1 düzeltmesi", "`strict=False` kipinde boşluğa düşen aralıkların en yakın hedefi atlayabildiği bir hata 1.1.0'da giderildi. Eski sürümle üretilmiş eşleşmeleri yeniden hesaplayın."]
+            ["1.1 düzeltmesi", "`strict=False` kipinde boşluğa düşen aralıkların en yakın hedefi atlayabildiği bir hata 1.1.0'da giderildi. Eski sürümle üretilmiş eşleşmeleri yeniden hesapla."]
           ],
           bkz: ["librosa.util.match_events", "librosa.util.valid_intervals"],
           ara: "aralık eşleme etiket jaccard"
@@ -940,7 +940,7 @@ print("yalnız önceki:", m, onset[m])`,
           cikti: String.raw`en yakın    : [0 2 3] [0.95 2.3  3.02] fark: [-0.05  0.3   0.02]
 yalnız önceki: [0 1 2] [0.95 1.6  2.3 ]`,
           sekil: [],
-          notlar: ["Aynı hedef birden çok kaynağa atanabilir ve uzaklık sınırı yoktur. Değerlendirme yapacaksanız `mir_eval` kullanın."],
+          notlar: ["Aynı hedef birden çok kaynağa atanabilir ve uzaklık sınırı yoktur. Değerlendirme yapacaksan `mir_eval` kullan."],
           ileri: [],
           bkz: ["librosa.util.match_intervals", "librosa.onset.onset_detect"],
           ara: "olay eşleme en yakın"
@@ -951,7 +951,7 @@ yalnız önceki: [0 1 2] [0.95 1.6  2.3 ]`,
       id: "validation",
       ad: "Veri doğrulama",
       en: "Data validation",
-      giris: ["Girdinin beklenen türde olup olmadığını denetler. Librosa bunları her çağrıda kendisi kullanır; kendi fonksiyonlarınızda da aynısını yapabilirsiniz."],
+      giris: ["Girdinin beklenen türde olup olmadığını denetler. Librosa bunları her çağrıda kendisi kullanır; kendi fonksiyonlarında da aynısını yapabilirsin."],
       fonksiyonlar: [
         {
           ad: "librosa.util.valid_audio",
@@ -979,7 +979,7 @@ ParameterTypeError: Audio data must be floating-point
 ParameterValueError: Audio buffer is not finite everywhere
 ParameterTypeError: Audio data must be of type numpy.ndarray`,
           sekil: [],
-          notlar: ["`if librosa.util.valid_audio(y):` yazmak yetmez; `try/except` kullanın."],
+          notlar: ["`if librosa.util.valid_audio(y):` yazmak yetmez; `try/except` kullan."],
           ileri: [],
           bkz: ["librosa.util.buf_to_float", "librosa.exceptions.ParameterError"],
           ara: "doğrulama nan geçersiz ses hata"
@@ -1014,7 +1014,7 @@ print(librosa.util.valid_int(3.7), librosa.util.valid_int(3.2, cast=np.ceil))`,
           etiket: [],
           ozet: "Dizinin geçerli bir aralık listesi olup olmadığını denetler.",
           metin: ["Her satırda iki sayı olmalı ve başlangıç bitişten büyük olmamalıdır."],
-          neZaman: "Etiket dosyasından okuduğunuz aralıkları kullanmadan önce.",
+          neZaman: "Etiket dosyasından okuduğun aralıkları kullanmadan önce.",
           imza: ["intervals"],
           parametreler: [
             ["intervals", "ndarray [shape=(n, 2)]", null, "", "`(n, 2)` şeklinde aralıklar."]
@@ -1042,7 +1042,7 @@ ParameterValueError: intervals=[[3 1]] must have non-negative durations`,
           etiket: [],
           ozet: "Değerin pozitif bir tam sayı olup olmadığını söyler.",
           metin: ["Öteki doğrulayıcıların aksine hata vermez; doğrudan `True` ya da `False` döner."],
-          neZaman: "`hop_length` gibi parametreleri kendi fonksiyonunuzda denetlerken.",
+          neZaman: "`hop_length` gibi parametreleri kendi fonksiyonunda denetlerken.",
           imza: ["x"],
           parametreler: [
             ["x", "sayı", null, "", "Denetlenecek değer."]
@@ -1057,7 +1057,7 @@ for x in (512, 0, -1, 512.0):
 -1 False
 512.0 False`,
           sekil: [],
-          notlar: ["`512.0` tam sayı sayılmaz. `sr / 100` gibi bölmelerin sonucu kayan noktalıdır; `sr // 100` ya da `int(...)` kullanın."],
+          notlar: ["`512.0` tam sayı sayılmaz. `sr / 100` gibi bölmelerin sonucu kayan noktalıdır; `sr // 100` ya da `int(...)` kullan."],
           ileri: [],
           bkz: ["librosa.util.valid_int"],
           ara: "pozitif tam sayı denetim"
@@ -1074,7 +1074,7 @@ for x in (512, 0, -1, 512.0):
           ad: "librosa.util.example",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Örnek kaydın bilgisayarınızdaki yolunu verir; gerekiyorsa önce indirir.",
+          ozet: "Örnek kaydın bilgisayarındaki yolunu verir; gerekiyorsa önce indirir.",
           metin: ["Kısa adı `librosa.ex`'tir. Ses değil, dosya **yolu** döndürür."],
           neZaman: "Dosya yolu isteyen fonksiyonları (`stream`, `get_samplerate`) denerken.",
           imza: ["key", "*", "hq=False", "url=False"],
@@ -1095,7 +1095,7 @@ True`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["İnternetsiz sınıf", "`LIBROSA_DATA_DIR` ortam değişkenini, önceden doldurulmuş bir klasöre `import librosa`'dan **önce** ayarlayın."]
+            ["İnternetsiz sınıf", "`LIBROSA_DATA_DIR` ortam değişkenini, önceden doldurulmuş bir klasöre `import librosa`'dan **önce** ayarla."]
           ],
           bkz: ["librosa.loadx", "librosa.util.example_info", "librosa.util.list_examples"],
           ara: "örnek dosya ex indirme"
@@ -1105,8 +1105,8 @@ True`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Örnek kaydın adını, sahibini ve lisansını yazar.",
-          metin: ["Kaydı sunumda ya da makalede kullanacaksanız kime atıf yapacağınızı söyler."],
-          neZaman: "Örnek kayıtları yayımlayacağınız bir işte kullanmadan önce.",
+          metin: ["Kaydı sunumda ya da makalede kullanacaksan kime atıf yapacağını söyler."],
+          neZaman: "Örnek kayıtları yayımlayacağın bir işte kullanmadan önce.",
           imza: ["key", "*", "html=False"],
           parametreler: [
             ["key", "str", null, "", "Kaydın kısa adı."],
@@ -1141,7 +1141,7 @@ Gear used:
           tur: "fonksiyon",
           etiket: [],
           ozet: "Kullanılabilir örnek kayıtların listesini ekrana yazar.",
-          metin: ["İlk sütun `loadx`'e vereceğiniz kısa ad, ikinci sütun açıklamasıdır."],
+          metin: ["İlk sütun `loadx`'e vereceğin kısa ad, ikinci sütun açıklamasıdır."],
           neZaman: "Hangi örnek kayıtların bulunduğunu öğrenmek için.",
           imza: [],
           parametreler: [],
@@ -1178,7 +1178,7 @@ vibeace   	Kevin MacLeod - Vibe Ace`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Bir klasördeki ses dosyalarını alt klasörlerle birlikte listeler.",
-          metin: ["Veri kümesi üzerinde çalışmanın ilk satırıdır: klasörü verirsiniz, sıralı dosya listesi alırsınız."],
+          metin: ["Veri kümesi üzerinde çalışmanın ilk satırıdır: klasörü verirsin, sıralı dosya listesi alırsın."],
           neZaman: "Klasördeki bütün kayıtlar için özellik çıkarırken.",
           imza: ["directory", "*", "ext=None", "recurse=True", "case_sensitive=False", "limit=None", "offset=0"],
           parametreler: [
@@ -1205,7 +1205,7 @@ with tempfile.TemporaryDirectory() as d:
           cikti: String.raw`['a.mp3', 'c.WAV', 'b.wav']
 1`,
           sekil: [],
-          notlar: ["`m4a` ve `aac` listeye girer ama `librosa.load` bunları açamayabilir; döngüde hatayı yakalayın."],
+          notlar: ["`m4a` ve `aac` listeye girer ama `librosa.load` bunları açamayabilir; döngüde hatayı yakala."],
           ileri: [],
           bkz: ["librosa.load"],
           ara: "klasör dosya arama veri kümesi dataset"
@@ -1214,7 +1214,7 @@ with tempfile.TemporaryDirectory() as d:
           ad: "librosa.util.cite",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Kullandığınız librosa sürümü için kaynak bilgisini verir.",
+          ozet: "Kullandığın librosa sürümü için kaynak bilgisini verir.",
           metin: ["Tezde \"librosa kullanıldı\" yazmak yetmez; sürüm ve DOI gerekir, çünkü varsayılanlar sürümden sürüme değişir."],
           neZaman: "Tez, makale ve raporların kaynakça bölümünü hazırlarken.",
           imza: ["version=None", "*", "bib=False"],
@@ -1234,7 +1234,7 @@ print(librosa.util.cite(bib=True)[:110], "...")`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Tezde ne yazmalı?", "Sürüm numarası, DOI ve özgün makale (McFee ve ark., 2015, *librosa: Audio and music signal analysis in Python*, SciPy) birlikte verilir. Özellik çıkarımında kullandığınız `sr`, `n_fft`, `hop_length` ve pencere değerlerini de yöntem bölümüne yazın."]
+            ["Tezde ne yazmalı?", "Sürüm numarası, DOI ve özgün makale (McFee ve ark., 2015, *librosa: Audio and music signal analysis in Python*, SciPy) birlikte verilir. Özellik çıkarımında kullandığın `sr`, `n_fft`, `hop_length` ve pencere değerlerini de yöntem bölümüne yaz."]
           ],
           bkz: ["librosa.util.example_info"],
           ara: "atıf kaynakça doi bibtex tez makale"

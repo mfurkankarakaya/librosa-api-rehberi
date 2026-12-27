@@ -17,7 +17,7 @@ REHBER.modul({
           tur: "fonksiyon",
           etiket: [],
           ozet: "İki kaydın hangi anlarının birbirine benzediğini gösteren matris çıkarır.",
-          metin: ["Bir eserin iki farklı yorumunu yan yana koyup \"senin 10. saniyen benim 12. saniyeme benziyor\" dersiniz. Benzer anlar matriste çapraz çizgiler oluşturur."],
+          metin: ["Bir eserin iki farklı yorumunu yan yana koyup \"senin 10. saniyen benim 12. saniyeme benziyor\" dersin. Benzer anlar matriste çapraz çizgiler oluşturur."],
           neZaman: "Cover şarkı bulma, aynı eserin iki icrasını karşılaştırma ve kısa bir kesiti uzun kayıtta arama işlerinde.",
           imza: ["data", "data_ref", "*", "k=None", "metric='euclidean'", "mutual=False", "sparse=False", "mode='connectivity'", "bandwidth=None", "full=False"],
           parametreler: [
@@ -58,8 +58,8 @@ plt.show()`,
           ],
           notlar: ["Sütun `data`, satır `data_ref`'tir; sırayı karıştırmak matrisi devrik gösterir."],
           ileri: [
-            ["Transpozisyon", "Farklı tonda çalınmış yorumlarda kromayı 12 yönde döndürüp (`np.roll(k, i, axis=0)`) en yüksek benzerliği vereni seçin."],
-            ["Sonraki adım", "Çizgileri puana çevirmek için `librosa.sequence.rqa`, tam hizalama için `librosa.sequence.dtw` kullanın."]
+            ["Transpozisyon", "Farklı tonda çalınmış yorumlarda kromayı 12 yönde döndürüp (`np.roll(k, i, axis=0)`) en yüksek benzerliği vereni seç."],
+            ["Sonraki adım", "Çizgileri puana çevirmek için `librosa.sequence.rqa`, tam hizalama için `librosa.sequence.dtw` kullan."]
           ],
           bkz: ["librosa.segment.recurrence_matrix", "librosa.sequence.rqa", "librosa.sequence.dtw", "librosa.feature.chroma_cens"],
           ara: "çapraz benzerlik cover karşılaştırma"
@@ -118,11 +118,11 @@ plt.show()`,
               boy: 540
             }
           ],
-          notlar: ["1.1'de `sym` parametresinin adı `mutual` oldu. Eski ad uyarı verir.", "Kare düzeyinde çalışmayın: 2 dakikalık kayıt 5000 × 5000'den büyük matris üretir."],
+          notlar: ["1.1'de `sym` parametresinin adı `mutual` oldu. Eski ad uyarı verir.", "Kare düzeyinde çalışma: 2 dakikalık kayıt 5000 × 5000'den büyük matris üretir."],
           ileri: [
-            ["`mutual=False` bakışımlı değildir", "Belgeler özellikle uyarır: tek `k` ile bile matris bakışımlı olmak zorunda değildir. Spektral kümeleme gibi bakışım isteyen yöntemlerde `mutual=True` kullanın ya da `0.5 * (R + R.T)` alın."],
+            ["`mutual=False` bakışımlı değildir", "Belgeler özellikle uyarır: tek `k` ile bile matris bakışımlı olmak zorunda değildir. Spektral kümeleme gibi bakışım isteyen yöntemlerde `mutual=True` kullan ya da `0.5 * (R + R.T)` al."],
             ["`stack_memory` neden gerekli?", "Tek vuruşluk benzerlik rastlantıya açıktır. Birkaç vuruşu üst üste koymak \"aynı akor\"u değil \"aynı ilerleyişi\" arar; çizgiler belirginleşir, dağınık noktalar kaybolur."],
-            ["`k` seçimi", "Bağlantı yoğunluğu doğrudan `k`'ye bağlıdır. Farklı uzunluktaki eserleri karşılaştırıyorsanız varsayılan `k` uzunlukla değiştiği için yoğunluğu raporlayın."]
+            ["`k` seçimi", "Bağlantı yoğunluğu doğrudan `k`'ye bağlıdır. Farklı uzunluktaki eserleri karşılaştırıyorsan varsayılan `k` uzunlukla değiştiği için yoğunluğu raporla."]
           ],
           bkz: ["librosa.segment.cross_similarity", "librosa.segment.path_enhance", "librosa.segment.recurrence_novelty", "librosa.util.sync", "librosa.feature.stack_memory"],
           ara: "yinelenme matrisi öz benzerlik ssm yapı nakarat"
@@ -133,7 +133,7 @@ plt.show()`,
           etiket: [],
           ozet: "Yinelenme matrisini \"zaman × gecikme\" düzenine çevirir.",
           metin: ["Yinelenme matrisinde yinelemeler çapraz çizgidir; çapraz çizgilerle işlem yapmak zordur. Bu dönüşüm matrisi yana yatırır ve çizgileri yatay hale getirir."],
-          neZaman: "Yinelemeleri yatay süzgeçlerle temizlemek ya da yapı özelliği çıkarmak istediğinizde.",
+          neZaman: "Yinelemeleri yatay süzgeçlerle temizlemek ya da yapı özelliği çıkarmak istediğinde.",
           imza: ["rec", "*", "pad=True", "axis=-1"],
           parametreler: [
             ["rec", "ndarray veya scipy.sparse array [shape=(n, n)]", null, "", "Yinelenme matrisi, `(n, n)`."],
@@ -163,7 +163,7 @@ print(L)`,
  [0 0 0 0 0 0]
  [0 0 0 0 0 0]]`,
           sekil: [],
-          notlar: ["`pad=False` seçerseniz kaydın sonu başına bağlı sayılır ve gerçekte olmayan yinelemeler görünebilir."],
+          notlar: ["`pad=False` seçersen kaydın sonu başına bağlı sayılır ve gerçekte olmayan yinelemeler görünebilir."],
           ileri: [],
           bkz: ["librosa.segment.lag_to_recurrence", "librosa.segment.timelag_filter"],
           ara: "gecikme matrisi lag"
@@ -200,7 +200,7 @@ print(R.shape, "->", L.shape, "->", R2.shape, "aynı mı?", np.array_equal(R, R2
           tur: "fonksiyon",
           etiket: [],
           ozet: "Sıradan bir görüntü süzgecini gecikme düzeninde çalışır hale getirir.",
-          metin: ["Süzgeci sarmalar: önce matrisi yatırır, süzgeci uygular, sonra geri kaldırır. Böylece çapraz çizgileri yatay süzgeçle temizleyebilirsiniz."],
+          metin: ["Süzgeci sarmalar: önce matrisi yatırır, süzgeci uygular, sonra geri kaldırır. Böylece çapraz çizgileri yatay süzgeçle temizleyebilirsin."],
           neZaman: "Yinelenme matrisindeki dağınık noktaları silip uzun yinelemeleri bırakırken.",
           imza: ["function", "pad=True", "index=0"],
           parametreler: [
@@ -225,7 +225,7 @@ Rt = capraz_medyan(R, size=(1, 7))
 print("bağlantı:", int(R.sum()), "->", int(Rt.sum()))`,
           cikti: "bağlantı: 4640 -> 962",
           sekil: [],
-          notlar: ["Sonuç bir fonksiyondur, matris değil; önce sarmalayın, sonra çağırın."],
+          notlar: ["Sonuç bir fonksiyondur, matris değil; önce sarmala, sonra çağır."],
           ileri: [],
           bkz: ["librosa.segment.recurrence_to_lag", "librosa.segment.path_enhance"],
           ara: "süzgeç sarmalayıcı medyan"
@@ -244,7 +244,7 @@ print("bağlantı:", int(R.sum()), "->", int(Rt.sum()))`,
             ["window", "pencere tanımı", "'hann'", "anahtar", "Süzgeç penceresi."],
             ["max_ratio", "float > 0", "2.0", "anahtar", "Desteklenen en büyük tempo oranı."],
             ["min_ratio", "float > 0", "None", "anahtar", "Desteklenen en küçük oran. `None` ise `1/max_ratio`."],
-            ["n_filters", "int >= 1", "7", "anahtar", "Denenecek eğim sayısı. Tek sayı seçin; böylece 1:1 eğim de yer alır."],
+            ["n_filters", "int >= 1", "7", "anahtar", "Denenecek eğim sayısı. Tek sayı seç; böylece 1:1 eğim de yer alır."],
             ["zero_mean", "bool", "False", "anahtar", "`True` ise blok yapıları bastırır, çizgileri öne çıkarır."],
             ["clip", "bool", "True", "anahtar", "`True` ise negatif değerler sıfırlanır."],
             ["**kwargs", "anahtar kelime argümanları", null, "", "`scipy.ndimage.convolve`'a iletilir."]
@@ -274,7 +274,7 @@ plt.show()`,
               boy: 540
             }
           ],
-          notlar: ["`recurrence_matrix`'i `self=True` ile hesaplayın; boş köşegen süzgecin yanıtını bozar."],
+          notlar: ["`recurrence_matrix`'i `self=True` ile hesapla; boş köşegen süzgecin yanıtını bozar."],
           ileri: [],
           bkz: ["librosa.segment.recurrence_matrix", "librosa.segment.timelag_filter"],
           ara: "çizgi güçlendirme yumuşatma müller"
@@ -285,7 +285,7 @@ plt.show()`,
           etiket: ["yeni11"],
           ozet: "Matrisi yalnız köşegeni boyunca, küçük bir çekirdekle evriştirir.",
           metin: ["Bütün matrise süzgeç uygulayıp sonra yalnız köşegeni almak israftır; bu fonksiyon yalnız köşegeni hesaplar."],
-          neZaman: "Kendi yenilik (novelty) çekirdeğinizi denerken ya da çok büyük matrislerde bellekten kazanmak için.",
+          neZaman: "Kendi yenilik (novelty) çekirdeğini denerken ya da çok büyük matrislerde bellekten kazanmak için.",
           imza: ["data", "kernel", "*", "k=0", "mode='same'", "boundary='fill'", "fillvalue=0.0"],
           parametreler: [
             ["data", "ndarray [shape=(..., n_rows, n_cols)]", null, "", "Girdi matrisi, `(..., satır, sütun)`; seyrek dizi kabul edilmez."],
@@ -371,9 +371,9 @@ sınır adayları (sn): [10.8 35.7 48.3 52.4 61.1 70.  81.4 90.8]`,
               boy: 390
             }
           ],
-          notlar: ["Uzaklık matrisi değil **benzerlik** matrisi verin (`mode=\"affinity\"`); yoksa tepeler çukur olur."],
+          notlar: ["Uzaklık matrisi değil **benzerlik** matrisi ver (`mode=\"affinity\"`); yoksa tepeler çukur olur."],
           ileri: [
-            ["Ölçek seçimi", "`n`, aradığınız bölümün yarısı kadar süreye denk gelmeli: 0,19 saniyelik karelerle `n=65` yaklaşık 12 saniyelik bir penceredir. Birkaç ölçeği birlikte denemek alt bölüm ve ana bölümleri ayırt etmeyi sağlar."],
+            ["Ölçek seçimi", "`n`, aradığın bölümün yarısı kadar süreye denk gelmeli: 0,19 saniyelik karelerle `n=65` yaklaşık 12 saniyelik bir penceredir. Birkaç ölçeği birlikte denemek alt bölüm ve ana bölümleri ayırt etmeyi sağlar."],
             ["Ne bulur, ne bulmaz", "Tını ya da armoni değişimini bulur. Art arda gelen iki özdeş kıtanın sınırını bulamaz, çünkü ikisi de aynı bloktadır; bunun için yineleme temelli yöntemler gerekir."],
             ["Kaynak", "Foote (2000), *Automatic audio segmentation using a measure of audio novelty*."]
           ],
@@ -385,13 +385,13 @@ sınır adayları (sn): [10.8 35.7 48.3 52.4 61.1 70.  81.4 90.8]`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Kaydı, içi birbirine benzeyen k ardışık bölüme ayırır.",
-          metin: ["Başta her kare ayrı bir bölümdür. Birbirine en çok benzeyen iki komşu adım adım birleştirilir; istediğiniz sayıya inince durur."],
-          neZaman: "Bölüm sayısını aşağı yukarı biliyorsanız ya da hızlı bir ilk bölütleme istiyorsanız.",
+          metin: ["Başta her kare ayrı bir bölümdür. Birbirine en çok benzeyen iki komşu adım adım birleştirilir; istediğin sayıya inince durur."],
+          neZaman: "Bölüm sayısını aşağı yukarı biliyorsan ya da hızlı bir ilk bölütleme istiyorsan.",
           imza: ["data", "k", "*", "clusterer=None", "axis=-1"],
           parametreler: [
             ["data", "ndarray", null, "", "Özellik matrisi."],
             ["k", "int > 0", null, "", "Üretilecek bölüm sayısı."],
-            ["clusterer", "sklearn.cluster.AgglomerativeClustering", "None", "anahtar", "Kendi `AgglomerativeClustering` nesneniz."],
+            ["clusterer", "sklearn.cluster.AgglomerativeClustering", "None", "anahtar", "Kendi `AgglomerativeClustering` nesnen."],
             ["axis", "int", "-1", "anahtar", "Zaman ekseni."]
           ],
           doner: "`(k,)` şeklinde sol sınırlar (kare numarası); ilki her zaman 0'dır.",
@@ -417,10 +417,10 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["Sonuç kare numarasıdır; `frames_to_time`'a aynı `hop_length`'i verin."],
+          notlar: ["Sonuç kare numarasıdır; `frames_to_time`'a aynı `hop_length`'i ver."],
           ileri: [
-            ["Ölçekleme", "Ward yöntemi Öklid uzaklığı kullanır: MFCC'nin ilk katsayısı gibi büyük değerli satırlar sonucu tek başına belirler. Satırları önce standartlaştırın."],
-            ["`k`'yi bilmiyorsanız", "Birkaç `k` için bölüm içi değişintiyi hesaplayıp dirsek arayın ya da `recurrence_novelty` ile sınır sayısını veriye bırakın."]
+            ["Ölçekleme", "Ward yöntemi Öklid uzaklığı kullanır: MFCC'nin ilk katsayısı gibi büyük değerli satırlar sonucu tek başına belirler. Satırları önce standartlaştır."],
+            ["`k`'yi bilmiyorsan", "Birkaç `k` için bölüm içi değişintiyi hesaplayıp dirsek ara ya da `recurrence_novelty` ile sınır sayısını veriye bırak."]
           ],
           bkz: ["librosa.segment.subsegment", "librosa.segment.recurrence_novelty", "librosa.util.sync"],
           ara: "bölütleme kümeleme bölüm"
@@ -430,7 +430,7 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Var olan her bölümü kendi içinde daha küçük parçalara böler.",
-          metin: ["Bir kitabı önce bölümlere, sonra her bölümü alt başlıklara ayırmak gibidir. Vuruşlarla kullanırsanız her vuruşu alt parçalara böler."],
+          metin: ["Bir kitabı önce bölümlere, sonra her bölümü alt başlıklara ayırmak gibidir. Vuruşlarla kullanırsan her vuruşu alt parçalara böler."],
           neZaman: "Vuruştan daha ince ama kareden daha anlamlı bir zaman ızgarası gerektiğinde.",
           imza: ["data", "frames", "*", "n_segments=4", "axis=-1"],
           parametreler: [

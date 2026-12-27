@@ -18,7 +18,7 @@ REHBER.modul({
           etiket: [],
           ozet: "Bütün librosa hatalarının ortak atası.",
           metin: ["\"Bu hata librosa'dan mı geldi, başka bir yerden mi?\" sorusunu tek satırda yanıtlar."],
-          neZaman: "Uzun bir işlem hattında, librosa kaynaklı her sorunu kaydedip sonraki dosyaya geçmek istediğinizde.",
+          neZaman: "Uzun bir işlem hattında, librosa kaynaklı her sorunu kaydedip sonraki dosyaya geçmek istediğinde.",
           imza: [],
           parametreler: [],
           doner: "",
@@ -35,7 +35,7 @@ for ad, y in kayitlar.items():
           cikti: String.raw`iyi -> (1, 9)
 bozuk -> atlandı: ParameterValueError`,
           sekil: [],
-          notlar: ["Dosya açma hataları bu sınıftan değildir: `soundfile` kendi hatasını (`LibsndfileError`) ya da `FileNotFoundError` verir. Onları ayrıca yakalayın."],
+          notlar: ["Dosya açma hataları bu sınıftan değildir: `soundfile` kendi hatasını (`LibsndfileError`) ya da `FileNotFoundError` verir. Onları ayrıca yakala."],
           ileri: [
             ["Alttaki kitaplıklar", "`soundfile`, `pooch` ve ağ hataları bilinçli olarak dokunulmadan geçirilir. Toplu işlemede `except (librosa.LibrosaError, OSError, sf.LibsndfileError)` gibi açık bir demet yazmak, çıplak `except:`'ten daha güvenlidir."]
           ],
@@ -47,7 +47,7 @@ bozuk -> atlandı: ParameterValueError`,
           tur: "sınıf",
           etiket: [],
           ozet: "Yanlış verilmiş parametre ya da girdi hatalarının ortak atası.",
-          metin: ["Librosa'da göreceğiniz hataların büyük çoğunluğu bunun altındadır: \"bana verdiğin şeyle bu işi yapamam\"."],
+          metin: ["Librosa'da göreceğin hataların büyük çoğunluğu bunun altındadır: \"bana verdiğin şeyle bu işi yapamam\"."],
           neZaman: "Türünü ayırt etmeden bütün girdi hatalarını yakalarken.",
           imza: [],
           parametreler: [],
@@ -65,7 +65,7 @@ print([s.__name__ for s in librosa.exceptions.ParameterError.__subclasses__()])`
           sekil: [],
           notlar: [],
           ileri: [
-            ["Doğrudan fırlatılmaz sayılır", "1.1'de kütüphane genellikle alt sınıfları kullanır. Kendi librosa tabanlı kitaplığınızda da en özel alt sınıfı seçin."]
+            ["Doğrudan fırlatılmaz sayılır", "1.1'de kütüphane genellikle alt sınıfları kullanır. Kendi librosa tabanlı kitaplığında da en özel alt sınıfı seç."]
           ],
           bkz: ["librosa.exceptions.ParameterValueError", "librosa.exceptions.ParameterTypeError", "librosa.exceptions.ParameterShapeError", "librosa.exceptions.ParameterKeyError"],
           ara: "parametre hatası girdi"
@@ -75,7 +75,7 @@ print([s.__name__ for s in librosa.exceptions.ParameterError.__subclasses__()])`
           tur: "sınıf",
           etiket: ["yeni11"],
           ozet: "Parametrenin türü doğru ama değeri uygun değil.",
-          metin: ["`hop_length=0` ya da Nyquist'i aşan frekans gibi: sayı verdiniz ama o sayı işe yaramaz."],
+          metin: ["`hop_length=0` ya da Nyquist'i aşan frekans gibi: sayı verdin ama o sayı işe yaramaz."],
           neZaman: "Kullanıcıdan gelen ayarları denetlerken.",
           imza: [],
           parametreler: [],
@@ -93,7 +93,7 @@ Wavelet basis with max frequency=31608.53128039194 would exceed the Nyquist freq
           sekil: [],
           notlar: [],
           ileri: [
-            ["Kalıtım", "`ParameterError` ve `ValueError`'dan türer. `ParameterShapeError` de bunun alt sınıfıdır; ikisini ayırmak istiyorsanız önce `ParameterShapeError`'ı yakalayın."]
+            ["Kalıtım", "`ParameterError` ve `ValueError`'dan türer. `ParameterShapeError` de bunun alt sınıfıdır; ikisini ayırmak istiyorsan önce `ParameterShapeError`'ı yakala."]
           ],
           bkz: ["librosa.exceptions.ParameterShapeError", "librosa.exceptions.ParameterError"],
           ara: "değer hatası valueerror"
@@ -103,7 +103,7 @@ Wavelet basis with max frequency=31608.53128039194 would exceed the Nyquist freq
           tur: "sınıf",
           etiket: ["yeni11"],
           ozet: "Yanlış türde nesne verildi.",
-          metin: ["Ses dizisi yerine Python listesi ya da kayan noktalı yerine tamsayı ses verdiğinizde görülür."],
+          metin: ["Ses dizisi yerine Python listesi ya da kayan noktalı yerine tamsayı ses verdiğinde görülür."],
           neZaman: "\"Audio data must be floating-point\" hatasını yakalayıp veriyi dönüştürürken.",
           imza: [],
           parametreler: [],
@@ -150,7 +150,7 @@ print([c.__name__ for c in librosa.exceptions.ParameterShapeError.__mro__][:5])`
           sekil: [],
           notlar: [],
           ileri: [
-            ["Sessiz şekil hataları", "`(n, 2)` ses her zaman hata vermez: librosa bunu iki örneklik `n` kanal sanabilir ve anlamsız ama geçerli bir sonuç üretebilir. Yükledikten sonra `assert y.shape[-1] > y.shape[0]` gibi basit bir denetim koyun."]
+            ["Sessiz şekil hataları", "`(n, 2)` ses her zaman hata vermez: librosa bunu iki örneklik `n` kanal sanabilir ve anlamsız ama geçerli bir sonuç üretebilir. Yükledikten sonra `assert y.shape[-1] > y.shape[0]` gibi basit bir denetim koy."]
           ],
           bkz: ["librosa.exceptions.ParameterValueError", "librosa.util.valid_audio"],
           ara: "şekil boyut shape hatası"
@@ -177,7 +177,7 @@ KeyError sayılır mı? True`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Tırnaklı mesaj", "`KeyError`'dan türediği için `str(h)` mesajı tırnak içinde verir. Temiz metin için `h.args[0]` kullanın."]
+            ["Tırnaklı mesaj", "`KeyError`'dan türediği için `str(h)` mesajı tırnak içinde verir. Temiz metin için `h.args[0]` kullan."]
           ],
           bkz: ["librosa.exceptions.ParameterError", "librosa.util.list_examples"],
           ara: "anahtar keyerror ad bulunamadı"
@@ -197,7 +197,7 @@ KeyError sayılır mı? True`,
 print([s.__name__ for s in librosa.exceptions.StreamError.__subclasses__()])`,
           cikti: "['StreamClosedError', 'StreamBufferError', 'StreamTimeoutError']",
           sekil: [],
-          notlar: ["`ParameterError`'ın altında değildir. Akış kodunda ikisini de yakalayın ya da `LibrosaError` kullanın."],
+          notlar: ["`ParameterError`'ın altında değildir. Akış kodunda ikisini de yakala ya da `LibrosaError` kullan."],
           ileri: [],
           bkz: ["librosa.exceptions.StreamClosedError", "librosa.exceptions.StreamBufferError", "librosa.exceptions.StreamTimeoutError", "librosa.StreamBridge"],
           ara: "akış hatası"
@@ -207,7 +207,7 @@ print([s.__name__ for s in librosa.exceptions.StreamError.__subclasses__()])`,
           tur: "sınıf",
           etiket: ["yeni11"],
           ozet: "Kapatılmış köprüye veri gönderilmeye çalışıldı.",
-          metin: ["Telefonu kapattıktan sonra konuşmaya devam etmek gibidir. Köprüye veriyi `push` ile elle gönderdiğinizde ve arada `close` çağrıldığında görülür."],
+          metin: ["Telefonu kapattıktan sonra konuşmaya devam etmek gibidir. Köprüye veriyi `push` ile elle gönderdiğinde ve arada `close` çağrıldığında görülür."],
           neZaman: "Canlı akışı düzgün kapatırken.",
           imza: [],
           parametreler: [],
@@ -235,7 +235,7 @@ except librosa.exceptions.StreamClosedError as h:
           tur: "sınıf",
           etiket: ["yeni11"],
           ozet: "Köprünün kuyruğu doldu ve taşma ilkesi `\"error\"` seçili.",
-          metin: ["Gelen ses, işleyebildiğinizden hızlı. Posta kutusu doldu ve siz \"dolunca haber ver\" demiştiniz."],
+          metin: ["Gelen ses, işleyebildiğinden hızlı. Posta kutusu doldu ve sen \"dolunca haber ver\" demiştin."],
           neZaman: "Veri kaybının kabul edilemez olduğu ölçüm ve kayıt işlerinde.",
           imza: [],
           parametreler: [],
@@ -254,7 +254,7 @@ except librosa.exceptions.StreamBufferError as h:
           sekil: [],
           notlar: [],
           ileri: [
-            ["Doğru çözüm nerede?", "Kuyruğu büyütmek yalnız erteler. Ortalama işleme süresi blok süresinden kısa değilse taşma kaçınılmazdır: `hop_length`'i büyütün ya da işlemi sadeleştirin."]
+            ["Doğru çözüm nerede?", "Kuyruğu büyütmek yalnız erteler. Ortalama işleme süresi blok süresinden kısa değilse taşma kaçınılmazdır: `hop_length`'i büyüt ya da işlemi sadeleştir."]
           ],
           bkz: ["librosa.StreamBridge", "librosa.exceptions.StreamError"],
           ara: "taşma tampon buffererror"
@@ -265,7 +265,7 @@ except librosa.exceptions.StreamBufferError as h:
           etiket: ["yeni11"],
           ozet: "Belirlenen sürede yeni ses parçası gelmedi.",
           metin: ["Mikrofon çekildi, sürücü durdu ya da köprü kapatılmadan veri kesildi."],
-          neZaman: "`timeout` verdiğiniz canlı akışlarda bağlantı kopmasını yakalarken.",
+          neZaman: "`timeout` verdiğin canlı akışlarda bağlantı kopmasını yakalarken.",
           imza: [],
           parametreler: [],
           doner: "",
@@ -293,7 +293,7 @@ queue.Empty sayılır mı? True`,
           tur: "sınıf",
           etiket: ["yeni11"],
           ozet: "Çağrılan arayüz yöntemi bu sınıfta uygulanmamış.",
-          metin: ["Yalnız iskeleti olan bir yöntemi çağırdığınızı söyler. Günlük kullanımda pek görülmez."],
+          metin: ["Yalnız iskeleti olan bir yöntemi çağırdığını söyler. Günlük kullanımda pek görülmez."],
           neZaman: "Librosa'nın sınıflarını genişletirken eksik yöntemi fark etmek için.",
           imza: [],
           parametreler: [],
@@ -306,7 +306,7 @@ print(isinstance(h, NotImplementedError), isinstance(h, librosa.LibrosaError))`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["`ParameterError` değildir", "Girdi hatası yakalayan bloklarınız bunu yakalamaz; bu bilinçli bir tercihtir, çünkü sorun veride değil koddadır."]
+            ["`ParameterError` değildir", "Yalnız girdi hatalarını yakalayan bir blok bunu yakalamaz; bu bilinçli bir tercihtir, çünkü sorun veride değil koddadır."]
           ],
           bkz: ["librosa.exceptions.LibrosaError"],
           ara: "uygulanmamış notimplemented"

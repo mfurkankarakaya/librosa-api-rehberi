@@ -187,7 +187,7 @@
     gezinme.hidden = var_; sonuclar.hidden = !var_; arama.setAttribute("aria-expanded", var_); secili = l.length ? 0 : -1;
     sonuclar.innerHTML = l.map(function (f, i) {
       return '<li role="option" id="s-' + i + '" aria-selected="' + (i === 0) + '"><a href="' + f.yol + '" tabindex="-1"><code>' + isaretle(f.ad.replace(/^librosa\./, ""), q) + "</code><span>" + bicim(f.ozet).replace(/<\/?a[^>]*>/g, "") + "</span></a></li>";
-    }).join("") || (var_ ? '<li class="bos">“' + kacir(q.trim()) + "” için sonuç yok. İngilizce fonksiyon adını ya da daha kısa bir kelimeyi deneyin.</li>" : "");
+    }).join("") || (var_ ? '<li class="bos">“' + kacir(q.trim()) + "” için sonuç yok. İngilizce fonksiyon adını ya da daha kısa bir kelimeyi dene.</li>" : "");
     $("#arama-durum").textContent = var_ ? l.length + " sonuç" : "";
     if (secili >= 0) arama.setAttribute("aria-activedescendant", "s-0"); else arama.removeAttribute("aria-activedescendant");
     $(".kenar-govde").scrollTop = 0;

@@ -65,11 +65,11 @@ ortalama eğim: 1.25 (1 / 0.8 = 1.25 beklenir)`,
               boy: 600
             }
           ],
-          notlar: ["Yol **sondan başa** doğru sıralıdır. Kullanmadan önce `wp[::-1]` ile çevirin.", "Kosinüs uzaklığında tümü sıfır olan bir kare `NaN` üretir ve hata verir. Sessiz karelere küçük bir sayı ekleyin ya da `metric=\"euclidean\"` kullanın."],
+          notlar: ["Yol **sondan başa** doğru sıralıdır. Kullanmadan önce `wp[::-1]` ile çevir.", "Kosinüs uzaklığında tümü sıfır olan bir kare `NaN` üretir ve hata verir. Sessiz karelere küçük bir sayı ekle ya da `metric=\"euclidean\"` kullan."],
           ileri: [
-            ["Bellek N × M'dir", "23 ms'lik karelerle iki 5 dakikalık kayıt ≈13 000 × 13 000 `float64`, yani 1 GB'ı aşar. Özelliği saniyede 5–10 kareye seyreltin, sonra gerekiyorsa yerel olarak inceltin."],
+            ["Bellek N × M'dir", "23 ms'lik karelerle iki 5 dakikalık kayıt ≈13 000 × 13 000 `float64`, yani 1 GB'ı aşar. Özelliği saniyede 5–10 kareye seyrelt, sonra gerekiyorsa yerel olarak incelt."],
             ["Patolojik eşleşme", "Varsayılan adımlar bir karenin yüzlerce kareye eşlenmesine izin verir. `step_sizes_sigma=np.array([[1, 1], [1, 2], [2, 1]])` eğimi 0,5–2 arasında tutar."],
-            ["Uzaklığı karşılaştırmak", "`D[-1, -1]` dizi uzunluğuyla büyür. Eserler arası sıralamada yol uzunluğuna bölün: `D[-1, -1] / len(wp)`."],
+            ["Uzaklığı karşılaştırmak", "`D[-1, -1]` dizi uzunluğuyla büyür. Eserler arası sıralamada yol uzunluğuna böl: `D[-1, -1] / len(wp)`."],
             ["Alt dizi araması", "`subseq=True` iken bitiş noktası `np.argmin(D[-1])`'dir; başlangıç, yolun son elemanından okunur."],
             ["Kaynak", "Müller (2015), *Fundamentals of Music Processing*, 3. bölüm."]
           ],
@@ -109,7 +109,7 @@ print("2. kayıt", bas[0].round(1), "-", son[0].round(1),
           cikti: String.raw`en yüksek puan: 131.0
 2. kayıt 0.0 - 12.1  1. kayıt 7.9 - 20.0`,
           sekil: [],
-          notlar: ["Girdi **benzerlik** olmalıdır; DTW'nin aksine puan en büyüklenir.", "`cross_similarity` ve `recurrence_matrix` varsayılan olarak `bool` döner; `rqa` girdinin türünü koruduğu için puanlar da `True`'da takılır. Önce `S.astype(float)` yazın."],
+          notlar: ["Girdi **benzerlik** olmalıdır; DTW'nin aksine puan en büyüklenir.", "`cross_similarity` ve `recurrence_matrix` varsayılan olarak `bool` döner; `rqa` girdinin türünü koruduğu için puanlar da `True`'da takılır. Önce `S.astype(float)` yaz."],
           ileri: [
             ["Üç ölçü", "Ceza değerleri `np.inf` verilirse boşluksuz S ölçüsü, ayrıca `knight_moves=False` ile yalnız çapraz L ölçüsü elde edilir. Varsayılan Q ölçüsüdür (Serrà, Serra ve Andrzejak, 2009)."]
           ],
@@ -141,7 +141,7 @@ print("2. diziyi 1.nin zamanına:",
           sekil: [],
           notlar: [],
           ileri: [
-            ["Bir kaydı ötekine uydurmak", "Çıktıyı `librosa.phase_vocoder(D, t_out=adimlar)`'a verip `librosa.istft` uygulayın. `D` burada birinci kaydın STFT'sidir. Yönün doğru olduğunu uzunluktan anlarsınız: adım sayısı *hedef* kaydın kare sayısına eşit olmalıdır."]
+            ["Bir kaydı ötekine uydurmak", "Çıktıyı `librosa.phase_vocoder(D, t_out=adimlar)`'a verip `librosa.istft` uygula. `D` burada birinci kaydın STFT'sidir. Yönün doğru olduğunu uzunluktan anlarsın: adım sayısı *hedef* kaydın kare sayısına eşit olmalıdır."]
           ],
           bkz: ["librosa.sequence.dtw", "librosa.phase_vocoder"],
           ara: "dtw yol ızgara senkron"
@@ -151,7 +151,7 @@ print("2. diziyi 1.nin zamanına:",
           tur: "fonksiyon",
           etiket: [],
           ozet: "Gürültülü gözlemlerden en olası durum dizisini bulur.",
-          metin: ["Komşu odada biri akor çalıyor, siz duvarın arkasından zar zor duyuyorsunuz. Tek tek anlara bakarsanız çok yanılırsınız. \"Akorlar her saniyede on kez değişmez\" bilgisini de katarsanız mantıklı bir dizi ortaya çıkar."],
+          metin: ["Komşu odada biri akor çalıyor, sen duvarın arkasından zar zor duyuyorsun. Tek tek anlara bakarsan çok yanılırsın. \"Akorlar her saniyede on kez değişmez\" bilgisini de katarsan mantıklı bir dizi ortaya çıkar."],
           neZaman: "Üretici modellerden gelen olabilirlikleri (HMM gözlem olasılığı) çözerken.",
           imza: ["prob", "transition", "*", "p_init=None", "return_logp=False", "transition_min_prob=None"],
           parametreler: [
@@ -176,10 +176,10 @@ durum, logp = librosa.sequence.viterbi(gozlem, gecis, p_init=ilk,
 print(durum, np.exp(logp).round(5))`,
           cikti: "[0 0 1] [0.01512]",
           sekil: [],
-          notlar: ["Sinir ağı çıktıları `P(durum | gözlem)` türündedir; onlar için `viterbi_discriminative` kullanın."],
+          notlar: ["Sinir ağı çıktıları `P(durum | gözlem)` türündedir; onlar için `viterbi_discriminative` kullan."],
           ileri: [
             ["Satır toplamı", "Geçiş matrisinin **satırları** 1 etmelidir (`transition[i, j]`: i'den j'ye). Devriğini vermek en sık yapılan hatadır."],
-            ["Karmaşıklık", "Süre O(T·K²)'dir. Çok durumlu yerel geçişlerde `transition_min_prob` vererek seyrekliği kullanabilirsiniz."]
+            ["Karmaşıklık", "Süre O(T·K²)'dir. Çok durumlu yerel geçişlerde `transition_min_prob` vererek seyrekliği kullanabilirsin."]
           ],
           bkz: ["librosa.sequence.viterbi_discriminative", "librosa.sequence.transition_loop", "librosa.pyin"],
           ara: "hmm gizli markov durum çözme"
@@ -189,13 +189,13 @@ print(durum, np.exp(logp).round(5))`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Sınıflandırıcı çıktısını, zaman tutarlılığını da gözeterek etiket dizisine çevirir.",
-          metin: ["Akor tanıyan modeliniz her kare için olasılık verir ama arada saçmalar: do, do, fa♯, do. Bu fonksiyon tek karelik sıçramaları düzeltir."],
+          metin: ["Akor tanıyan bir model her kare için olasılık verir ama arada saçmalar: do, do, fa♯, do. Bu fonksiyon tek karelik sıçramaları düzeltir."],
           neZaman: "Sinir ağı ya da scikit-learn sınıflandırıcısının kare kare tahminlerini yumuşatırken (akor, bölüm, makam).",
           imza: ["prob", "transition", "*", "p_state=None", "p_init=None", "return_logp=False", "transition_min_prob=None"],
           parametreler: [
             ["prob", "ndarray [shape=(..., n_states, n_steps), negatif olmayan]", null, "", "`(..., durum, zaman)`; `P(durum | gözlem)`. Her sütunun toplamı 1 olmalı."],
             ["transition", "ndarray [shape=(n_states, n_states), negatif olmayan]", null, "", "Geçiş matrisi. Her satırın toplamı 1 olmalı."],
-            ["p_state", "ndarray [shape=(n_states,)]", "None", "anahtar", "Durumların genel sıklığı. Eğitim verisindeki sınıf oranlarını verin."],
+            ["p_state", "ndarray [shape=(n_states,)]", "None", "anahtar", "Durumların genel sıklığı. Eğitim verisindeki sınıf oranlarını ver."],
             ["p_init", "ndarray [shape=(n_states,)]", "None", "anahtar", "Başlangıç durumu dağılımı. `None` düz dağılım varsayar."],
             ["return_logp", "bool", "False", "anahtar", "`True` ise yolun log olasılığı da döner."],
             ["transition_min_prob", "float, >= 0", "None", "anahtar", "Bundan küçük geçişler hesaba katılmaz; hız kazandırır."]
@@ -219,10 +219,10 @@ print("doğruluk viterbi:", (duzgun == gercek).mean())`,
           cikti: String.raw`doğruluk ham    : 0.49
 doğruluk viterbi: 0.98`,
           sekil: [],
-          notlar: ["`logp` normalleştirilmemiştir; olasılık olarak yorumlamayın."],
+          notlar: ["`logp` normalleştirilmemiştir; olasılık olarak yorumlama."],
           ileri: [
             ["`p_state` önemlidir", "Verilmezse sınıfların eşit sıklıkta olduğu varsayılır. Dengesiz veride (örneğin \"akor yok\" sınıfı çok baskınsa) eğitim oranlarını vermek sonucu değiştirir."],
-            ["Geçiş olasılığını ayarlamak", "`transition_loop` için `p = 1 - 1/ortalama_süre(kare)` iyi bir başlangıçtır; sonra doğrulama kümesinde ince ayar yapın."]
+            ["Geçiş olasılığını ayarlamak", "`transition_loop` için `p = 1 - 1/ortalama_süre(kare)` iyi bir başlangıçtır; sonra doğrulama kümesinde ince ayar yap."]
           ],
           bkz: ["librosa.sequence.viterbi", "librosa.sequence.viterbi_binary", "librosa.sequence.transition_loop"],
           ara: "akor tanıma yumuşatma etiket sınıflandırıcı"
@@ -299,7 +299,7 @@ print(librosa.sequence.transition_uniform(3).round(3))`,
           etiket: [],
           ozet: "Bulunduğu durumda kalmayı yeğleyen geçiş matrisi üretir.",
           metin: ["Akorlar, bölümler, çalgılar çoğu zaman bir süre aynı kalır. `prob=0.9`, \"bir sonraki karede de %90 aynı durumdayız\" der."],
-          neZaman: "Kare kare tahminleri yumuşatırken en çok kullanacağınız matris budur.",
+          neZaman: "Kare kare tahminleri yumuşatırken en çok kullanacağın matris budur.",
           imza: ["n_states", "prob"],
           parametreler: [
             ["n_states", "int > 1", null, "", "Durum sayısı."],
@@ -319,7 +319,7 @@ print(librosa.sequence.transition_loop(3, [0.9, 0.5, 0.8]).round(2))`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Kare hızına bağlıdır", "Ortalama kalış süresi `1/(1-p)` karedir. `hop_length`'i yarıya indirirseniz aynı süre için `p`'yi de yükseltmeniz gerekir: 0,9 → 0,95."]
+            ["Kare hızına bağlıdır", "Ortalama kalış süresi `1/(1-p)` karedir. `hop_length`'i yarıya indirirsen aynı süre için `p`'yi de yükseltmen gerekir: 0,9 → 0,95."]
           ],
           bkz: ["librosa.sequence.viterbi_discriminative", "librosa.sequence.transition_cycle"],
           ara: "geçiş matrisi kendi kendine yumuşatma"
@@ -329,7 +329,7 @@ print(librosa.sequence.transition_loop(3, [0.9, 0.5, 0.8]).round(2))`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Durumları sırayla dolaşan döngüsel geçiş matrisi üretir.",
-          metin: ["Dört zamanlı ölçü gibi: 1'den sonra ya 1'de kalırsınız ya 2'ye geçersiniz, 4'ten sonra yeniden 1 gelir."],
+          metin: ["Dört zamanlı ölçü gibi: 1'den sonra ya 1'de kalırsın ya 2'ye geçersin, 4'ten sonra yeniden 1 gelir."],
           neZaman: "Ölçü içi vuruş konumu ya da döngüsel kalıp modellerken.",
           imza: ["n_states", "prob"],
           parametreler: [
@@ -347,7 +347,7 @@ print(librosa.sequence.transition_cycle(4, 0.9).round(2))`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Usul için", "9 durumlu bir döngü 9 zamanlı usulü temsil edebilir. `prob` için dizi vererek uzun (3'lü) vuruşun kalış süresini ayrıca ayarlayabilirsiniz."]
+            ["Usul için", "9 durumlu bir döngü 9 zamanlı usulü temsil edebilir. `prob` için dizi vererek uzun (3'lü) vuruşun kalış süresini ayrıca ayarlayabilirsin."]
           ],
           bkz: ["librosa.sequence.transition_loop", "librosa.beat.beat_track"],
           ara: "döngü ölçü usul geçiş"
@@ -358,7 +358,7 @@ print(librosa.sequence.transition_cycle(4, 0.9).round(2))`,
           etiket: [],
           ozet: "Yalnız yakın durumlara geçişe izin veren matris üretir.",
           metin: ["Perde gibi sürekli bir büyüklükte bir anda uzağa sıçramak olağan değildir; yakın değerlere geçiş olasıdır."],
-          neZaman: "Kendi perde ya da tempo izleyicinizi yazarken.",
+          neZaman: "Kendi perde ya da tempo izleyicini yazarken.",
           imza: ["n_states", "width", "*", "window='triangle'", "wrap=False"],
           parametreler: [
             ["n_states", "int > 1", null, "", "Durum sayısı."],

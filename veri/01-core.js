@@ -17,8 +17,8 @@ REHBER.modul({
           tur: "fonksiyon",
           etiket: [],
           ozet: "Ses dosyasını açar ve kayan noktalı bir NumPy dizisine çevirir.",
-          metin: ["Müzik dosyanız bir kutu gibi düşünülebilir; `load` kutuyu açar ve içindeki dalgayı sayı dizisi olarak önünüze koyar. Geriye iki şey döner: dalganın kendisi (`y`) ve saniyede kaç sayı bulunduğu (`sr`).", "Dikkat edilecek nokta şudur: librosa dosyayı olduğu gibi vermez. Siz bir şey söylemezseniz sesi 22050 Hz'e indirir ve tek kanala karıştırır. Analiz için çoğu zaman istenen de budur."],
-          neZaman: "Her librosa çalışmasının ilk satırında. Dosya çok büyükse `offset` ve `duration` ile yalnız ilgilendiğiniz bölümü okuyun ya da `librosa.stream` kullanın.",
+          metin: ["Müzik dosyan bir kutu gibi düşünülebilir; `load` kutuyu açar ve içindeki dalgayı sayı dizisi olarak önüne koyar. Geriye iki şey döner: dalganın kendisi (`y`) ve saniyede kaç sayı bulunduğu (`sr`).", "Dikkat edilecek nokta şudur: librosa dosyayı olduğu gibi vermez. Sen bir şey söylemezsen sesi 22050 Hz'e indirir ve tek kanala karıştırır. Analiz için çoğu zaman istenen de budur."],
+          neZaman: "Her librosa çalışmasının ilk satırında. Dosya çok büyükse `offset` ve `duration` ile yalnız ilgilendiğin bölümü oku ya da `librosa.stream` kullan.",
           imza: ["path", "*", "sr=22050", "mono=True", "offset=0.0", "duration=None", "dtype=np.float32", "res_type='soxr_hq'"],
           parametreler: [
             ["path", "str, int, pathlib.Path, soundfile.SoundFile veya dosya benzeri nesne", null, "", "Dosya yolu, `pathlib.Path`, açık bir `soundfile.SoundFile` ya da dosya benzeri nesne."],
@@ -27,12 +27,12 @@ REHBER.modul({
             ["offset", "float", "0.0", "anahtar", "Okumaya kaçıncı saniyeden başlanacağı. Negatif değer dosyanın sonundan geriye sayar."],
             ["duration", "float", "None", "anahtar", "En fazla kaç saniye okunacağı."],
             ["dtype", "sayısal tür", "np.float32", "anahtar", "Çıktı dizisinin veri türü."],
-            ["res_type", "str", "'soxr_hq'", "anahtar", "Yeniden örnekleme yöntemi. Seçenekler için `librosa.resample` maddesine bakın."]
+            ["res_type", "str", "'soxr_hq'", "anahtar", "Yeniden örnekleme yöntemi. Seçenekler için `librosa.resample` maddesine bak."]
           ],
           doner: "`(y, sr)` ikilisi. `y` mono dosyada `(n,)`, `mono=False` ve çok kanallı dosyada `(kanal, n)` şeklindedir; değerler kabaca −1 ile 1 arasındadır.",
           kod: String.raw`import librosa
 
-# Kendi dosyanız için: librosa.load("sarki.wav")
+# Kendi dosyan için: librosa.load("sarki.wav")
 yol = librosa.ex("trumpet", hq=True)
 
 y, sr = librosa.load(yol)                       # 22050 Hz, mono
@@ -48,10 +48,10 @@ son 2 sn  : (44100,)`,
           sekil: [],
           notlar: ["`sr`, `librosa.load(yol, 44100)` diye konumla verilemez; yıldızdan sonraki bütün argümanlar adıyla yazılmalıdır."],
           ileri: [
-            ["`sr=None` ne zaman şart?", "Varsayılan 22050 Hz'te Nyquist sınırı 11025 Hz'dir: üstündeki her şey silinir. Zil, tıslama, kuş sesi, kayıt kalitesi ya da mastering incelemelerinde `sr=None` kullanın. Tersine, veri kümenizdeki dosyalar farklı hızlardaysa `sr=None` özelliklerinizi karşılaştırılamaz hale getirir; o zaman tek bir sabit hız seçin ve makalede belirtin."],
+            ["`sr=None` ne zaman şart?", "Varsayılan 22050 Hz'te Nyquist sınırı 11025 Hz'dir: üstündeki her şey silinir. Zil, tıslama, kuş sesi, kayıt kalitesi ya da mastering incelemelerinde `sr=None` kullan. Tersine, veri kümendeki dosyalar farklı hızlardaysa `sr=None` özelliklerini karşılaştırılamaz hale getirir; o zaman tek bir sabit hız seç ve makalede belirt."],
             ["Yeniden örnekleme maliyeti", "Yükleme süresinin önemli bölümü yeniden örneklemeye gider. Büyük veri kümelerinde dosyaları bir kez dönüştürüp diske yazmak ya da `res_type=\"soxr_mq\"` seçmek belirgin zaman kazandırır."],
             ["dtype ve ölçek", "Çıktı varsayılan olarak `float32`'dir. 16 bitlik tamsayı PCM otomatik olarak [−1, 1) aralığına bölünür. MP3 gibi kayıplı biçimlerde çözme sonrası tepe değerler 1'i az da olsa aşabilir; kırpma yapılmaz."],
-            ["1.0'dan beri audioread yok", "Çözme işi tamamen `soundfile` (libsndfile) üzerindendir. M4A/AAC gibi desteklenmeyen biçimleri önce `ffmpeg` ile WAV veya FLAC'a çevirin."]
+            ["1.0'dan beri audioread yok", "Çözme işi tamamen `soundfile` (libsndfile) üzerindendir. M4A/AAC gibi desteklenmeyen biçimleri önce `ffmpeg` ile WAV veya FLAC'a çevir."]
           ],
           bkz: ["librosa.loadx", "librosa.stream", "librosa.resample", "librosa.get_samplerate"],
           ara: "ses yükleme dosya açma okuma wav mp3 flac audio load"
@@ -61,8 +61,8 @@ son 2 sn  : (44100,)`,
           tur: "fonksiyon",
           etiket: ["yeni10"],
           ozet: "Librosa'nın örnek kayıtlarından birini tek adımda yükler.",
-          metin: ["`librosa.load(librosa.ex(\"trumpet\"))` yazmanın kısa yoludur. Bu rehberdeki örneklerin çoğu, siz de aynısını çalıştırabilin diye bunu kullanır. Kayıt ilk çağrıda internetten indirilir ve bilgisayarınızda saklanır; sonraki çağrılar çevrimdışı çalışır."],
-          neZaman: "Bir fonksiyonu denerken, ders anlatırken ya da hata bildirirken herkesin elinde aynı ses olsun istediğinizde.",
+          metin: ["`librosa.load(librosa.ex(\"trumpet\"))` yazmanın kısa yoludur. Bu rehberdeki örneklerin çoğu, sen de aynısını çalıştırabilesin diye bunu kullanır. Kayıt ilk çağrıda internetten indirilir ve bilgisayarında saklanır; sonraki çağrılar çevrimdışı çalışır."],
+          neZaman: "Bir fonksiyonu denerken, ders anlatırken ya da hata bildirirken herkesin elinde aynı ses olsun istediğinde.",
           imza: ["key", "*", "hq=None", "**kwargs"],
           parametreler: [
             ["key", "str", null, "", "Kaydın kısa adı: `\"trumpet\"`, `\"nutcracker\"`, `\"brahms\"`, `\"choice\"`, `\"libri1\"` gibi. Tam liste için `librosa.util.list_examples`."],
@@ -75,15 +75,15 @@ son 2 sn  : (44100,)`,
 y, sr = librosa.loadx("trumpet")
 print(y.shape, sr)
 
-# Stereo ya da yüksek hız isterseniz HQ sürüm kendiliğinden seçilir
+# Stereo ya da yüksek hız istersen HQ sürüm kendiliğinden seçilir
 y_hq, sr_hq = librosa.loadx("trumpet", sr=None, mono=False)
 print(y_hq.shape, sr_hq)`,
           cikti: String.raw`(117601,) 22050
 (2, 235201) 44100`,
           sekil: [],
-          notlar: ["Yalnız örnek kayıtlar içindir. Kendi dosyalarınız için `librosa.load` kullanın."],
+          notlar: ["Yalnız örnek kayıtlar içindir. Kendi dosyaların için `librosa.load` kullan."],
           ileri: [
-            ["Önbellek yeri", "Dosyalar işletim sisteminin kullanıcı önbellek klasöründe tutulur. `LIBROSA_DATA_DIR` ortam değişkeni ile başka bir klasör gösterebilirsiniz; internetsiz laboratuvar bilgisayarlarına bu klasörü kopyalamak yeterlidir."]
+            ["Önbellek yeri", "Dosyalar işletim sisteminin kullanıcı önbellek klasöründe tutulur. `LIBROSA_DATA_DIR` ortam değişkeni ile başka bir klasör gösterebilirsin; internetsiz laboratuvar bilgisayarlarına bu klasörü kopyalamak yeterlidir."]
           ],
           bkz: ["librosa.load", "librosa.util.example", "librosa.util.list_examples"],
           ara: "örnek kayıt demo ses"
@@ -93,7 +93,7 @@ print(y_hq.shape, sr_hq)`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Büyük bir dosyayı belleğe sığdırmaya çalışmadan, bloklar halinde okur.",
-          metin: ["Üç saatlik bir konser kaydını tek seferde açmak yerine sayfa sayfa okumak gibidir. `stream` size sırayla bloklar verir; her blok belli sayıda analiz karesini tam olarak içerecek uzunluktadır. Böylece blok blok hesaplanan STFT, bütün dosyanın STFT'siyle karesi karesine aynı olur."],
+          metin: ["Üç saatlik bir konser kaydını tek seferde açmak yerine sayfa sayfa okumak gibidir. `stream` sana sırayla bloklar verir; her blok belli sayıda analiz karesini tam olarak içerecek uzunluktadır. Böylece blok blok hesaplanan STFT, bütün dosyanın STFT'siyle karesi karesine aynı olur."],
           neZaman: "Belleğe sığmayan kayıtlarda, saatlik radyo ya da saha kayıtlarında ve `librosa.StreamBridge` üzerinden gelen canlı ses akışında.",
           imza: ["path", "*", "block_length", "frame_length", "hop_length", "sr=22050", "mono=True", "offset=0.0", "duration=None", "warm_up=False", "fill_value=None", "res_type='soxr_hq'", "dtype=np.float32"],
           parametreler: [
@@ -107,7 +107,7 @@ print(y_hq.shape, sr_hq)`,
             ["duration", "float", "None", "anahtar", "En fazla kaç saniye okunacağı."],
             ["warm_up", "bool", "False", "anahtar", "`True` ise tampon sessizlikle doldurulur; ilk gelen parça beklemeden tam blok üretir."],
             ["fill_value", "float", "None", "anahtar", "Son blok kısa kalırsa hangi değerle tamamlanacağı. `None` ise son blok kısa döner."],
-            ["res_type", "str", "'soxr_hq'", "anahtar", "Yeniden örnekleme yöntemi. Seçenekler için `librosa.resample` maddesine bakın."],
+            ["res_type", "str", "'soxr_hq'", "anahtar", "Yeniden örnekleme yöntemi. Seçenekler için `librosa.resample` maddesine bak."],
             ["dtype", "sayısal tür", "np.float32", "anahtar", "Çıktı dizisinin veri türü."]
           ],
           doner: "Bir üreteç (generator). Her adımda en fazla `(block_length-1) * hop_length + frame_length` örneklik bir dizi verir.",
@@ -132,12 +132,12 @@ print("birleşik   :", S.shape)`,
 ilk blok   : (1025, 128)
 birleşik   : (1025, 1971)`,
           sekil: [],
-          notlar: ["Blok işlerken bütün çerçeveli analizlerde `center=False` yazın."],
+          notlar: ["Blok işlerken bütün çerçeveli analizlerde `center=False` yaz."],
           ileri: [
-            ["Örnekleme hızı uyumu", "Hız dönüşümü yapılırken `(block_length * hop_length * native_sr) / sr` tam sayı çıkmalıdır; çıkmazsa hata alırsınız. 44100 → 22050 her zaman uyumludur, 48000 → 22050 ise `block_length` seçimine bağlıdır. Kararsız kaldığınızda `sr=None` kullanın."],
-            ["1.1'de varsayılan değişti", "`sr` artık 22050'dir (önceden dosyanın kendi hızıydı). 0.x için yazılmış akış kodlarında açıkça `sr=None` yazmazsanız kare süreleri değişir."],
-            ["Neler akışa uygun değil?", "`beat_track`, `cqt` ve tepe değere göre dB dönüşümü (`ref=np.max`) sinyalin bütününe bakar. Bloklarda her biri farklı referans alır ve birleşim yerlerinde sıçrama olur. Sabit bir `ref` verin ya da ilk geçişte küresel tepeyi bulun."],
-            ["Döngüden erken çıkmak", "`break` sonrasında dosya tanıtıcısı, üreteç toplanana kadar açık kalır. Kaynağı hemen bırakmak için `bloklar.close()` çağırın."]
+            ["Örnekleme hızı uyumu", "Hız dönüşümü yapılırken `(block_length * hop_length * native_sr) / sr` tam sayı çıkmalıdır; çıkmazsa hata alırsın. 44100 → 22050 her zaman uyumludur, 48000 → 22050 ise `block_length` seçimine bağlıdır. Kararsız kaldığında `sr=None` kullan."],
+            ["1.1'de varsayılan değişti", "`sr` artık 22050'dir (önceden dosyanın kendi hızıydı). 0.x için yazılmış akış kodlarında açıkça `sr=None` yazmazsan kare süreleri değişir."],
+            ["Neler akışa uygun değil?", "`beat_track`, `cqt` ve tepe değere göre dB dönüşümü (`ref=np.max`) sinyalin bütününe bakar. Bloklarda her biri farklı referans alır ve birleşim yerlerinde sıçrama olur. Sabit bir `ref` ver ya da ilk geçişte küresel tepeyi bul."],
+            ["Döngüden erken çıkmak", "`break` sonrasında dosya tanıtıcısı, üreteç toplanana kadar açık kalır. Kaynağı hemen bırakmak için `bloklar.close()` çağır."]
           ],
           bkz: ["librosa.StreamBridge", "librosa.load", "librosa.stft"],
           ara: "blok akış büyük dosya bellek canlı"
@@ -182,7 +182,7 @@ for blok in librosa.stream(kopru, block_length=4, frame_length=2048,
 (3584,) RMS = 0.707
 (2048,) RMS = 0.707`,
           sekil: [],
-          notlar: ["Canlı kullanımda `maxsize` için sınır koyun; yoksa işleme yavaş kaldıkça gecikme ve bellek büyür."],
+          notlar: ["Canlı kullanımda `maxsize` için sınır koy; yoksa işleme yavaş kaldıkça gecikme ve bellek büyür."],
           ileri: [
             ["Gecikme ayarı", "İlk blok, `frame_length + (block_length-1)*hop_length` örnek birikince çıkar. `librosa.stream(..., warm_up=True)` tamponu sessizlikle doldurup bu ilk beklemeyi kaldırır. Kısa gecikme için `maxsize=100` ve `overflow_policy=\"drop_oldest\"` ikilisi sabit gecikmeli halka tampon davranışı verir."],
             ["Yakalanacak hatalar", "Zaman aşımı `StreamTimeoutError` (aynı zamanda `queue.Empty`), taşma `StreamBufferError`, kapatılmış köprüye `push` ile yazma `StreamClosedError` türündendir."]
@@ -196,7 +196,7 @@ for blok in librosa.stream(kopru, block_length=4, frame_length=2048,
           etiket: [],
           ozet: "Sinyalin örnekleme hızını değiştirir; süre ve perde aynı kalır.",
           metin: ["Bir filmi 60 kareden 30 kareye indirmek gibidir: aynı sahne, daha az kare. Ses 44100 Hz'ten 22050 Hz'e indirildiğinde yine aynı uzunlukta ve aynı perdede duyulur, yalnız 11025 Hz üstündeki tizler kaybolur."],
-          neZaman: "Farklı hızlardaki kayıtları aynı modele vermeden önce ya da ağır bir hesabı daha düşük hızda yapmak istediğinizde.",
+          neZaman: "Farklı hızlardaki kayıtları aynı modele vermeden önce ya da ağır bir hesabı daha düşük hızda yapmak istediğinde.",
           imza: ["y", "*", "orig_sr", "target_sr", "res_type='soxr_hq'", "fix=True", "scale=False", "axis=-1", "**kwargs"],
           parametreler: [
             ["y", "ndarray [shape=(..., n, ...)]", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
@@ -219,11 +219,11 @@ print(" 8000 Hz:", y8.shape, "->", round(len(y8) / 8000, 3), "sn")`,
           cikti: String.raw`44100 Hz: (235201,) -> 5.333 sn
  8000 Hz: (42667,) -> 5.333 sn`,
           sekil: [],
-          notlar: ["Örnekleme hızı değiştiğinde `sr` değişkeninizi de güncellemeyi unutmayın; sonraki her frekans ve zaman hesabı ona dayanır."],
+          notlar: ["Örnekleme hızı değiştiğinde `sr` değişkenini de güncellemeyi unutma; sonraki her frekans ve zaman hesabı ona dayanır."],
           ileri: [
-            ["Örtüşme (aliasing) riski", "`\"soxr_qq\"`, `\"linear\"` ve `\"zero_order_hold\"` bant sınırlı değildir: düşürmede Nyquist üstü bileşenler aşağıya katlanır. Belgeler `\"polyphase\"` için de dikkat önerir. Ölçüm yapılan işlerde `soxr` HQ ailesinde kalın."],
-            ["Ek paket isteyen yöntemler", "`\"kaiser_best\"` ve `\"kaiser_fast\"` için `resampy`, `\"sinc_*\"`, `\"linear\"` ve `\"zero_order_hold\"` için `samplerate` paketini ayrıca kurmanız gerekir. Eski makaleleri yinelerken bu fark önemlidir: 0.10 öncesinde varsayılan `kaiser_best` idi."],
-            ["Tamsayı hız şartı", "`\"polyphase\"` yalnız tam sayı hızlarla çalışır; aksi halde `ParameterValueError` alırsınız."]
+            ["Örtüşme (aliasing) riski", "`\"soxr_qq\"`, `\"linear\"` ve `\"zero_order_hold\"` bant sınırlı değildir: düşürmede Nyquist üstü bileşenler aşağıya katlanır. Belgeler `\"polyphase\"` için de dikkat önerir. Ölçüm yapılan işlerde `soxr` HQ ailesinde kal."],
+            ["Ek paket isteyen yöntemler", "`\"kaiser_best\"` ve `\"kaiser_fast\"` için `resampy`, `\"sinc_*\"`, `\"linear\"` ve `\"zero_order_hold\"` için `samplerate` paketini ayrıca kurman gerekir. Eski makaleleri yinelerken bu fark önemlidir: 0.10 öncesinde varsayılan `kaiser_best` idi."],
+            ["Tamsayı hız şartı", "`\"polyphase\"` yalnız tam sayı hızlarla çalışır; aksi halde `ParameterValueError` alırsın."]
           ],
           bkz: ["librosa.load", "librosa.util.fix_length", "librosa.effects.time_stretch"],
           ara: "örnekleme hızı değiştirme dönüştürme downsample upsample"
@@ -233,12 +233,12 @@ print(" 8000 Hz:", y8.shape, "->", round(len(y8) / 8000, 3), "sn")`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Sinyalin, spektrogramın ya da dosyanın kaç saniye sürdüğünü bulur.",
-          metin: ["Elinizde ne varsa onu verirsiniz: ses dizisi, STFT matrisi ya da yalnızca dosya yolu. Dosya yolu verdiğinizde ses belleğe yüklenmez, yalnız başlık bilgisi okunur."],
-          neZaman: "Binlerce dosyalık bir klasörün toplam süresini çıkarırken veya elinizdeki spektrogramın kaç saniyeye karşılık geldiğini denetlerken.",
+          metin: ["Elinde ne varsa onu verirsin: ses dizisi, STFT matrisi ya da yalnızca dosya yolu. Dosya yolu verdiğinde ses belleğe yüklenmez, yalnız başlık bilgisi okunur."],
+          neZaman: "Binlerce dosyalık bir klasörün toplam süresini çıkarırken veya elindeki spektrogramın kaç saniyeye karşılık geldiğini denetlerken.",
           imza: ["*", "y=None", "sr=22050", "S=None", "n_fft=2048", "hop_length=512", "center=True", "path=None"],
           parametreler: [
             ["y", "ndarray [shape=(..., n)] veya None", "None", "anahtar", "Ses sinyali."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["S", "ndarray [shape=(..., d, t)] veya None", "None", "anahtar", "STFT ya da ondan türetilmiş matris."],
             ["n_fft", "int > 0", "2048", "anahtar", "`S` hesaplanırken kullanılan FFT uzunluğu."],
             ["hop_length", "int > 0", "512", "anahtar", "`S` hesaplanırken kullanılan atlama uzunluğu."],
@@ -259,10 +259,10 @@ print("spektrogramdan:", librosa.get_duration(S=D, sr=sr))`,
 sinyalden    : 5.333378684807256
 spektrogramdan: 5.317369614512471`,
           sekil: [],
-          notlar: ["`S` ile hesaplanan süre kare çözünürlüğü kadar kabadır; kesin süre için `y` veya `path` verin."],
+          notlar: ["`S` ile hesaplanan süre kare çözünürlüğü kadar kabadır; kesin süre için `y` veya `path` ver."],
           ileri: [
             ["Öncelik sırası", "Birden fazla kaynak verilirse `path` en önde, sonra `S`, sonra `y` gelir. Fazladan verilen argüman için uyarı çıkmaz."],
-            ["Varsayılan `sr` tuzağı", "`librosa.load(yol, sr=None)` ile 44100 Hz yükleyip `get_duration(y=y)` yazarsanız 22050 varsayılır ve süre iki kat görünür."]
+            ["Varsayılan `sr` tuzağı", "`librosa.load(yol, sr=None)` ile 44100 Hz yükleyip `get_duration(y=y)` yazarsan 22050 varsayılır ve süre iki kat görünür."]
           ],
           bkz: ["librosa.get_samplerate", "librosa.frames_to_time"],
           ara: "süre uzunluk saniye"
@@ -291,7 +291,7 @@ load sonrası : 22050`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["`load` ile farkı", "`librosa.load` size *istediğiniz* hızı, `get_samplerate` dosyanın *gerçek* hızını söyler. Veri kümesi raporlarında ikisini karıştırmayın."]
+            ["`load` ile farkı", "`librosa.load` sana *istediğin* hızı, `get_samplerate` dosyanın *gerçek* hızını söyler. Veri kümesi raporlarında ikisini karıştırma."]
           ],
           bkz: ["librosa.load", "librosa.stream", "librosa.get_duration"],
           ara: "sr örnekleme hızı öğrenme"
@@ -302,7 +302,7 @@ load sonrası : 22050`,
           etiket: [],
           ozet: "Çok kanallı sesi ya da birkaç ayrı sinyali tek kanala indirir.",
           metin: ["Stereo bir kayıtta sol ve sağ hoparlör iki ayrı satırdır. `to_mono` bu satırların ortalamasını alır. Boyları farklı birkaç sinyali tek çağrıda karıştırmak için de kullanılabilir."],
-          neZaman: "Stereo yüklediğiniz bir kaydı tek kanal bekleyen bir analize verirken ya da asıl sinyalle klik sesini üst üste koyarken.",
+          neZaman: "Stereo yüklediğin bir kaydı tek kanal bekleyen bir analize verirken ya da asıl sinyalle klik sesini üst üste koyarken.",
           imza: ["*signals", "pad=True", "norm=True", "out=None"],
           parametreler: [
             ["*signals", "ndarray [shape=(..., n)]", null, "", "Karıştırılacak bir ya da daha çok sinyal; boyları farklı olabilir."],
@@ -324,9 +324,9 @@ print("karışım", karisim.shape)`,
           cikti: String.raw`stereo (2, 117601) -> mono (117601,)
 karışım (117601,)`,
           sekil: [],
-          notlar: ["`norm=False` toplamı ±1'i aşabilir; dosyaya yazmadan önce tepe değerini denetleyin."],
+          notlar: ["`norm=False` toplamı ±1'i aşabilir; dosyaya yazmadan önce tepe değerini denetle."],
           ileri: [
-            ["Faz iptali", "Ters fazlı kanallar ortalamada birbirini siler; geniş stereo efektli miksler monoda ince duyulur. Kanallar arası bilgi önemliyse `librosa.load(..., mono=False)` ile kanalları ayrı analiz edip özellikleri sonra birleştirin."]
+            ["Faz iptali", "Ters fazlı kanallar ortalamada birbirini siler; geniş stereo efektli miksler monoda ince duyulur. Kanallar arası bilgi önemliyse `librosa.load(..., mono=False)` ile kanalları ayrı analiz edip özellikleri sonra birleştir."]
           ],
           bkz: ["librosa.to_stereo", "librosa.to_multi", "librosa.load"],
           ara: "mono stereo kanal karıştırma mix downmix"
@@ -336,7 +336,7 @@ karışım (117601,)`,
           tur: "fonksiyon",
           etiket: ["yeni10"],
           ozet: "İki sinyali sol ve sağ kanal olarak birleştirir.",
-          metin: ["Bir kulağınıza özgün kaydı, öteki kulağınıza bulduğunuz vuruşları vermek istediğinizi düşünün. `to_stereo` tam bunu yapar ve boy farkını kendisi halleder."],
+          metin: ["Bir kulağına özgün kaydı, öteki kulağına bulduğun vuruşları vermek istediğini düşün. `to_stereo` tam bunu yapar ve boy farkını kendisi halleder."],
           neZaman: "Analiz sonucunu kulakla denetlerken: solda müzik, sağda klik sesi.",
           imza: ["*", "left", "right", "downmix=True", "pad=True", "norm=True", "out=None"],
           parametreler: [
@@ -361,7 +361,7 @@ print(stereo.shape)
           sekil: [],
           notlar: [],
           ileri: [
-            ["Dosyaya yazma yönü", "Librosa kanalları önde tutar: `(2, n)`. `soundfile.write` ise `(n, 2)` bekler. Yazarken `sf.write(\"cikti.wav\", stereo.T, sr)` biçiminde devriğini verin."]
+            ["Dosyaya yazma yönü", "Librosa kanalları önde tutar: `(2, n)`. `soundfile.write` ise `(n, 2)` bekler. Yazarken `sf.write(\"cikti.wav\", stereo.T, sr)` biçiminde devriğini ver."]
           ],
           bkz: ["librosa.to_mono", "librosa.to_multi", "librosa.clicks"],
           ara: "stereo sol sağ kanal birleştirme"
@@ -371,7 +371,7 @@ print(stereo.shape)
           tur: "fonksiyon",
           etiket: ["yeni10"],
           ozet: "Birden çok sinyali çok kanallı tek bir dizide toplar.",
-          metin: ["Ayrı ayrı kaydedilmiş çalgıları üst üste dizilmiş satırlar olarak düşünün: her satır bir çalgı. Çoğu librosa fonksiyonu bu diziyi doğrudan kabul eder ve her satırı ayrı işler."],
+          metin: ["Ayrı ayrı kaydedilmiş çalgıları üst üste dizilmiş satırlar olarak düşün: her satır bir çalgı. Çoğu librosa fonksiyonu bu diziyi doğrudan kabul eder ve her satırı ayrı işler."],
           neZaman: "Çok izli (multitrack) kayıtlarla çalışırken ya da farklı kaynakları tek çağrıda analiz ederken.",
           imza: ["*signals", "downmix=True", "pad=True", "norm=True", "out=None"],
           parametreler: [
@@ -406,19 +406,19 @@ STFT: (3, 1025, 87)`,
           ad: "librosa.clicks",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Verdiğiniz anlara klik sesi yerleştirir.",
-          metin: ["Elinizdeki zaman listesini metronoma çevirir. Vuruş ya da nota başlangıcı bulduğunuzda sonucu gözle değil kulakla denetlemenin en hızlı yolu budur."],
+          ozet: "Verdiğin anlara klik sesi yerleştirir.",
+          metin: ["Elindeki zaman listesini metronoma çevirir. Vuruş ya da nota başlangıcı bulduğunda sonucu gözle değil kulakla denetlemenin en hızlı yolu budur."],
           neZaman: "Vuruş takibi, onset bulma ve bölütleme sonuçlarını dinleyerek doğrularken.",
           imza: ["*", "times=None", "frames=None", "sr=22050", "hop_length=512", "click_freq=1000.0", "click_duration=0.1", "click=None", "length=None"],
           parametreler: [
             ["times", "ndarray veya None", "None", "anahtar", "Kliklerin saniye cinsinden konumları."],
             ["frames", "ndarray veya None", "None", "anahtar", "Kliklerin kare cinsinden konumları (`times` yerine)."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["hop_length", "int > 0", "512", "anahtar", "`frames` verildiğinde kareler arası örnek sayısı."],
             ["click_freq", "float > 0 veya str", "1000.0", "anahtar", "Varsayılan klik sesinin frekansı; Hz ya da nota adı."],
             ["click_duration", "float > 0", "0.1", "anahtar", "Klik süresi (saniye)."],
-            ["click", "ndarray veya None", "None", "anahtar", "Kendi klik sesiniz (ör. bir zil örneği)."],
-            ["length", "int > 0", "None", "anahtar", "Çıktının örnek sayısı. Asıl sinyalle karıştıracaksanız `len(y)` verin."]
+            ["click", "ndarray veya None", "None", "anahtar", "Kendi klik sesin (ör. bir zil örneği)."],
+            ["length", "int > 0", "None", "anahtar", "Çıktının örnek sayısı. Asıl sinyalle karıştıracaksan `len(y)` ver."]
           ],
           doner: "Klik sinyali, `float32`. Varsayılanda `(n,)`.",
           kod: String.raw`import librosa
@@ -432,9 +432,9 @@ print(len(onsetler), "onset;", klik.shape, klik.dtype)
 karisim = librosa.to_mono(y, klik)`,
           cikti: "16 onset; (117601,) float32",
           sekil: [],
-          notlar: ["`length` vermezseniz dizi son klikten hemen sonra biter ve `y` ile boyu tutmaz."],
+          notlar: ["`length` vermezsen dizi son klikten hemen sonra biter ve `y` ile boyu tutmaz."],
           ileri: [
-            ["Milisaniye hassasiyeti", "`frames` kullanımı `hop_length / sr` kadar yuvarlama taşır (varsayılanda ≈23 ms). İnce zamanlama hatalarını duymak istiyorsanız `times` ile saniye verin."]
+            ["Milisaniye hassasiyeti", "`frames` kullanımı `hop_length / sr` kadar yuvarlama taşır (varsayılanda ≈23 ms). İnce zamanlama hatalarını duymak istiyorsan `times` ile saniye ver."]
           ],
           bkz: ["librosa.beat.beat_track", "librosa.onset.onset_detect", "librosa.to_stereo"],
           ara: "metronom klik tık sonifikasyon dinleme"
@@ -444,12 +444,12 @@ karisim = librosa.to_mono(y, klik)`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Tek frekanslı saf bir ses (sinüs) üretir.",
-          metin: ["Laboratuvardaki diyapazon gibidir: ne duyacağınızı kesin olarak bilirsiniz. Bu yüzden bir analizin doğru çalışıp çalışmadığını denemek için idealdir."],
-          neZaman: "Yazdığınız perde bulma ya da görselleştirme kodunu, cevabını önceden bildiğiniz bir sinyalle denerken.",
+          metin: ["Laboratuvardaki diyapazon gibidir: ne duyacağını kesin olarak bilirsin. Bu yüzden bir analizin doğru çalışıp çalışmadığını denemek için idealdir."],
+          neZaman: "Yazdığın perde bulma ya da görselleştirme kodunu, cevabını önceden bildiğin bir sinyalle denerken.",
           imza: ["frequency", "*", "sr=22050", "length=None", "duration=None", "phi=None", "taper=False"],
           parametreler: [
             ["frequency", "float > 0 veya str", null, "", "Frekans: Hz ya da `\"A4\"` gibi nota adı."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["length", "int > 0", "None", "anahtar", "Çıktının örnek sayısı. `duration` ile birlikte verilirse `length` geçerlidir."],
             ["duration", "float > 0", "None", "anahtar", "Süre (saniye)."],
             ["phi", "float veya None", "None", "anahtar", "Başlangıç fazı (radyan). `None` ise `-π/2`; dalga sıfırdan başlar."],
@@ -468,9 +468,9 @@ print("bulunan perde:", round(float(np.median(f0)), 1), "Hz")`,
           cikti: String.raw`(22050,) float64 tepe = 1.0
 bulunan perde: 440.4 Hz`,
           sekil: [],
-          notlar: ["Kosinüs üretir: `phi=0` verirseniz dalga tepe noktasından başlar ve başta tık duyulur."],
+          notlar: ["Kosinüs üretir: `phi=0` verirsen dalga tepe noktasından başlar ve başta tık duyulur."],
           ileri: [
-            ["Nyquist üstü frekans", "`frequency > sr/2` için hata verilmez; sinyal örtüşerek başka bir frekansta duyulur. Deney düzeneklerinde bunu kendiniz denetleyin."]
+            ["Nyquist üstü frekans", "`frequency > sr/2` için hata verilmez; sinyal örtüşerek başka bir frekansta duyulur. Deney düzeneklerinde bunu kendin denetle."]
           ],
           bkz: ["librosa.chirp", "librosa.shepard_tone", "librosa.clicks"],
           ara: "sinüs saf ses sentez üretme test sinyali"
@@ -486,7 +486,7 @@ bulunan perde: 440.4 Hz`,
           parametreler: [
             ["fmin", "float > 0 veya str", null, "anahtar", "Başlangıç frekansı; Hz ya da nota adı."],
             ["fmax", "float > 0 veya str", null, "anahtar", "Bitiş frekansı; Hz ya da nota adı."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["length", "int > 0", "None", "anahtar", "Çıktının örnek sayısı. `duration` ile birlikte verilirse `length` geçerlidir."],
             ["duration", "float > 0", "None", "anahtar", "Süre (saniye)."],
             ["linear", "bool", "False", "anahtar", "`True` ise frekans eşit hızla, `False` ise eşit oranla (oktav başına eşit süre) artar."],
@@ -520,7 +520,7 @@ plt.show()`,
           notlar: [],
           ileri: [
             ["Üstel mi, doğrusal mı?", "Üstel süpürme her oktavda eşit süre kalır, bu yüzden logaritmik eksende düz çizgi verir. Oda yanıtı ölçümünde üstel süpürme tercih edilir, çünkü bozulma bileşenleri zamanda ayrışır."],
-            ["Alçalan süpürme", "`fmin` ve `fmax` adlarına rağmen değerler \"başlangıç\" ve \"bitiş\"tir; `fmin=7040, fmax=110` yazarsanız ses pesleşir."]
+            ["Alçalan süpürme", "`fmin` ve `fmax` adlarına rağmen değerler \"başlangıç\" ve \"bitiş\"tir; `fmin=7040, fmax=110` yazarsan ses pesleşir."]
           ],
           bkz: ["librosa.tone", "librosa.shepard_risset_glissando", "librosa.stft"],
           ara: "süpürme sweep siren glissando"
@@ -534,8 +534,8 @@ plt.show()`,
           neZaman: "Oktavdan bağımsız perde algısını göstermek, algı deneyi hazırlamak ya da kroma çıkarımını sınamak için.",
           imza: ["frequency", "*", "sr=22050", "length=None", "duration=None", "weighting='A'", "taper=False"],
           parametreler: [
-            ["frequency", "float > 0 veya str", null, "", "Taban frekans; Hz ya da nota adı. Hangi oktavı verdiğiniz sonucu etkilemez."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["frequency", "float > 0 veya str", null, "", "Taban frekans; Hz ya da nota adı. Hangi oktavı verdiğin sonucu etkilemez."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["length", "int > 0 veya None", "None", "anahtar", "Çıktının örnek sayısı. `duration` ile birlikte verilirse `length` geçerlidir."],
             ["duration", "float > 0 veya None", "None", "anahtar", "Süre (saniye)."],
             ["weighting", "str veya None", "'A'", "anahtar", "Oktav bileşenlerine uygulanacak algısal ağırlık."],
@@ -557,7 +557,7 @@ en güçlü ton sınıfı: C`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Bileşen aralığı", "Bileşenler 30 Hz ile Nyquist arasındaki oktavlardır; `sr` değişince tını da değişir. Algı deneylerinde `sr` değerini mutlaka raporlayın."]
+            ["Bileşen aralığı", "Bileşenler 30 Hz ile Nyquist arasındaki oktavlardır; `sr` değişince tını da değişir. Algı deneylerinde `sr` değerini mutlaka raporla."]
           ],
           bkz: ["librosa.shepard_scale", "librosa.shepard_risset_glissando", "librosa.feature.chroma_stft"],
           ara: "shepard oktav yanılsama illüzyon"
@@ -567,12 +567,12 @@ en güçlü ton sınıfı: C`,
           tur: "fonksiyon",
           etiket: ["yeni11"],
           ozet: "Shepard seslerinden oluşan, basamak basamak ilerleyen bir dizi üretir.",
-          metin: ["On iki adım çıktıktan sonra başladığınız notaya, hem de aynı yükseklikte dönersiniz; Escher'in hiç bitmeyen merdiveni gibi. Üst üste çaldırıldığında hep çıkıyormuş gibi duyulur."],
+          metin: ["On iki adım çıktıktan sonra başladığın notaya, hem de aynı yükseklikte dönersin; Escher'in hiç bitmeyen merdiveni gibi. Üst üste çaldırıldığında hep çıkıyormuş gibi duyulur."],
           neZaman: "Perde algısı derslerinde ve farklı akort sistemlerinin aynı ezgide nasıl duyulduğunu karşılaştırırken.",
           imza: ["frequency", "*", "sr=22050", "length=None", "duration=None", "intervals='equal'", "n_steps=12", "bins_per_octave=12", "tuning=0.0", "weighting='A'"],
           parametreler: [
             ["frequency", "float > 0 veya str", null, "", "Başlangıç notası; Hz ya da nota adı."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["length", "int > 0 veya None", "None", "anahtar", "Çıktının örnek sayısı. `duration` ile birlikte verilirse `length` geçerlidir."],
             ["duration", "float > 0 veya None", "None", "anahtar", "Süre (saniye)."],
             ["intervals", "str veya float dizisi", "'equal'", "anahtar", "Aralık sistemi: `\"equal\"`, `\"pythagorean\"`, `\"ji3\"`, `\"ji5\"`, `\"ji7\"` ya da doğrudan oran listesi."],
@@ -594,7 +594,7 @@ print(esit.shape, pisagor.shape, inen.shape)`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["Kendi dizinizi vermek", "`intervals` için oran listesi verebilirsiniz; makam perdeleri gibi eşit olmayan bölünmeler bu yolla denenebilir. Oranlar tonik için 1 olacak şekilde yazılır."]
+            ["Kendi oranlarını vermek", "`intervals` için oran listesi verebilirsin; makam perdeleri gibi eşit olmayan bölünmeler bu yolla denenebilir. Oranlar tonik için 1 olacak şekilde yazılır."]
           ],
           bkz: ["librosa.shepard_tone", "librosa.interval_frequencies"],
           ara: "shepard dizi gam sonsuz merdiven"
@@ -610,7 +610,7 @@ print(esit.shape, pisagor.shape, inen.shape)`,
           parametreler: [
             ["frequency", "float > 0 veya str", null, "", "Taban sesin başlangıç frekansı; Hz ya da nota adı."],
             ["n_octaves", "float", "1.0", "anahtar", "Süre boyunca kaç oktav kayılacağı. Negatif değer alçalan yanılsama verir."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["length", "int > 0 veya None", "None", "anahtar", "Çıktının örnek sayısı. `duration` ile birlikte verilirse `length` geçerlidir."],
             ["duration", "float > 0 veya None", "None", "anahtar", "Süre (saniye)."],
             ["weighting", "str veya None", "'A'", "anahtar", "Algısal ağırlık eğrisi."]
@@ -639,7 +639,7 @@ plt.show()`,
           ],
           notlar: [],
           ileri: [
-            ["Döngüye almak", "Tam sayı `n_octaves` seçerseniz son ve baş spektrum olarak örtüşür; ses art arda çalındığında yanılsama kesintisiz sürer. Faz birebir tutmayabileceğinden ek yerinde kısa bir çapraz geçiş uygulamak iyi olur."]
+            ["Döngüye almak", "Tam sayı `n_octaves` seçersen son ve baş spektrum olarak örtüşür; ses art arda çalındığında yanılsama kesintisiz sürer. Faz birebir tutmayabileceğinden ek yerinde kısa bir çapraz geçiş uygulamak iyi olur."]
           ],
           bkz: ["librosa.shepard_tone", "librosa.shepard_scale", "librosa.chirp"],
           ara: "sonsuz yükselen ses illüzyon glissando risset"
@@ -649,7 +649,7 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Sinyalin kendisinin kaydırılmış haline ne kadar benzediğini ölçer.",
-          metin: ["Bir deseni şeffaf kâğıda çizip kendi üzerinde kaydırdığınızı düşünün. Desen yinelendiğinde çizgiler yeniden çakışır; çakıştığı kaydırma miktarı yinelenme süresidir. Perde de tempo da özünde böyle bir yinelenmedir."],
+          metin: ["Bir deseni şeffaf kâğıda çizip kendi üzerinde kaydırdığını düşün. Desen yinelendiğinde çizgiler yeniden çakışır; çakıştığı kaydırma miktarı yinelenme süresidir. Perde de tempo da özünde böyle bir yinelenmedir."],
           neZaman: "Perde ya da tempo gibi periyodik bir olgunun periyodunu bulurken; tempogramın temelinde de bu işlem vardır.",
           imza: ["y", "*", "max_size=None", "axis=-1"],
           parametreler: [
@@ -672,9 +672,9 @@ print("gecikme:", gecikme, "örnek ->", round(sr / gecikme, 1), "Hz")`,
           cikti: String.raw`(400,)
 gecikme: 100 örnek -> 220.5 Hz`,
           sekil: [],
-          notlar: ["Sıfırıncı değer sinyalin enerjisidir ve her zaman en büyüktür; tepe ararken atlayın."],
+          notlar: ["Sıfırıncı değer sinyalin enerjisidir ve her zaman en büyüktür; tepe ararken atla."],
           ileri: [
-            ["Yanlılık", "Sonuç normalleştirilmemiş toplamdır: büyük gecikmelerde daha az örnek çarpıştığı için değerler doğal olarak küçülür. Karşılaştırma yapacaksanız `r / r[0]` ile ölçekleyin, gerekirse örtüşen örnek sayısına bölün."],
+            ["Yanlılık", "Sonuç normalleştirilmemiş toplamdır: büyük gecikmelerde daha az örnek çarpıştığı için değerler doğal olarak küçülür. Karşılaştırma yapacaksan `r / r[0]` ile ölçekle, gerekirse örtüşen örnek sayısına böl."],
             ["Hesap", "FFT ile yapılır, bu yüzden O(n log n) sürer. `max_size` yalnız çıktıyı kırpar."]
           ],
           bkz: ["librosa.feature.tempogram", "librosa.yin", "librosa.zero_crossings"],
@@ -686,7 +686,7 @@ gecikme: 100 örnek -> 220.5 Hz`,
           etiket: ["yeni11"],
           ozet: "Sinyalin genlik zarfını çıkarır: sesin zaman içinde kabarıp sönmesini.",
           metin: ["Dalganın üzerine örtü sermek gibidir; tek tek titreşimler kaybolur, yalnız genel yükselip alçalma kalır. Vurmalı bir seste ani çıkış ve yavaş sönüş, yaylıda yumuşak kabarış görünür."],
-          neZaman: "Bir notanın atak ve sönüm biçimini incelerken, dinamik analizde ya da dalga formunu sade çizmek istediğinizde.",
+          neZaman: "Bir notanın atak ve sönüm biçimini incelerken, dinamik analizde ya da dalga formunu sade çizmek istediğinde.",
           imza: ["y", "*", "frame_length=2048", "hop_length=512", "kind='max'", "mode='reflect'", "center=True", "percentile=100.0", "axis=-1"],
           parametreler: [
             ["y", "ndarray", null, "", "Ses sinyali. Mono için `(n,)`, çok kanallı için `(..., n)`; son eksen her zaman zamandır."],
@@ -720,7 +720,7 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["Varsayılan `kind=\"max\"` yalnız pozitif tepelere bakar. Klasik genlik zarfı için `\"max_abs\"` yazın."],
+          notlar: ["Varsayılan `kind=\"max\"` yalnız pozitif tepelere bakar. Klasik genlik zarfı için `\"max_abs\"` yaz."],
           ileri: [
             ["RMS'ten farkı", "Zarf tepe değeri, `librosa.feature.rms` ortalama enerjiyi izler. Atak zamanı için zarf, algılanan yükseklik için RMS daha uygundur."]
           ],
@@ -785,7 +785,7 @@ ilk konumlar  : [111 221 331 441]`,
             ["x", "ndarray", null, "", "Girdi enerjisi: STFT/CQT genliği ya da tempogram."],
             ["freqs", "ndarray, shape=(x.shape[axis]) veya shape=x.shape", null, "anahtar", "Satırların frekansları. Yeniden atanmış spektrogramda olduğu gibi zamana göre değişen `x` şeklinde de olabilir."],
             ["harmonics", "liste benzeri, negatif olmayan", null, "anahtar", "İstenen katlar. 1'den küçükler (0.5 gibi) alt armoniklerdir."],
-            ["kind", "str", "'linear'", "anahtar", "Ara değerleme türü. `\"slinear\"` 1.1'de kullanımdan kaldırıldı, `\"linear\"` yazın."],
+            ["kind", "str", "'linear'", "anahtar", "Ara değerleme türü. `\"slinear\"` 1.1'de kullanımdan kaldırıldı, `\"linear\"` yaz."],
             ["fill_value", "float", "0", "anahtar", "Gözlenen aralığın dışına düşen katlar için değer."],
             ["axis", "int", "-2", "anahtar", "Frekans ekseni."]
           ],
@@ -855,7 +855,7 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["`filter_peaks=True` iken tepe dışı hücreler `NaN` olur. Sonra dB'ye çevirecek ya da ortalama alacaksanız `fill_value=0` verin."],
+          notlar: ["`filter_peaks=True` iken tepe dışı hücreler `NaN` olur. Sonra dB'ye çevirecek ya da ortalama alacaksan `fill_value=0` ver."],
           ileri: [
             ["Oktav yanılgısı", "Bir frekansın alt oktavı, onun çift katlarını paylaştığı için yüksek puan alabilir. Üst katların ağırlığını azaltmak (1/h gibi) bu hatayı düşürür, tamamen yok etmez."]
           ],
@@ -867,7 +867,7 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Bilinen bir temel frekans çizgisi boyunca armoniklerin gücünü toplar.",
-          metin: ["Önce `pyin` ile ezginin perdesini bulursunuz, sonra bu fonksiyon her an için o perdenin 1., 2., 3. katlarının gücünü okur. Perde değişse de satırlar hep aynı armoniği gösterir; elinizde tınının saf resmi kalır."],
+          metin: ["Önce `pyin` ile ezginin perdesini bulursun, sonra bu fonksiyon her an için o perdenin 1., 2., 3. katlarının gücünü okur. Perde değişse de satırlar hep aynı armoniği gösterir; elinde tınının saf resmi kalır."],
           neZaman: "Çalgı tınısını perdeden bağımsız karşılaştırırken; vibrato ya da ezgi içinde tınının nasıl değiştiğini izlerken.",
           imza: ["x", "*", "f0", "freqs", "harmonics", "kind='linear'", "fill_value=0", "axis=-2"],
           parametreler: [
@@ -910,7 +910,7 @@ plt.show()`,
           notlar: ["`f0` ile `x` aynı `hop_length` ile hesaplanmış olmalı; değilse kareler birbirini tutmaz."],
           ileri: [
             ["Sessiz kareler", "`pyin` sessiz karelerde `NaN` döndürür. Bu kareler `fill_value` ile dolar; ortalama tını hesabında `sesli` maskesiyle elemek gerekir, yoksa ortalama aşağı çekilir."],
-            ["Ritimde kullanım", "Girdi olarak tempogram, `f0` olarak tempo eğrisi verirseniz ritmin metrik bileşenlerini elde edersiniz; `librosa.feature.tempogram_ratio` tam olarak bunu yapar."]
+            ["Ritimde kullanım", "Girdi olarak tempogram, `f0` olarak tempo eğrisi verirsen ritmin metrik bileşenlerini elde edersin; `librosa.feature.tempogram_ratio` tam olarak bunu yapar."]
           ],
           bkz: ["librosa.interp_harmonics", "librosa.pyin", "librosa.feature.tempogram_ratio"],
           ara: "tını armonik temel frekans timbre"
@@ -927,8 +927,8 @@ plt.show()`,
           ad: "librosa.interp_time",
           tur: "fonksiyon",
           etiket: ["yeni11"],
-          ozet: "Bir özelliği istediğiniz zaman noktalarına yeniden örnekler.",
-          metin: ["Kroma saniyede 43 kare, hareket verisi saniyede 30 kare üretiyorsa ikisini yan yana koyamazsınız. `interp_time` birini ötekinin saatine göre okur."],
+          ozet: "Bir özelliği istediğin zaman noktalarına yeniden örnekler.",
+          metin: ["Kroma saniyede 43 kare, hareket verisi saniyede 30 kare üretiyorsa ikisini yan yana koyamazsın. `interp_time` birini ötekinin saatine göre okur."],
           neZaman: "Farklı `hop_length` ile hesaplanmış özellikleri birleştirirken; video, MIDI ya da etiket zamanlarına göre özellik okurken.",
           imza: ["x", "*", "target_times", "times=None", "sr=22050", "hop_length=512", "kind='linear'", "fill_value=0.0", "axis=-1", "assume_sorted=False"],
           parametreler: [
@@ -940,7 +940,7 @@ plt.show()`,
             ["kind", "str", "'linear'", "anahtar", "`\"linear\"`, `\"nearest\"`, `\"cubic\"` ve diğer SciPy türleri."],
             ["fill_value", "float, float demeti veya 'extrapolate'", "0.0", "anahtar", "Aralık dışı zamanlar için değer; `\"extrapolate\"` dışa uzatır."],
             ["axis", "int", "-1", "anahtar", "Zaman ekseni."],
-            ["assume_sorted", "bool", "False", "anahtar", "Zamanların artan sırada olduğunu biliyorsanız `True` yapın."]
+            ["assume_sorted", "bool", "False", "anahtar", "Zamanların artan sırada olduğunu biliyorsan `True` yap."]
           ],
           doner: "Zaman ekseni `len(target_times)` uzunluğunda olan dizi.",
           kod: String.raw`import librosa
@@ -954,10 +954,10 @@ kroma10 = librosa.interp_time(kroma, target_times=saat, sr=sr)
 print(kroma.shape, "->", kroma10.shape)`,
           cikti: "(12, 230) -> (12, 50)",
           sekil: [],
-          notlar: ["Aralık dışı zamanlar sessizce 0 olur. Son saniyelerde beklenmedik sıfır görürseniz nedeni budur."],
+          notlar: ["Aralık dışı zamanlar sessizce 0 olur. Son saniyelerde beklenmedik sıfır görürsen nedeni budur."],
           ileri: [
-            ["Seyreltmede örtüşme", "Ara değerleme alçak geçiren süzgeç uygulamaz. Hızlı değişen bir özelliği çok seyreltecekseniz önce yumuşatın ya da `librosa.util.sync` ile aralık ortalaması alın."],
-            ["Kategorik veriler", "Etiket, MIDI notası ya da `bool` dizilerde `kind=\"nearest\"` kullanın; doğrusal ara değer anlamsız sınıflar üretir."]
+            ["Seyreltmede örtüşme", "Ara değerleme alçak geçiren süzgeç uygulamaz. Hızlı değişen bir özelliği çok seyrelteceksen önce yumuşat ya da `librosa.util.sync` ile aralık ortalaması al."],
+            ["Kategorik veriler", "Etiket, MIDI notası ya da `bool` dizilerde `kind=\"nearest\"` kullan; doğrusal ara değer anlamsız sınıflar üretir."]
           ],
           bkz: ["librosa.interp_frequency", "librosa.times_like", "librosa.util.sync"],
           ara: "enterpolasyon zaman hizalama yeniden örnekleme"
@@ -966,9 +966,9 @@ print(kroma.shape, "->", kroma10.shape)`,
           ad: "librosa.interp_frequency",
           tur: "fonksiyon",
           etiket: ["yeni11"],
-          ozet: "Spektrogramı istediğiniz frekans eksenine taşır.",
-          metin: ["FFT frekansları eşit aralıklıdır; müzik ise oktavlarla düşünür. `interp_frequency` elinizdeki satırları okuyup istediğiniz frekanslarda yeni satırlar üretir."],
-          neZaman: "Farklı `n_fft` ile hesaplanmış spektrogramları karşılaştırırken ya da özel bir frekans ızgarası (ör. koma çözünürlüğü) istediğinizde.",
+          ozet: "Spektrogramı istediğin frekans eksenine taşır.",
+          metin: ["FFT frekansları eşit aralıklıdır; müzik ise oktavlarla düşünür. `interp_frequency` elindeki satırları okuyup istediğin frekanslarda yeni satırlar üretir."],
+          neZaman: "Farklı `n_fft` ile hesaplanmış spektrogramları karşılaştırırken ya da özel bir frekans ızgarası (ör. koma çözünürlüğü) istediğinde.",
           imza: ["x", "*", "target_freqs", "freqs", "kind='linear'", "fill_value=0.0", "axis=-2", "assume_sorted=False"],
           parametreler: [
             ["x", "ndarray", null, "", "Girdi, `(..., d, t)`."],
@@ -1013,8 +1013,8 @@ print(S.shape, "->", S53.shape)`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Karmaşık STFT'yi genlik ve faz olarak ikiye ayırır.",
-          metin: ["STFT'nin her hücresi hem \"ne kadar güçlü\" hem \"dalga döngüsünün neresinde\" bilgisini taşır. `magphase` bu ikisini ayırır; genlikle oynayıp fazı geri takarak sese dönebilirsiniz."],
-          neZaman: "Genlik üzerinde işlem yapıp (maskeleme, gürültü azaltma) sonra sesi geri kurmak istediğinizde.",
+          metin: ["STFT'nin her hücresi hem \"ne kadar güçlü\" hem \"dalga döngüsünün neresinde\" bilgisini taşır. `magphase` bu ikisini ayırır; genlikle oynayıp fazı geri takarak sese dönebilirsin."],
+          neZaman: "Genlik üzerinde işlem yapıp (maskeleme, gürültü azaltma) sonra sesi geri kurmak istediğinde.",
           imza: ["D", "*", "power=1"],
           parametreler: [
             ["D", "ndarray [shape=(..., d, t), dtype=complex]", null, "", "Karmaşık spektrogram."],
@@ -1035,9 +1035,9 @@ print("D = S * P mi?", np.allclose(D, S * P))`,
 P: (1025, 87) complex64
 D = S * P mi? True`,
           sekil: [],
-          notlar: ["İkinci çıktı açı değil, karmaşık sayıdır. Radyan isterseniz `np.angle(P)` yazın."],
+          notlar: ["İkinci çıktı açı değil, karmaşık sayıdır. Radyan istersen `np.angle(P)` yaz."],
           ileri: [
-            ["`power=2` ile geri çarpma", "`power=2` seçerseniz `S * P` artık `D`'ye eşit değildir. Geri dönüşte `np.sqrt(S) * P` kullanın."],
+            ["`power=2` ile geri çarpma", "`power=2` seçersen `S * P` artık `D`'ye eşit değildir. Geri dönüşte `np.sqrt(S) * P` kullan."],
             ["Yalnız genlik gerekiyorsa", "`np.abs(D)` yeterlidir; faz dizisi için gereksiz bellek ayrılmaz."]
           ],
           bkz: ["librosa.stft", "librosa.istft", "librosa.util.phasor"],
@@ -1048,7 +1048,7 @@ D = S * P mi? True`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Genlik spektrogramını desibele (dB) çevirir.",
-          metin: ["Ham spektrogramı çizdiğinizde çoğu zaman kapkara bir resim görürsünüz, çünkü birkaç güçlü nokta her şeyi bastırır. Desibel, kulağın yaptığı gibi oranlara bakar: zayıf ayrıntılar da görünür hale gelir."],
+          metin: ["Ham spektrogramı çizdiğinde çoğu zaman kapkara bir resim görürsün, çünkü birkaç güçlü nokta her şeyi bastırır. Desibel, kulağın yaptığı gibi oranlara bakar: zayıf ayrıntılar da görünür hale gelir."],
           neZaman: "`np.abs(librosa.stft(y))` ya da `np.abs(librosa.cqt(y))` sonucunu çizmeden veya modele vermeden önce.",
           imza: ["S", "*", "ref=1.0", "amin=1e-05", "top_db=80.0", "axes='auto'"],
           parametreler: [
@@ -1084,10 +1084,10 @@ dB    : -80.0 ... 0.0`,
               boy: 465
             }
           ],
-          notlar: ["Mel spektrogramı varsayılan olarak **güç** ölçeğindedir; ona bunu değil `librosa.power_to_db`'yi uygulayın. Yanlış fonksiyon dB değerlerini iki katına çıkarır."],
+          notlar: ["Mel spektrogramı varsayılan olarak **güç** ölçeğindedir; ona bunu değil `librosa.power_to_db`'yi uygula. Yanlış fonksiyon dB değerlerini iki katına çıkarır."],
           ileri: [
-            ["`ref=np.max` ve veri kümeleri", "Her dosyanın tepesi 0 dB yapılınca dosyalar arası yükseklik farkı silinir. Yükseklik anlamlıysa sabit `ref=1.0` kullanın."],
-            ["`top_db` dosyaya bağlıdır", "Varsayılan 80 dB'lik kesme her dosyanın kendi tepesine göre yapılır; bloklar halinde işlenen sesle bütün olarak işlenen ses farklı tabanlar alır. Akışta `top_db=None` ve sabit `ref` seçin."],
+            ["`ref=np.max` ve veri kümeleri", "Her dosyanın tepesi 0 dB yapılınca dosyalar arası yükseklik farkı silinir. Yükseklik anlamlıysa sabit `ref=1.0` kullan."],
+            ["`top_db` dosyaya bağlıdır", "Varsayılan 80 dB'lik kesme her dosyanın kendi tepesine göre yapılır; bloklar halinde işlenen sesle bütün olarak işlenen ses farklı tabanlar alır. Akışta `top_db=None` ve sabit `ref` seç."],
             ["Karmaşık girdi", "`S` karmaşıksa mutlak değeri alınır ve faz kaybolur; uyarı verilir. Açıkça `np.abs(D)` yazmak daha temizdir."]
           ],
           bkz: ["librosa.db_to_amplitude", "librosa.power_to_db", "librosa.display.specshow"],
@@ -1098,12 +1098,12 @@ dB    : -80.0 ... 0.0`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Desibel değerlerini yeniden genliğe çevirir.",
-          metin: ["`amplitude_to_db`'nin tersidir. dB ölçeğinde düzenlediğiniz bir spektrogramı sese çevirmeden önce genliğe dönmeniz gerekir."],
+          metin: ["`amplitude_to_db`'nin tersidir. dB ölçeğinde düzenlediğin bir spektrogramı sese çevirmeden önce genliğe dönmen gerekir."],
           neZaman: "dB üzerinde çalışan bir modelin çıktısını `librosa.istft` ya da `librosa.griffinlim`'e vermeden önce.",
           imza: ["S_db", "*", "ref=1.0"],
           parametreler: [
             ["S_db", "ndarray", null, "", "dB değerleri."],
-            ["ref", "sayı > 0", "1.0", "anahtar", "0 dB'nin karşılığı olan genlik. İleri dönüşümde ne kullandıysanız onu verin."]
+            ["ref", "sayı > 0", "1.0", "anahtar", "0 dB'nin karşılığı olan genlik. İleri dönüşümde ne kullandıysan onu ver."]
           ],
           doner: "Doğrusal genlik değerleri.",
           kod: String.raw`import librosa
@@ -1119,7 +1119,7 @@ print("en büyük hata:", float(np.abs(S - geri).max()))`,
           cikti: String.raw`[1.    0.501 0.1   0.01 ]
 en büyük hata: 0.008120195008814335`,
           sekil: [],
-          notlar: ["İleri dönüşümde `ref=np.max` kullandıysanız tepe değerini saklayın; burada fonksiyon değil sayı istenir."],
+          notlar: ["İleri dönüşümde `ref=np.max` kullandıysan tepe değerini sakla; burada fonksiyon değil sayı istenir."],
           ileri: [
             ["Kayıplı kısım", "`top_db` ile kesilen değerler geri gelmez; taban seviyesine yükseltilmiş olarak kalır. Örnekteki hata bundan kaynaklanır."]
           ],
@@ -1160,7 +1160,7 @@ True`,
           notlar: ["`ref` yalnız adıyla verilebilir: `power_to_db(S, np.max)` artık hata verir."],
           ileri: [
             ["Eğitim ve çıkarımda tutarlılık", "`ref=np.max` ve `top_db=80` her örneğe ayrı uygulandığında modelin gördüğü ölçek örnekten örneğe kayar. Yayınlanabilir sonuç için sabit `ref=1.0, top_db=None` kullanıp ortalama ve sapmayı eğitim kümesinden hesaplamak daha sağlamdır."],
-            ["Çok kanallı girdi", "1.0'dan beri `axes=\"auto\"` her kanalın tepesini ayrı bulur. Kanallar arası seviye ilişkisini korumak için `axes=None` verin."]
+            ["Çok kanallı girdi", "1.0'dan beri `axes=\"auto\"` her kanalın tepesini ayrı bulur. Kanallar arası seviye ilişkisini korumak için `axes=None` ver."]
           ],
           bkz: ["librosa.amplitude_to_db", "librosa.db_to_power", "librosa.feature.melspectrogram", "librosa.pcen"],
           ara: "desibel güç log-mel logmel"
@@ -1171,7 +1171,7 @@ True`,
           etiket: [],
           ozet: "Desibel değerlerini yeniden güce çevirir.",
           metin: ["`power_to_db`'nin tersidir. −10 dB gücün onda biri, −20 dB yüzde biri demektir."],
-          neZaman: "Log-mel üreten bir modelin çıktısını `librosa.feature.inverse.mel_to_audio` ile dinlemek istediğinizde.",
+          neZaman: "Log-mel üreten bir modelin çıktısını `librosa.feature.inverse.mel_to_audio` ile dinlemek istediğinde.",
           imza: ["S_db", "*", "ref=1.0"],
           parametreler: [
             ["S_db", "ndarray", null, "", "dB değerleri."],
@@ -1186,7 +1186,7 @@ print(librosa.db_to_power(np.array([0.0, -3.0, -10.0, -20.0])).round(3))`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["dB'de ortalama almak", "dB değerlerinin aritmetik ortalaması, güçlerin geometrik ortalamasıdır. Ortalama seviye bildirecekseniz önce güce dönün, ortalamayı alın, sonra yeniden dB'ye çevirin."]
+            ["dB'de ortalama almak", "dB değerlerinin aritmetik ortalaması, güçlerin geometrik ortalamasıdır. Ortalama seviye bildireceksen önce güce dön, ortalamayı al, sonra yeniden dB'ye çevir."]
           ],
           bkz: ["librosa.power_to_db", "librosa.feature.inverse.mel_to_audio"],
           ara: "desibel ters güç"
@@ -1197,7 +1197,7 @@ print(librosa.db_to_power(np.array([0.0, -3.0, -10.0, -20.0])).round(3))`,
           etiket: [],
           ozet: "Güç spektrogramını kulağın frekanslara duyarlılığına göre ağırlıklandırır ve dB verir.",
           metin: ["Aynı güçteki 50 Hz ve 3000 Hz kulağa eşit yükseklikte gelmez; pes sesi çok daha kısık duyarız. Bu fonksiyon spektrogramı kulağın terazisinden geçirir."],
-          neZaman: "Görselin ya da özelliğin duyulana yakın olmasını istediğinizde; örneğin güçlü bas enerjisinin resmi domine etmesini önlerken.",
+          neZaman: "Görselin ya da özelliğin duyulana yakın olmasını istediğinde; örneğin güçlü bas enerjisinin resmi domine etmesini önlerken.",
           imza: ["S", "frequencies", "*", "kind='A'", "**kwargs"],
           parametreler: [
             ["S", "ndarray [shape=(..., d, t)]", null, "", "**Güç** spektrogramı, `(..., d, t)`."],
@@ -1217,9 +1217,9 @@ agirlikli = librosa.perceptual_weighting(C**2, f, ref=np.max)
 print(agirlikli.shape, agirlikli.min().round(1), "...", agirlikli.max().round(1))`,
           cikti: "(84, 230) -108.6 ... 0.3",
           sekil: [],
-          notlar: ["Çıktı zaten dB'dir; üstüne yeniden `power_to_db` uygulamayın."],
+          notlar: ["Çıktı zaten dB'dir; üstüne yeniden `power_to_db` uygulama."],
           ileri: [
-            ["Sınırı", "A ağırlığı 40 fonluk eş yükseklik eğrisinin eski bir yaklaşımıdır ve kayıttaki mutlak ses basıncını bilmez. Yükseklik (loudness) ölçümü gerekiyorsa ITU-R BS.1770 (LUFS) uygulayan ayrı bir araç kullanın."]
+            ["Sınırı", "A ağırlığı 40 fonluk eş yükseklik eğrisinin eski bir yaklaşımıdır ve kayıttaki mutlak ses basıncını bilmez. Yükseklik (loudness) ölçümü gerekiyorsa ITU-R BS.1770 (LUFS) uygulayan ayrı bir araç kullan."]
           ],
           bkz: ["librosa.frequency_weighting", "librosa.A_weighting", "librosa.power_to_db"],
           ara: "algısal ağırlık kulak yükseklik loudness"
@@ -1228,9 +1228,9 @@ print(agirlikli.shape, agirlikli.min().round(1), "...", agirlikli.max().round(1)
           ad: "librosa.frequency_weighting",
           tur: "fonksiyon",
           etiket: [],
-          ozet: "Verilen frekanslar için seçtiğiniz algısal ağırlığı dB olarak verir.",
-          metin: ["A, B, C, D ve Z eğrilerinin hepsine tek kapıdan ulaşmanızı sağlar; eğriyi `kind` ile seçersiniz."],
-          neZaman: "Eğri türünü parametre olarak değiştirilebilir tutmak istediğiniz kodlarda.",
+          ozet: "Verilen frekanslar için seçtiğin algısal ağırlığı dB olarak verir.",
+          metin: ["A, B, C, D ve Z eğrilerinin hepsine tek kapıdan ulaşmanı sağlar; eğriyi `kind` ile seçersin."],
+          neZaman: "Eğri türünü parametre olarak değiştirilebilir tutmak istediğin kodlarda.",
           imza: ["frequencies", "*", "kind='A'", "**kwargs"],
           parametreler: [
             ["frequencies", "skaler veya ndarray [shape=(n,)]", null, "", "Bir ya da daha çok frekans (Hz)."],
@@ -1252,7 +1252,7 @@ for f in (50, 200, 1000, 4000, 10000):
           sekil: [],
           notlar: [],
           ileri: [
-            ["dB'dir, çarpan değil", "Güç spektrogramına uygulamak için dB'ye çevrilmiş haline **ekleyin**. Doğrusal çarpan gerekiyorsa `librosa.db_to_amplitude(w)` kullanın."]
+            ["dB'dir, çarpan değil", "Güç spektrogramına uygulamak için dB'ye çevrilmiş haline **ekle**. Doğrusal çarpan gerekiyorsa `librosa.db_to_amplitude(w)` kullan."]
           ],
           bkz: ["librosa.A_weighting", "librosa.multi_frequency_weighting", "librosa.perceptual_weighting"],
           ara: "ağırlık eğrisi A C dBA"
@@ -1295,7 +1295,7 @@ plt.show()`,
           ],
           notlar: [],
           ileri: [
-            ["Yayınla kullanım", "`librosa.feature.rms(S=...)` ile birleştirmek için ağırlıkları `librosa.db_to_amplitude` ile çarpana çevirip genlik spektrogramının satırlarıyla çarpın."]
+            ["Yayınla kullanım", "`librosa.feature.rms(S=...)` ile birleştirmek için ağırlıkları `librosa.db_to_amplitude` ile çarpana çevirip genlik spektrogramının satırlarıyla çarp."]
           ],
           bkz: ["librosa.frequency_weighting", "librosa.feature.rms"],
           ara: "eğri karşılaştırma ağırlık"
@@ -1305,8 +1305,8 @@ plt.show()`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "A ağırlık eğrisini hesaplar (dBA'nın \"A\"sı).",
-          metin: ["Gürültü ölçerlerde gördüğünüz \"dBA\" bu eğridir. Pes sesleri güçlü biçimde kısar, 2–4 kHz çevresini hafifçe yükseltir."],
-          neZaman: "Düşük ve orta ses seviyelerinde duyuma yakın bir ağırlık istediğinizde; en yaygın tercih budur.",
+          metin: ["Gürültü ölçerlerde gördüğün \"dBA\" bu eğridir. Pes sesleri güçlü biçimde kısar, 2–4 kHz çevresini hafifçe yükseltir."],
+          neZaman: "Düşük ve orta ses seviyelerinde duyuma yakın bir ağırlık istediğinde; en yaygın tercih budur.",
           imza: ["frequencies", "*", "min_db=-80.0"],
           parametreler: [
             ["frequencies", "skaler veya ndarray [shape=(n,)]", null, "", "Bir ya da daha çok frekans (Hz)."],
@@ -1322,7 +1322,7 @@ print(np.round(librosa.A_weighting(f), 1))`,
           sekil: [],
           notlar: [],
           ileri: [
-            ["0 Hz", "Eğri 0 Hz'te eksi sonsuza gider. Varsayılan `min_db=-80` bunu sınırlar; `min_db=None` verirseniz ilk FFT kutusu `-inf` olur ve sonraki işlemlere bulaşır."]
+            ["0 Hz", "Eğri 0 Hz'te eksi sonsuza gider. Varsayılan `min_db=-80` bunu sınırlar; `min_db=None` verirsen ilk FFT kutusu `-inf` olur ve sonraki işlemlere bulaşır."]
           ],
           bkz: ["librosa.B_weighting", "librosa.C_weighting", "librosa.frequency_weighting"],
           ara: "dBA a ağırlığı gürültü"
@@ -1360,7 +1360,7 @@ print(np.round(librosa.B_weighting(f), 1))`,
           etiket: [],
           ozet: "C ağırlık eğrisini hesaplar.",
           metin: ["Neredeyse düzdür; yalnız çok pes ve çok tiz uçları hafifçe kısar. Kulak yüksek seslerde bu eğriye yaklaşır."],
-          neZaman: "Konser gibi yüksek ses ortamlarında ya da bas içeriğini korumak istediğiniz ölçümlerde.",
+          neZaman: "Konser gibi yüksek ses ortamlarında ya da bas içeriğini korumak istediğin ölçümlerde.",
           imza: ["frequencies", "*", "min_db=-80.0"],
           parametreler: [
             ["frequencies", "skaler veya ndarray [shape=(n,)]", null, "", "Bir ya da daha çok frekans (Hz)."],
@@ -1413,12 +1413,12 @@ print(np.round(librosa.D_weighting(f), 1))`,
           tur: "fonksiyon",
           etiket: [],
           ozet: "Spektrogramı bant bant otomatik kazanç ayarından geçirip sıkıştırır (PCEN).",
-          metin: ["Her frekans bandının başında ses düğmesini sürekli ayarlayan biri olduğunu düşünün: uğultu gibi sabit sesleri kısar, ani değişimleri bırakır. Gürültülü sahada kaydedilmiş kuş sesi ya da konuşma böylece öne çıkar."],
+          metin: ["Her frekans bandının başında ses düğmesini sürekli ayarlayan biri olduğunu düşün: uğultu gibi sabit sesleri kısar, ani değişimleri bırakır. Gürültülü sahada kaydedilmiş kuş sesi ya da konuşma böylece öne çıkar."],
           neZaman: "Arka plan gürültüsü değişken kayıtlarda, dB ölçeği yerine; anahtar kelime tanıma ve biyoakustikte yaygındır.",
           imza: ["S", "*", "sr=22050", "hop_length=512", "gain=0.98", "bias=2", "power=0.5", "time_constant=0.4", "eps=1e-06", "b=None", "max_size=1", "S_ref=None", "axis=-1", "max_axis=None", "zi=None", "return_zf=False"],
           parametreler: [
             ["S", "ndarray (negatif olmayan)", null, "", "Genlik spektrogramı; negatif olmayan."],
-            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyanız farklıysa mutlaka elle verin, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
+            ["sr", "sayı > 0", "22050", "anahtar", "Örnekleme hızı (Hz). Varsayılan 22050'dir; dosyan farklıysa mutlaka elle ver, çünkü yanlış `sr` hata üretmez, yalnızca sonucu sessizce kaydırır."],
             ["hop_length", "int > 0", "512", "anahtar", "`S`'nin atlama uzunluğu. Zaman sabiti buna göre hesaplanır."],
             ["gain", "sayı >= 0", "0.98", "anahtar", "Kazanç üssü; 1'in biraz altı önerilir."],
             ["bias", "sayı >= 0", "2", "anahtar", "Sıkıştırmanın kayma noktası."],
@@ -1426,7 +1426,7 @@ print(np.round(librosa.D_weighting(f), 1))`,
             ["time_constant", "sayı > 0", "0.4", "anahtar", "Yumuşatıcı süzgecin zaman sabiti (saniye). Kısa değer daha hızlı uyum demektir."],
             ["eps", "sayı > 0", "1e-06", "anahtar", "Sıfıra bölmeyi önleyen küçük sabit."],
             ["b", "sayı, [0, 1]", "None", "anahtar", "Süzgeç katsayısı. Verilmezse `time_constant`'tan hesaplanır."],
-            ["max_size", "int > 0", "1", "anahtar", "1'den büyükse komşu frekanslar üzerinde azami süzgeç uygulanır."],
+            ["max_size", "int > 0", "1", "anahtar", "1'den büyükse komşu frekanslar üzerinde en büyük değer süzgeci uygulanır."],
             ["S_ref", "None veya ndarray (shape=S.shape)", "None", "anahtar", "Önceden hesaplanmış referans spektrumu."],
             ["axis", "int", "-1", "anahtar", "Zaman ekseni."],
             ["max_axis", "None veya int", "None", "anahtar", "`max_size > 1` iken frekans ekseni."],
@@ -1459,9 +1459,9 @@ plt.show()`,
               boy: 465
             }
           ],
-          notlar: ["Varsayılan değerler ses örneklerinin 32 bit tamsayı ölçeğinde olduğunu varsayar. [−1, 1] aralığındaki sesle çalışıyorsanız spektrogramı `2**31` ile çarpın."],
+          notlar: ["Varsayılan değerler ses örneklerinin 32 bit tamsayı ölçeğinde olduğunu varsayar. [−1, 1] aralığındaki sesle çalışıyorsan spektrogramı `2**31` ile çarp."],
           ileri: [
-            ["Akışta kullanım", "İlk blokta `return_zf=True` alın, sonraki blokta `zi=zf` verin. Böylece blok sınırında kazanç sıfırlanmaz ve sonuç bütün dosyanınkiyle aynı olur."],
+            ["Akışta kullanım", "İlk blokta `return_zf=True` al, sonraki blokta `zi=zf` ver. Böylece blok sınırında kazanç sıfırlanmaz ve sonuç bütün dosyanınkiyle aynı olur."],
             ["Dinamiği siler", "Otomatik kazanç mutlak seviyeyi yok eder. Dinamik, yükseklik ya da duygu gibi seviyenin bilgi taşıdığı işlerde uygun değildir."],
             ["Kaynak", "Wang ve ark. (2017), *Trainable frontend for robust and far-field keyword spotting*; parametrelerin akustik yorumu için Lostanlen ve ark. (2019), *Per-Channel Energy Normalization: Why and How*."]
           ],
@@ -1491,9 +1491,9 @@ print("sürekli :", librosa.mu_compress(x, quantize=False).round(3))`,
           cikti: String.raw`tamsayı : [-128  -75  -29    0   29   75  127]
 sürekli : [-1.    -0.591 -0.228  0.     0.228  0.591  1.   ]`,
           sekil: [],
-          notlar: ["Kuantalanmış çıktı −128…127 aralığındadır. Sınıf etiketi olarak kullanmak için 128 ekleyin."],
+          notlar: ["Kuantalanmış çıktı −128…127 aralığındadır. Sınıf etiketi olarak kullanmak için 128 ekle."],
           ileri: [
-            ["Aralık denetimi", "`x` ±1'i aşarsa `ParameterValueError` alırsınız. MP3'ten gelen seslerde önce `np.clip(y, -1, 1)` uygulayın."]
+            ["Aralık denetimi", "`x` ±1'i aşarsa `ParameterValueError` alırsın. MP3'ten gelen seslerde önce `np.clip(y, -1, 1)` uygula."]
           ],
           bkz: ["librosa.mu_expand"],
           ara: "mu yasası wavenet kuantalama sıkıştırma"
@@ -1524,7 +1524,7 @@ print("en büyük hata    :", round(float(np.abs(y - geri).max()), 4))`,
           cikti: String.raw`ayrı değer sayısı: 236
 en büyük hata    : 0.0272`,
           sekil: [],
-          notlar: ["`quantize` değeri sıkıştırmadakiyle aynı olmalı. Tamsayı kodlara `quantize=False` verirseniz aralık hatası alırsınız."],
+          notlar: ["`quantize` değeri sıkıştırmadakiyle aynı olmalı. Tamsayı kodlara `quantize=False` verirsen aralık hatası alırsın."],
           ileri: [],
           bkz: ["librosa.mu_compress"],
           ara: "mu yasası açma çözme"
